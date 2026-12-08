@@ -6,6 +6,7 @@
                 <h1>7/24 Acil<br><em>Çilingir Hizmeti</em></h1>
                 <p>Kapıda kaldığınızda ya da kilidinizi yenilemek istediğinizde ihtiyacınıza uygun çilingir desteği.</p>
                 <x-site.actions />
+                <a class="hero-request" href="#servis-talebi">Servis Talebi <x-site.icon name="arrow" :size="17" /></a>
                 <div class="hero-note"><x-site.icon name="shield" :size="17" /> @if(config('site.demo')) İletişim bilgileri henüz tanımlanmadı. @else İşlem öncesi kapsam ve ücret bilgisi. @endif</div>
             </div>
             <figure class="hero-image">

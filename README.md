@@ -84,6 +84,7 @@ Test sunucusu veya kullanıcısı farklıysa `DB_HOST`, `DB_PORT`, `DB_USERNAME`
 Saat dilimi `Europe/Istanbul`, uygulama dili `tr` ve yedek dil `en` olarak ayarlanır. `.env`, üretilen anahtarlar, yerel veritabanları ve derleme çıktıları Git dışında tutulur.
 
 ## Müşteri sitesi ve demo içeriği
+Sürümün kapsamı, doğrulama sonuçları ve Aşama 03 başlangıç noktası için [proje devir belgesine](DEVIR.md) bakın.
 
 Aşama 02 ile müşteri sitesi `/` adresinde açılır. Demo hizmetleri yerel veya inceleme ortamına yüklemek için migration'dan sonra şu komutu çalıştırın.
 

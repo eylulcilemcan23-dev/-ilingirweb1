@@ -30,6 +30,7 @@ class CustomerSiteTest extends TestCase
             ->assertSee('noindex, nofollow')
             ->assertDontSee('Müşteri yorumları')
             ->assertSee('images/ev-kapisi-acma.webp')
+            ->assertSee('href="#servis-talebi"', false)
             ->assertDontSee('tel:+');
         $this->get('/hizmetler')->assertOk()->assertSee('örnek içeriktir');
         $this->get('/hizmetler/ev-kapisi-acma')->assertOk()->assertSee('İşlem nasıl ilerler?');

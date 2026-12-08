@@ -1,5 +1,5 @@
 @props(["services"])
-<section id="servis-talebi" class="request-panel" aria-labelledby="request-title">
+<section id="servis-talebi" tabindex="-1" class="request-panel" aria-labelledby="request-title">
     <div>
         <h2 id="request-title">Servis talebi</h2>
         <p id="request-note">Form önizlemesi. Bilgiler gönderilmez ve kaydedilmez.</p>

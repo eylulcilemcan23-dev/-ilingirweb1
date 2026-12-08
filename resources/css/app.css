@@ -60,6 +60,7 @@
     .hero .actions .button { @apply min-h-[54px] px-5 text-base; }
     .hero .button-outline { background: #ffffff0c; border-color: #a6b1c4; }
     .hero .button-outline:hover { background: #ffffff20; }
+    .hero-request { display: none; }
     .hero-note svg { color: var(--gold); }
     .hero-image { @apply relative overflow-hidden rounded-2xl; aspect-ratio: 1.37; border: 1px solid #e7b76050; background: #192638; }
     .hero-image img { @apply h-full w-full object-cover; object-position: center; }
@@ -136,6 +137,8 @@
         .main-nav { @apply order-last w-full py-2; }
         .menu-toggle:not([hidden]) { @apply inline-flex min-h-11 items-center gap-2 rounded-md border border-white/25 px-3 text-sm font-semibold; }
         .header-cta { display: none; }
+        .hero-request { @apply mt-2 inline-flex min-h-11 items-center gap-2 text-base font-semibold underline underline-offset-4; color: var(--gold); }
+        .hero-note { @apply mt-1; }
     }
     @media (max-width: 639px) {
         html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -143,6 +146,8 @@
         .hero .actions { @apply grid grid-cols-2; }
         .hero .actions .button { @apply px-2 text-sm sm:text-base; }
         .hero-image { aspect-ratio: 1.55; }
+        .service-image { aspect-ratio: 1.85; }
+        .request-fields :is(input, select, textarea) { @apply text-base; }
         .main-nav { @apply flex-col items-start gap-1; }
         .main-nav a { @apply inline-flex min-h-11 items-center; }
         .mobile-actions { @apply fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-white/15 px-3 pt-2; background: var(--navy); padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
