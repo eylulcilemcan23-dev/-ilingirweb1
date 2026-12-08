@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CilingirWeb v0.1.0
 
-## Getting Started
+7/24 mobil çilingir hizmeti için Türkçe web sitesi ve işletme yönetim sistemi. Aşama 01, Laravel uygulamasını, MySQL bağlantısını ve Filament yönetici panelini kurar. Yönetici paneli `/admin` yolundadır. Sağlık kontrolü `/up` yolundadır.
 
-First, run the development server:
+Önceki Next.js sürümüne Git geçmişindeki `17fa905` commit’inden erişilebilir.
+
+## Gereksinimler
+
+- PHP 8.3 veya üzeri ve Composer 2
+- MySQL 8.4 LTS, `utf8mb4` karakter seti
+- PHP eklentileri arasında PDO MySQL, DOM/XML, cURL, Fileinfo, Intl, Mbstring, OpenSSL ve Zip bulunmalı. Varsayılan testler için PDO SQLite gerekir.
+- Derleme ortamında Node.js 22.12 veya üzeri ve npm
+
+Composer ve npm kilit dosyaları, Laravel 12, Filament 5, Tailwind CSS 4 ve Vite 7'nin kurulan sürümlerini sabitler.
+
+## Yerel kurulum
+
+MySQL'de bir veritabanı ve yalnızca bu veritabanına yetkili bir uygulama kullanıcısı oluşturun. Proje kökünde aşağıdaki komutları çalıştırın.
+
+```bash
+cp .env.example .env
+composer install
+php artisan key:generate
+```
+
+`.env` dosyasındaki `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` ve `DB_PASSWORD` değerlerini düzenleyin. Normal geliştirme ortamında `APP_ENV=local` kullanın. Tarayıcı üzerinden açacağınız adresi `APP_URL` olarak kaydedin.
+
+```bash
+php artisan migrate
+php artisan filament:assets
+npm ci
+npm run build
+php artisan cilingirweb:admin-olustur
+php artisan serve
+```
+
+`/admin/login` adresinden oturum açın. Yönetici komutu parolayı gizli ve iki kez alır. En az 15 karakter kullanın. Her yönetici için ayrı hesap oluşturun. Panelde açık kayıt ve web üzerinden parola sıfırlama kapalıdır.
+
+## Geliştirme ve test
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Uygulama sunucusunu ayrı bir terminalde çalıştırın. Değişiklikten sonra şu kontrolleri proje kökünden yürütün.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+composer validate --strict
+composer check-platform-reqs
+composer audit --locked
+vendor/bin/pint --test
+php artisan test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Varsayılan test veritabanı bellekteki SQLite'tır. MySQL doğrulaması için yalnızca testlere ayrılmış boş bir veritabanı oluşturun. Testler migration'ları yeniden çalıştırır ve verileri silebilir.
 
-## Learn More
+```bash
+DB_CONNECTION=mysql DB_DATABASE=cilingirweb_test php artisan test
+```
 
-To learn more about Next.js, take a look at the following resources:
+Test sunucusu veya kullanıcısı farklıysa `DB_HOST`, `DB_PORT`, `DB_USERNAME` ve `DB_PASSWORD` değerlerini test ortamından verin. Üretim veritabanı kimlik bilgilerini test ortamına aktarmayın.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## cPanel kurulumu
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. MultiPHP Manager üzerinden alan adı ve terminalde PHP 8.3 veya üstünü seçin. Yukarıdaki PHP eklentilerini etkinleştirin. Alan adı için AutoSSL veya geçerli bir TLS sertifikası kullanın.
+2. Uygulama dosyalarını web kökünün dışına yerleştirin. cPanel **Domains** bölümünde alan adının belge kökünü uygulamanın `public/` dizinine yönlendirin. Örneğin, uygulama `/home/HESAP/cilingirweb` altındaysa belge kökü `/home/HESAP/cilingirweb/public` olur. Ana alan adının belge kökü değiştirilemiyorsa barındırma sağlayıcısından yapılandırmasını isteyin. Apache veya LiteSpeed sunucusunda `public/.htaccess` yönlendirmelerinin çalıştığını kontrol edin.
+3. cPanel'de MySQL veritabanı ve kullanıcı oluşturun. Hesap ön ekli tam adları `.env` dosyasına girin. Üretimde `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://alan-adiniz.example`, `SESSION_SECURE_COOKIE=true` ve `LOG_LEVEL=warning` kullanın. `storage/` ve `bootstrap/cache/` dizinlerine PHP kullanıcısının yazabildiğini doğrulayın.
+4. İlk kurulumda `php artisan key:generate` çalıştırın ve anahtarı dağıtımlar arasında koruyun. Aşağıdaki üretim komutlarını uygulayın. Mevcut bir üretim veritabanına migration uygulamadan önce yedek alın.
 
-## Deploy on Vercel
+   ```bash
+   composer install --no-dev --prefer-dist --optimize-autoloader
+   composer check-platform-reqs --no-dev
+   php artisan migrate --force
+   php artisan filament:assets
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. Node.js barındırmada kurulu değilse `npm ci` ve `npm run build` komutlarını derleme ortamında çalıştırıp üretilen `public/build/` dizinini dağıtıma ekleyin. Filament varlıklarının `public/css/filament/`, `public/js/filament/` ve `public/fonts/filament/` altında bulunduğunu kontrol edin.
+6. İlk yöneticiyi cPanel Terminal veya SSH üzerinden `php artisan cilingirweb:admin-olustur` ile oluşturun. HTTPS üzerinden `/up` yanıtını ve `/admin/login` oturum açma/çıkış akışını doğrulayın.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Saat dilimi `Europe/Istanbul`, uygulama dili `tr` ve yedek dil `en` olarak ayarlanır. `.env`, üretilen anahtarlar, yerel veritabanları ve derleme çıktıları Git dışında tutulur.

@@ -1,0 +1,10 @@
+# CilingirWeb proje kuralları
+
+- Laravel uygulamasını depo kökünde tut. Laravel 12, PHP 8.3+, MySQL, Filament 5 ve Tailwind CSS 4 uyumluluğunu koru. Bağımlılık değişiklikleriyle ilgili kilit dosyalarını da güncelle.
+- Kullanıcı arayüzü ve kurulum belgelerinde Türkçe kullan. Uygulama saat dilimi Europe/Istanbul'dur.
+- Filament panelinde her istekte yönetici yetkisini denetle. Yönetici yetkisi yalnızca güvenilir sunucu tarafı işlemlerle verilir. Kimlik doğrulama, CSRF ve giriş denemesi sınırlandırmasını koru.
+- Gerçek müşteri verilerini test, örnek, ekran görüntüsü veya commit’lerde kullanma. Gizli anahtar ve şifreleri depoya ekleme. Ortam değişkenlerinin adlarını ve boş örnek değerlerini .env.example dosyasında belgeleyerek güncelle.
+- Yalnızca public/ dizinini web kökü olarak sun. cPanel için PHP eklentilerini, Apache yönlendirmesini ve Node.js gerektirmeyen üretim dağıtımını gözet.
+- Değişiklikleri ayrı Git dalında incelemeye sun. Önce git durumunu ve mevcut dosyaları kontrol et. Kullanıcının çalışmalarını koru.
+- İlgili değişikliklerden sonra php artisan test, vendor/bin/pint --test ve npm run build çalıştır. Veritabanı değişikliklerini ayrı bir MySQL test veritabanında doğrula.
+- Müşteri sitesi tasarımı ve diğer işletme modüllerine ilgili aşama onaylandığında geç.
