@@ -1,5 +1,6 @@
 # CilingirWeb v0.2.1 proje devri
 
+Güncel v0.3.0 devir bilgileri için [HANDOVER.md](HANDOVER.md) dosyasına bakın.
 Aşama 01 Laravel ve Filament altyapısını, Aşama 02 Blade ve Tailwind müşteri sitesini kapsar. Yönetici girişi `/admin/login`, uygulama sağlık kontrolü `/up`, müşteri sitesi `/` adresindedir.
 
 ## Kurulum ve inceleme

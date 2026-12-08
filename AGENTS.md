@@ -8,3 +8,6 @@
 - Değişiklikleri ayrı Git dalında incelemeye sun. Önce git durumunu ve mevcut dosyaları kontrol et. Kullanıcının çalışmalarını koru.
 - İlgili değişikliklerden sonra php artisan test, vendor/bin/pint --test ve npm run build çalıştır. Veritabanı değişikliklerini ayrı bir MySQL test veritabanında doğrula.
 - Müşteri sitesi tasarımı ve diğer işletme modüllerine ilgili aşama onaylandığında geç.
+- Codex, Claude ve MiMo çalışmaya başlamadan önce ROADMAP.md, PROJECT_STATUS.md ve HANDOVER.md dosyalarını oku. Değişen davranışları CHANGELOG.md, doğrulanan sonuçları TEST_REPORT.md içinde kaydet.
+- Filament içerik işlemlerinde yönetici politikalarını, kalıcı kimlik doğrulama ve CSRF denetimini koru. Kayıt geçmişine parola, içerik alanı değerleri veya dosya içeriği yazma.
+- Site metinlerini Blade ile kaçışlı göster. Görsel yüklemelerinde tür, boyut, boyutlar ve kayıt dosya yolu denetimlerini koru. Demo verileri ile gerçek yayın içeriğini ayrı tut.

@@ -1,8 +1,11 @@
-@if (config('site.demo'))
+@php($regions = \App\Models\ServiceRegion::visibleOnSite()->get())
+@if ($regions->contains('is_demo', true))
     <p class="region-note">Örnek hizmet bölgeleri · Gerçek servis kapsamı henüz tanımlanmadı.</p>
+@endif
+@if ($regions->isNotEmpty())
     <ul class="region-list">
-        @foreach (config('site.regions') as $district => $side)
-            <li><x-site.icon name="pin" /><span><strong>{{ $district }}</strong><small>{{ $side }}</small></span></li>
+        @foreach ($regions as $region)
+            <li><x-site.icon name="pin" /><span><strong>{{ $region->district }}</strong><small>{{ $region->province }}@if($region->neighborhood) · {{ $region->neighborhood }}@endif</small></span></li>
         @endforeach
     </ul>
 @else

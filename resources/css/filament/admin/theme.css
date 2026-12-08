@@ -1,0 +1,17 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament';
+@source '../../../views/filament';
+
+@layer components {
+    .admin-summary {
+        @apply flex flex-wrap items-start justify-between gap-4 rounded-xl border px-5 py-6 sm:px-7;
+        background: #101d30;
+        border-color: #c59b51;
+        color: #f8f4ea;
+    }
+
+    .admin-summary h2 { @apply text-2xl font-semibold; color: #f2c777; }
+    .admin-summary p { @apply mt-1 text-sm; }
+    .fi-logo { font-weight: 800; }
+}

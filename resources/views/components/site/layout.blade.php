@@ -1,9 +1,15 @@
-@props(['title' => null, 'description' => 'Ev kapısı açma, kilit ve göbek değişimi için çilingir servis bilgileri.'])
+@props(['title' => null, 'seo' => [], 'description' => 'Ev kapısı açma, kilit ve göbek değişimi için çilingir servis bilgileri.'])
 @php
-    $name = config('site.name');
+    $content = app(\App\Support\SiteContent::class);
+    $page = str_replace('site.', '', request()->route()?->getName() ?? '');
+    $seo = array_filter($seo) + ($content->get('seo.'.$page, []) ?? []);
+    $title = $seo['title'] ?? $title;
+    $description = $seo['description'] ?? $description;
+    $shareImage = \App\Support\SiteImage::url($seo['image'] ?? null) ?? asset('images/door.webp');
+    $name = app(\App\Support\SiteContent::class)->get('name');
     $nav = ['site.home' => 'Ana Sayfa', 'site.services' => 'Hizmetler', 'site.regions' => 'Hizmet Bölgeleri', 'site.about' => 'Hakkımızda', 'site.contact' => 'İletişim'];
-    $navy = preg_match('/^#[a-f\d]{6}$/iD', config('site.navy')) ? config('site.navy') : '#0b1424';
-    $gold = preg_match('/^#[a-f\d]{6}$/iD', config('site.gold')) ? config('site.gold') : '#e7b760';
+    $navy = preg_match('/^#[a-f\d]{6}$/iD', app(\App\Support\SiteContent::class)->get('navy')) ? app(\App\Support\SiteContent::class)->get('navy') : '#0b1424';
+    $gold = preg_match('/^#[a-f\d]{6}$/iD', app(\App\Support\SiteContent::class)->get('gold')) ? app(\App\Support\SiteContent::class)->get('gold') : '#e7b760';
     $pageTitle = ($title ? $title.' | ' : '').$name;
 @endphp
 <!DOCTYPE html>
@@ -13,13 +19,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ $description }}">
     <meta name="theme-color" content="{{ $navy }}">
-    @if (config('site.demo')) <meta name="robots" content="noindex, nofollow"> @endif
+    @if (config('site.demo') || ! $content->get('indexable', true)) <meta name="robots" content="noindex, nofollow"> @endif
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
     <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/door.webp') }}">
+    <meta property="og:image" content="{{ $shareImage }}">
+    @if($favicon = \App\Support\SiteImage::url($content->get('favicon')))
+        <link rel="icon" href="{{ $favicon }}">
+    @endif
     <link rel="canonical" href="{{ url()->current() }}">
     <title>{{ $pageTitle }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -46,7 +55,7 @@
         <div class="shell footer-grid">
             <div class="footer-intro">
                 <x-site.brand />
-                <p>Ev kapısı, kilit değişimi ve acil çilingir hizmetleri.</p>
+                <p>{{ $content->get('footer', 'Ev kapısı, kilit değişimi ve acil çilingir hizmetleri.') }}</p>
             </div>
             <nav aria-label="Alt bilgi menüsü">
                 <h2>Sayfalar</h2>
@@ -64,6 +73,12 @@
                     <x-site.icon name="arrow" :size="17" />
                 </a>
                 <a class="footer-channel" href="{{ route('site.contact') }}#kanallar">İletişim kanalları</a>
+                @if($hours = $content->get('hours'))<p>{{ $hours }}</p>@endif
+                @foreach ($content->get('socials', []) as $social)
+                    @if (preg_match('~^https://~i', $social['url']))
+                        <a class="footer-channel" href="{{ $social['url'] }}">{{ $social['label'] }}</a>
+                    @endif
+                @endforeach
             </div>
         </div>
         <div class="shell">
