@@ -15,7 +15,7 @@ class AdminAccessTest extends TestCase
 
     public function test_public_routes_and_turkish_login(): void
     {
-        $this->get('/')->assertRedirect('/admin');
+        $this->withoutVite()->get('/')->assertOk();
         $this->get('/up')->assertOk();
         $this->get('/admin')->assertRedirect('/admin/login');
         $this->get('/admin/login')->assertOk()->assertSee('Giriş');
