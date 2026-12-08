@@ -8,9 +8,11 @@
     <div class="request-fields" role="group" aria-labelledby="request-title" aria-describedby="request-note">
         <label>Ad Soyad <input type="text" placeholder="Adınız ve soyadınız" autocomplete="off"></label>
         <label>Telefon <input type="tel" placeholder="Telefon numaranız" autocomplete="off"></label>
-        <label class="field-wide">Hizmet
+        <label>İlçe <input type="text" placeholder="İlçenizi yazın" autocomplete="off"></label>
+        <label>Hizmet
             <select><option value="">Hizmet seçin</option>@foreach($services as $service)<option value="{{ $service->slug }}">{{ $service->title }}</option>@endforeach</select>
         </label>
+        <label class="field-wide">Açık Adres <textarea rows="2" placeholder="Mahalle, sokak ve bina numarası" autocomplete="off"></textarea></label>
         <label class="field-wide">Açıklama <textarea rows="2" placeholder="Kapı veya kilit durumunu yazın"></textarea></label>
         <div class="field-wide location-controls">
             <button type="button" class="button button-light" data-location><x-site.icon name="pin" :size="18" /> Konumumu Al</button>

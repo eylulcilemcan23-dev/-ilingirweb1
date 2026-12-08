@@ -1,4 +1,4 @@
-# CilingirWeb v0.2.0
+# CilingirWeb v0.2.1
 
 7/24 mobil çilingir hizmeti için Türkçe web sitesi ve işletme yönetim sistemi. Aşama 02, Laravel ve Filament altyapısına Blade ve Tailwind CSS ile hazırlanmış müşteri sitesini ekler. Yönetici paneli `/admin` yolundadır. Sağlık kontrolü `/up` yolundadır.
 
@@ -98,4 +98,4 @@ Seeder, mevcut hizmet kayıtlarını ezmez. Hizmetler `services` tablosunda baş
 - `SITE_PHONE` ve `SITE_WHATSAPP` alanlarına uluslararası biçimde gerçek iletişim numaralarını girin. Alan boşsa ilgili düğme iletişim sayfasını açar.
 - Örnek hizmetler ve bölgeler `SITE_DEMO=true` ile gösterilir ve sayfalara indeksleme engeli eklenir. İletişim, gerçek servis kapsamı ve işletme aydınlatma metni hazırlandığında `SITE_DEMO=false` kullanın. Demo hizmetler bu durumda gizlenir.
 - Servis formu önizlemedir ve sunucuya veri göndermez. Konum özelliği HTTPS veya localhost ve kullanıcı izni gerektirir. Harita bağlantısı tarayıcıda hazırlanır. Dış haritayı ancak ziyaretçi bağlantıyı açarsa çağırır.
-- `public/images/door.webp` bu müşteri sitesi için üretilen kapı görselidir. Üçüncü taraf stok görsel kullanılmadı.
+- `public/images/door.webp` ana kapı görselidir. Hizmet kartları için aynı stilde dört WebP görseli üretildi. Üçüncü taraf stok görsel kullanılmadı.

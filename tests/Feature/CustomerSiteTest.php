@@ -28,13 +28,14 @@ class CustomerSiteTest extends TestCase
             ->assertSee('7/24 Acil')
             ->assertSee('Kapısı Açma')
             ->assertSee('noindex, nofollow')
-            ->assertSee('Henüz yayınlanmış müşteri yorumu bulunmuyor.')
+            ->assertDontSee('Müşteri yorumları')
+            ->assertSee('images/ev-kapisi-acma.webp')
             ->assertDontSee('tel:+');
         $this->get('/hizmetler')->assertOk()->assertSee('örnek içeriktir');
         $this->get('/hizmetler/ev-kapisi-acma')->assertOk()->assertSee('İşlem nasıl ilerler?');
         $this->get('/hizmet-bolgeleri')->assertOk()->assertSee('Örnek hizmet bölgeleri');
         $this->get('/hakkimizda')->assertOk()->assertSee('Servis süreci');
-        $this->get('/iletisim')->assertOk()->assertSee('Talep Gönderimi Kapalı')->assertSee('Numara henüz tanımlanmadı.');
+        $this->get('/iletisim')->assertOk()->assertSee('Talep Gönderimi Kapalı')->assertSee('İlçe')->assertSee('Açık Adres')->assertSee('Numara henüz tanımlanmadı.');
         $this->get('/gizlilik-ve-kvkk')->assertOk()->assertSee('İşletme aydınlatma metni');
         $this->post('/iletisim', ['name' => 'Test'])->assertMethodNotAllowed();
     }

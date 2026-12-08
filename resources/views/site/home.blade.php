@@ -49,5 +49,4 @@
             @endforeach
         </div>
     </section>
-    <section class="section reviews" aria-labelledby="reviews-title"><div class="shell"><h2 id="reviews-title">Müşteri yorumları</h2><p>Henüz yayınlanmış müşteri yorumu bulunmuyor.</p></div></section>
 </x-site.layout>

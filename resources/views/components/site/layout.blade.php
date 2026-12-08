@@ -44,11 +44,35 @@
     <main id="icerik" tabindex="-1">{{ $slot }}</main>
     <footer class="site-footer">
         <div class="shell footer-grid">
-            <div><x-site.brand /><p>Kapı ve kilit ihtiyaçlarınız için servis bilgileri.</p></div>
-            <div><h2>Sayfalar</h2><ul><li><a href="{{ route('site.services') }}">Hizmetler</a></li><li><a href="{{ route('site.regions') }}">Hizmet Bölgeleri</a></li><li><a href="{{ route('site.about') }}">Hakkımızda</a></li></ul></div>
-            <div><h2>İletişim</h2><ul><li><a href="{{ route('site.contact') }}">İletişim Kanalları</a></li><li><a href="{{ route('site.contact') }}#servis-talebi">Servis Talebi</a></li><li><a href="{{ route('site.privacy') }}">Gizlilik ve KVKK</a></li></ul></div>
+            <div class="footer-intro">
+                <x-site.brand />
+                <p>Ev kapısı, kilit değişimi ve acil çilingir hizmetleri.</p>
+            </div>
+            <nav aria-label="Alt bilgi menüsü">
+                <h2>Sayfalar</h2>
+                <ul>
+                    <li><a href="{{ route('site.services') }}">Hizmetler</a></li>
+                    <li><a href="{{ route('site.regions') }}">Hizmet Bölgeleri</a></li>
+                    <li><a href="{{ route('site.about') }}">Hakkımızda</a></li>
+                </ul>
+            </nav>
+            <div class="footer-contact">
+                <h2>İletişim</h2>
+                <a href="{{ route('site.contact') }}#servis-talebi" class="footer-request">
+                    <span class="footer-icon"><x-site.icon name="pin" :size="19" /></span>
+                    <span>Servis Talebi</span>
+                    <x-site.icon name="arrow" :size="17" />
+                </a>
+                <a class="footer-channel" href="{{ route('site.contact') }}#kanallar">İletişim kanalları</a>
+            </div>
         </div>
-        <div class="shell footer-end"><span>© {{ now()->year }} {{ $name }}</span>@if(config('site.demo'))<span>Demo site · Hizmet ve bölge bilgileri örnektir.</span>@endif</div>
+        <div class="shell">
+            <div class="footer-end">
+                <span>© {{ now()->year }} {{ $name }}</span>
+                @if(config('site.demo'))<span>Demo site · Hizmet ve bölge bilgileri örnektir.</span>@endif
+                <a href="{{ route('site.privacy') }}">Gizlilik ve KVKK</a>
+            </div>
+        </div>
     </footer>
     <x-site.actions mobile />
 </body>

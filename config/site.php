@@ -8,6 +8,12 @@ return [
     'navy' => env('SITE_NAVY', '#0b1424'),
     'gold' => env('SITE_GOLD', '#e7b760'),
     'demo' => env('SITE_DEMO', true),
+    'service_images' => [
+        'ev-kapisi-acma' => 'ev-kapisi-acma.webp',
+        'kilit-degistirme' => 'kilit-degistirme.webp',
+        'kilit-gobegi-degistirme' => 'kilit-gobegi-degistirme.webp',
+        'acil-cilingir' => 'acil-cilingir.webp',
+    ],
     'regions' => [
         'Kadıköy' => 'Anadolu Yakası',
         'Üsküdar' => 'Anadolu Yakası',
