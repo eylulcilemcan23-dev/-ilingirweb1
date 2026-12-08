@@ -1,6 +1,6 @@
-# CilingirWeb v0.1.0
+# CilingirWeb v0.2.1
 
-7/24 mobil çilingir hizmeti için Türkçe web sitesi ve işletme yönetim sistemi. Aşama 01, Laravel uygulamasını, MySQL bağlantısını ve Filament yönetici panelini kurar. Yönetici paneli `/admin` yolundadır. Sağlık kontrolü `/up` yolundadır.
+7/24 mobil çilingir hizmeti için Türkçe web sitesi ve işletme yönetim sistemi. Aşama 02, Laravel ve Filament altyapısına Blade ve Tailwind CSS ile hazırlanmış müşteri sitesini ekler. Yönetici paneli `/admin` yolundadır. Sağlık kontrolü `/up` yolundadır.
 
 Önceki Next.js sürümüne Git geçmişindeki `17fa905` commit’inden erişilebilir.
 
@@ -82,3 +82,21 @@ Test sunucusu veya kullanıcısı farklıysa `DB_HOST`, `DB_PORT`, `DB_USERNAME`
 6. İlk yöneticiyi cPanel Terminal veya SSH üzerinden `php artisan cilingirweb:admin-olustur` ile oluşturun. HTTPS üzerinden `/up` yanıtını ve `/admin/login` oturum açma/çıkış akışını doğrulayın.
 
 Saat dilimi `Europe/Istanbul`, uygulama dili `tr` ve yedek dil `en` olarak ayarlanır. `.env`, üretilen anahtarlar, yerel veritabanları ve derleme çıktıları Git dışında tutulur.
+
+## Müşteri sitesi ve demo içeriği
+Sürümün kapsamı, doğrulama sonuçları ve Aşama 03 başlangıç noktası için [proje devir belgesine](DEVIR.md) bakın.
+
+Aşama 02 ile müşteri sitesi `/` adresinde açılır. Demo hizmetleri yerel veya inceleme ortamına yüklemek için migration'dan sonra şu komutu çalıştırın.
+
+```bash
+php artisan db:seed --class=DemoServiceSeeder
+npm run build
+```
+
+Seeder, mevcut hizmet kayıtlarını ezmez. Hizmetler `services` tablosunda başlık, URL adı, açıklama, sıralama, yayın ve demo alanlarıyla saklanır. Gösterim aynı Eloquent sorgusundan beslenir. Bir sonraki yönetim aşamasında Filament düzenleme ekranı bu tabloya bağlanabilir.
+
+- `SITE_NAME`, `SITE_LOGO`, `SITE_NAVY` ve `SITE_GOLD` marka görünümünü ayarlar. Logo için uygulamadan erişilebilen bir görsel yolu veya HTTPS adresi kullanın. Renkleri altı haneli hex olarak girin ve metin kontrastını doğrulayın.
+- `SITE_PHONE` ve `SITE_WHATSAPP` alanlarına uluslararası biçimde gerçek iletişim numaralarını girin. Alan boşsa ilgili düğme iletişim sayfasını açar.
+- Örnek hizmetler ve bölgeler `SITE_DEMO=true` ile gösterilir ve sayfalara indeksleme engeli eklenir. İletişim, gerçek servis kapsamı ve işletme aydınlatma metni hazırlandığında `SITE_DEMO=false` kullanın. Demo hizmetler bu durumda gizlenir.
+- Servis formu önizlemedir ve sunucuya veri göndermez. Konum özelliği HTTPS veya localhost ve kullanıcı izni gerektirir. Harita bağlantısı tarayıcıda hazırlanır. Dış haritayı ancak ziyaretçi bağlantıyı açarsa çağırır.
+- `public/images/door.webp` ana kapı görselidir. Hizmet kartları için aynı stilde dört WebP görseli üretildi. Üçüncü taraf stok görsel kullanılmadı.
