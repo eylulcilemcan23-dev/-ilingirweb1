@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PublicServiceRequestController;
 use App\Models\CustomerReview;
 use App\Models\Service;
 use App\Support\SiteContent;
@@ -42,3 +43,8 @@ Route::get('/sitemap.xml', function (SiteContent $content) {
 
     return response()->view('site.sitemap', compact('links'), 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
 })->name('site.sitemap');
+
+Route::post('/servis-talebi', [PublicServiceRequestController::class, 'store'])
+    ->middleware('throttle:service-intake')->name('site.request.store');
+Route::get('/servis-talebi/alindi', [PublicServiceRequestController::class, 'receipt'])
+    ->name('site.request.receipt');

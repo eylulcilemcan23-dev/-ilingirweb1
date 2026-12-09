@@ -2,15 +2,20 @@
 
 namespace App\Providers;
 
+use App\Models\Customer;
 use App\Models\CustomerReview;
 use App\Models\Service;
 use App\Models\ServiceRegion;
+use App\Models\ServiceRequest;
 use App\Models\SiteSetting;
 use App\Models\User;
 use App\Observers\AdminActivityObserver;
 use App\Policies\AdminContentPolicy;
 use App\Support\SiteContent;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,7 +27,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        foreach ([Service::class, ServiceRegion::class, CustomerReview::class] as $model) {
+        RateLimiter::for('service-intake', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+
+        foreach ([Service::class, ServiceRegion::class, CustomerReview::class, Customer::class, ServiceRequest::class] as $model) {
             Gate::policy($model, AdminContentPolicy::class);
         }
 

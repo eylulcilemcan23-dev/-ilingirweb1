@@ -1,4 +1,4 @@
-# CilingirWeb v0.3.0
+# CilingirWeb v0.4.0
 
 7/24 mobil çilingir hizmeti için Türkçe web sitesi ve işletme yönetim sistemi. Aşama 02, Laravel ve Filament altyapısına Blade ve Tailwind CSS ile hazırlanmış müşteri sitesini ekler. Yönetici paneli `/admin` yolundadır. Sağlık kontrolü `/up` yolundadır.
 
@@ -98,7 +98,7 @@ Seeder, mevcut hizmet kayıtlarını ezmez. Hizmetler `services` tablosunda baş
 - `SITE_NAME`, `SITE_LOGO`, `SITE_NAVY` ve `SITE_GOLD` marka görünümünü ayarlar. Logo için uygulamadan erişilebilen bir görsel yolu veya HTTPS adresi kullanın. Renkleri altı haneli hex olarak girin ve metin kontrastını doğrulayın.
 - `SITE_PHONE` ve `SITE_WHATSAPP` alanlarına uluslararası biçimde gerçek iletişim numaralarını girin. Alan boşsa ilgili düğme iletişim sayfasını açar.
 - Örnek hizmetler ve bölgeler `SITE_DEMO=true` ile gösterilir ve sayfalara indeksleme engeli eklenir. İletişim, gerçek servis kapsamı ve işletme aydınlatma metni hazırlandığında `SITE_DEMO=false` kullanın. Demo hizmetler bu durumda gizlenir.
-- Servis formu önizlemedir ve sunucuya veri göndermez. Konum özelliği HTTPS veya localhost ve kullanıcı izni gerektirir. Harita bağlantısı tarayıcıda hazırlanır. Dış haritayı ancak ziyaretçi bağlantıyı açarsa çağırır.
+- Servis formu talepleri kaydeder. Konum paylaşımı isteğe bağlıdır ve HTTPS veya localhost ile tarayıcı izni gerektirir. Ziyaretçi koordinatları gönderimden önce kaldırabilir. Harita sağlayıcısı yalnızca ziyaretçi dış bağlantıyı açtığında çağrılır.
 - `public/images/door.webp` ana kapı görselidir. Hizmet kartları için aynı stilde dört WebP görseli üretildi. Üçüncü taraf stok görsel kullanılmadı.
 
 ## Yönetim paneli
@@ -106,3 +106,13 @@ Seeder, mevcut hizmet kayıtlarını ezmez. Hizmetler `services` tablosunda baş
 Aşama 03, `/admin` altında hizmet, bölge, yorum, site ayarları ve SEO yönetimini ekler. Parola değişimine yönetici hesap menüsünden erişilir. Yorumlar ancak onaylanıp yayımlandığında sitede görünür. Görseller en fazla 2 MiB ve 4096 × 4096 piksel boyutunda JPEG, PNG veya WebP olarak yüklenebilir.
 
 Kurulumun ardından mevcut veritabanında `php artisan migrate` çalıştırın ve müşteri sitesi ile Filament teması için `npm run build` çıktısını dağıtın. Veritabanı ve `storage/app/private/site-media` klasörünü birlikte yedekleyin. Ayrıntılar [devir belgesinde](HANDOVER.md) yer alır.
+
+## Servis ve müşteri yönetimi
+
+Aşama 04 için `php artisan migrate` çalıştırın ve güncel Vite varlıklarını dağıtın. Üretimde HTTPS, `APP_DEBUG=false`, doğru işletme bilgileri ve işletmeye özgü KVKK aydınlatma metniyle çalışın. `SITE_DEMO=true` inceleme ortamında yalnızca sentetik kayıtlar kullanın.
+
+- Servis talepleri müşteri sitesinden veya paneldeki **Telefon Talebi Oluştur** işlemiyle alınır. Site ayarlarındaki servis anahtarı kapalıyken iki kanal da yeni kayıt oluşturamaz.
+- Telefon numarası normalleştirilerek müşteriyle eşleştirilir. Müşteri kartı düzenlenebilir ve önceki talebin adresi tarihsel kayıt olarak korunur.
+- Panel bildirimi, gösterge paneli ve servis listesi yaklaşık 10 saniyede bir yenilenir. Bildirimler uygulamanın veritabanındadır ve kuyruk işçisi, SMS ya da dış bildirim servisi gerektirmez.
+- Ücret TL olarak girilir ve kuruş cinsinden saklanır. Tahsilat yalnızca tamamlanan işler için kaydedilir. Tahsil edilmiş kayıt ikinci kez tahsil edilemez.
+- Veritabanı, depolama alanı ve yedeklere erişimi yetkili işletme hesaplarıyla sınırlayın. [Devir belgesi](HANDOVER.md) ve [test raporu](TEST_REPORT.md) ek işletim ayrıntılarını içerir.

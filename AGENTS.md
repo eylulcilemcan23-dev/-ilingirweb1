@@ -11,3 +11,4 @@
 - Codex, Claude ve MiMo çalışmaya başlamadan önce ROADMAP.md, PROJECT_STATUS.md ve HANDOVER.md dosyalarını oku. Değişen davranışları CHANGELOG.md, doğrulanan sonuçları TEST_REPORT.md içinde kaydet.
 - Filament içerik işlemlerinde yönetici politikalarını, kalıcı kimlik doğrulama ve CSRF denetimini koru. Kayıt geçmişine parola, içerik alanı değerleri veya dosya içeriği yazma.
 - Site metinlerini Blade ile kaçışlı göster. Görsel yüklemelerinde tür, boyut, boyutlar ve kayıt dosya yolu denetimlerini koru. Demo verileri ile gerçek yayın içeriğini ayrı tut.
+- Servis sürecinde durum geçişlerini ServiceWorkflow üzerinden yap. Tahsilatı kuruş cinsinden sakla ve eşzamanlı tekrar işlemlerini veritabanı kilidiyle önle. Kamuya açık yanıtlarda müşteri adı, telefon, adres veya koordinat yayınlama. Genel log ve bildirimlere müşteri kişisel verisi yazma.

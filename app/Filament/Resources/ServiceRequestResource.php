@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Enums\ServiceStatus;
+use App\Filament\Resources\ServiceRequest\Pages\ManageServiceRequests;
+use App\Filament\Resources\ServiceRequest\Pages\ViewServiceRequest;
+use App\Models\ServiceRequest;
+use BackedEnum;
+use Filament\Actions\ViewAction;
+use Filament\Resources\Resource;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+
+class ServiceRequestResource extends Resource
+{
+    protected static ?string $model = ServiceRequest::class;
+
+    protected static ?string $slug = 'servis-talepleri';
+
+    protected static ?string $modelLabel = 'Servis talebi';
+
+    protected static ?string $pluralModelLabel = 'Servis Talepleri';
+
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-document-list';
+
+    protected static ?int $navigationSort = -2;
+
+    public static function table(Table $table): Table
+    {
+        return $table->columns([
+            TextColumn::make('number')->label('Talep No')->searchable()->limit(10)->tooltip(fn (ServiceRequest $record) => $record->number),
+            TextColumn::make('name')->label('Müşteri')->searchable(['name', 'phone'])->wrap(),
+            TextColumn::make('service_title')->label('Hizmet')->wrap()->toggleable(),
+            TextColumn::make('district')->label('İlçe')->searchable()->toggleable(),
+            TextColumn::make('status')->label('Durum')->badge(),
+            TextColumn::make('created_at')->label('Talep zamanı')->dateTime('d.m.Y H:i')->sortable()->toggleable(),
+        ])->filters([
+            SelectFilter::make('status')->label('Durum')->options(ServiceStatus::options()),
+            SelectFilter::make('source')->label('Kanal')->options(['web' => 'Web', 'phone' => 'Telefon']),
+        ])->recordActions([ViewAction::make()->label('Talebi Aç')])
+            ->defaultSort('id', 'desc')->poll('10s');
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ManageServiceRequests::route('/'),
+            'view' => ViewServiceRequest::route('/{record}'),
+        ];
+    }
+}

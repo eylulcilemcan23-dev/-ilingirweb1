@@ -11,6 +11,11 @@ class AdminContentPolicy
         return (bool) $user->is_admin;
     }
 
+    public function view(User $user): bool
+    {
+        return (bool) $user->is_admin;
+    }
+
     public function create(User $user): bool
     {
         return (bool) $user->is_admin;
