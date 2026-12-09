@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\SubmitServiceRequest;
 use App\Services\ServiceIntake;
+use App\Support\LaunchReadiness;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Crypt;
@@ -17,8 +18,10 @@ class PublicServiceRequestController
         return Crypt::encryptString(Str::uuid().'|'.session()->token());
     }
 
-    public function store(SubmitServiceRequest $request, ServiceIntake $intake): RedirectResponse
+    public function store(SubmitServiceRequest $request, ServiceIntake $intake, LaunchReadiness $readiness): RedirectResponse
     {
+        abort_unless($readiness->canCollectPersonalData(), 503);
+
         try {
             [$key, $sessionToken] = array_pad(explode('|', Crypt::decryptString($request->validated('submission')), 2), 2, '');
             if (! Str::isUuid($key) || ! hash_equals($request->session()->token(), $sessionToken)) {

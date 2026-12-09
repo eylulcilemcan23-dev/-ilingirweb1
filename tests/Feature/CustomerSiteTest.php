@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Service;
+use App\Models\SiteSetting;
 use Database\Seeders\DemoServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -45,6 +46,7 @@ class CustomerSiteTest extends TestCase
     {
         config(['site.demo' => false]);
         $this->seed(DemoServiceSeeder::class);
+        SiteSetting::whereKey(1)->update(['data' => json_encode(['privacy' => str_repeat('Aydınlatma metni. ', 20)])]);
 
         $service = Service::query()->where('slug', 'ev-kapisi-acma')->sole();
         $this->get('/hizmetler/ev-kapisi-acma')->assertNotFound();

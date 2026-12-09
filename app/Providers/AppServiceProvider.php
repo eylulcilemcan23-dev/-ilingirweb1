@@ -29,6 +29,11 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if ($this->app->isProduction() && config('app.debug')) {
+            // Üretimde hata ayrıntıları ve ortam bilgileri asla gösterilmez.
+            config(['app.debug' => false]);
+        }
+
         $publicUrl = config('app.url');
         if (parse_url($publicUrl, PHP_URL_SCHEME) === 'https') {
             URL::useOrigin($publicUrl);

@@ -66,7 +66,8 @@ class ManageSite extends Page
                     TextInput::make('headline')->label('Ana sayfa başlığı')->maxLength(100),
                     Textarea::make('intro')->label('Ana sayfa açıklaması')->maxLength(300),
                     Textarea::make('about')->label('Hakkımızda')->maxLength(10000),
-                    Textarea::make('privacy')->label('Gizlilik ve KVKK aydınlatma metni')->maxLength(15000),
+                    Textarea::make('privacy')->label('Gizlilik ve KVKK aydınlatma metni')->maxLength(15000)->rows(10)
+                        ->helperText('Demo kapatıldığında bu metin en az 200 karakter olmadan servis formu ve arama motoru indekslemesi açılmaz.'),
                     Textarea::make('footer')->label('Alt bilgi içeriği')->maxLength(300),
                     Repeater::make('questions')->label('Sıkça sorulan sorular')->defaultItems(0)->maxItems(30)->schema([
                         TextInput::make('question')->label('Soru')->required()->maxLength(200),
@@ -75,7 +76,15 @@ class ManageSite extends Page
                 ]),
                 Tabs\Tab::make('SEO')->schema([
                     Toggle::make('indexable')->label('Arama motoru indekslemesine izin ver')->default(true)
-                        ->helperText('Demo modunda indeksleme kapalıdır. Robots.txt ve sitemap bu ayarı takip eder.'),
+                        ->helperText('Demo modunda veya nihai KVKK metni girilmeden indeksleme kapalıdır. Robots.txt ve sitemap bu ayarı takip eder.'),
+                    Section::make('Google araçları')->columns(2)->schema([
+                        TextInput::make('google_site_verification')->label('Search Console doğrulama kodu')
+                            ->helperText('Yalnızca meta etiketindeki content değerini girin.')
+                            ->regex('/^[A-Za-z0-9_-]{10,100}$/D')->maxLength(100),
+                        TextInput::make('google_analytics_id')->label('Google Analytics ölçüm kimliği (isteğe bağlı)')
+                            ->helperText('Örnek: G-XXXXXXX. Ziyaretçi onay vermeden yüklenmez; demo modunda kapalıdır.')
+                            ->regex('/^G-[A-Z0-9]{4,15}$/D')->maxLength(20),
+                    ]),
                     ...array_map(
                         fn ($key, $label) => Section::make($label)->schema([
                             TextInput::make("seo.$key.title")->label('Sayfa başlığı')->maxLength(100),

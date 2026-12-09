@@ -7,7 +7,13 @@ return [
     'whatsapp' => env('SITE_WHATSAPP'),
     'navy' => env('SITE_NAVY', '#0b1424'),
     'gold' => env('SITE_GOLD', '#e7b760'),
-    'demo' => env('SITE_DEMO', true),
+    'demo' => (bool) env('SITE_DEMO', true),
+    // Üretimde varsayılan olarak her yönetici için iki aşamalı doğrulama zorunludur.
+    'admin_mfa_required' => in_array(env('ADMIN_MFA_REQUIRED'), [null, ''], true)
+        ? env('APP_ENV') === 'production'
+        : filter_var(env('ADMIN_MFA_REQUIRED'), FILTER_VALIDATE_BOOL),
+    'google_site_verification' => env('GOOGLE_SITE_VERIFICATION'),
+    'google_analytics_id' => env('GOOGLE_ANALYTICS_ID'),
     'service_images' => [
         'ev-kapisi-acma' => 'ev-kapisi-acma.webp',
         'kilit-degistirme' => 'kilit-degistirme.webp',

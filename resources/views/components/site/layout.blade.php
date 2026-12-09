@@ -1,4 +1,4 @@
-@props(['title' => null, 'seo' => [], 'description' => 'Ev kapısı açma, kilit ve göbek değişimi için çilingir servis bilgileri.'])
+@props(['title' => null, 'seo' => [], 'schema' => null, 'description' => 'Ev kapısı açma, kilit ve göbek değişimi için çilingir servis bilgileri.'])
 @php
     $content = app(\App\Support\SiteContent::class);
     $page = str_replace('site.', '', request()->route()?->getName() ?? '');
@@ -11,27 +11,44 @@
     $navy = preg_match('/^#[a-f\d]{6}$/iD', app(\App\Support\SiteContent::class)->get('navy')) ? app(\App\Support\SiteContent::class)->get('navy') : '#0b1424';
     $gold = preg_match('/^#[a-f\d]{6}$/iD', app(\App\Support\SiteContent::class)->get('gold')) ? app(\App\Support\SiteContent::class)->get('gold') : '#e7b760';
     $pageTitle = ($title ? $title.' | ' : '').$name;
+    $description = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/u', ' ', (string) $description)), 160, '…');
+    $indexable = app(\App\Support\LaunchReadiness::class)->isIndexable();
+    $canonical = url()->current();
+    $structured = app(\App\Support\StructuredData::class);
+    $schemas = array_values(array_filter([$structured->business(), $schema]));
+    $verification = (string) $content->get('google_site_verification', config('site.google_site_verification'));
+    $analyticsId = (string) $content->get('google_analytics_id', config('site.google_analytics_id'));
+    $analyticsId = ! config('site.demo') && preg_match('/^G-[A-Z0-9]{4,15}$/D', $analyticsId) ? $analyticsId : null;
 @endphp
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="utf-8">
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ $description }}">
     <meta name="theme-color" content="{{ $navy }}">
-    @if (config('site.demo') || ! $content->get('indexable', true)) <meta name="robots" content="noindex, nofollow"> @endif
+    <meta name="robots" content="{{ $indexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow' }}">
+    @if (preg_match('/^[A-Za-z0-9_-]{10,100}$/D', $verification))
+        <meta name="google-site-verification" content="{{ $verification }}">
+    @endif
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="{{ $name }}">
     <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:image" content="{{ $shareImage }}">
+    <meta name="twitter:card" content="summary_large_image">
     @if($favicon = \App\Support\SiteImage::url($content->get('favicon')))
         <link rel="icon" href="{{ $favicon }}">
     @endif
-    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="canonical" href="{{ $canonical }}">
     <title>{{ $pageTitle }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @foreach ($schemas as $data)
+        <script type="application/ld+json">{!! \App\Support\StructuredData::encode($data) !!}</script>
+    @endforeach
 </head>
 <body style="--navy:{{ $navy }};--gold:{{ $gold }}">
     <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -90,5 +107,11 @@
         </div>
     </footer>
     <x-site.actions mobile />
+    @if ($analyticsId)
+        <div class="consent-bar" data-analytics="{{ $analyticsId }}" role="region" aria-label="Çerez tercihi" hidden>
+            <p>Ziyaret istatistikleri için Google Analytics çerezlerini yalnızca onay verirseniz kullanırız. <a href="{{ route('site.privacy') }}">Ayrıntılar</a></p>
+            <div><button type="button" class="button button-gold" data-consent="granted">Kabul Et</button><button type="button" class="button button-light" data-consent="denied">Reddet</button></div>
+        </div>
+    @endif
 </body>
 </html>

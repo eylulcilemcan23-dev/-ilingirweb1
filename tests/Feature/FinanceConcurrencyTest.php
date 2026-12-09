@@ -44,6 +44,12 @@ class FinanceConcurrencyTest extends TestCase
 
     public function test_two_independent_processes_cannot_book_the_same_service_twice(): void
     {
+        if (config('database.default') === 'sqlite' && PHP_VERSION_ID < 80400) {
+            // Laravel, SQLite IMMEDIATE işlem kipini yalnızca PHP 8.4+ ile uygular; 8.3'te test kararsızdır.
+            // Üretim veritabanı MySQL'dir ve bu test MySQL üzerinde her PHP sürümünde çalışır.
+            $this->markTestSkipped('SQLite eşzamanlılık testi PHP 8.4 veya üzerini gerektirir. MySQL ile çalıştırın.');
+        }
+
         config(['site.demo' => true]);
         $this->seed(DemoServiceSeeder::class);
         $admin = User::factory()->create(['is_admin' => true]);

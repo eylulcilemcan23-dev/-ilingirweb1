@@ -1,6 +1,7 @@
 @props(['services'])
 @php
-    $active = app(\App\Support\SiteContent::class)->get('service_active', true);
+    $active = app(\App\Support\SiteContent::class)->get('service_active', true)
+        && app(\App\Support\LaunchReadiness::class)->canCollectPersonalData();
     $previous = static fn (string $key) => is_scalar(old($key)) ? old($key) : null;
 @endphp
 <section id="servis-talebi" tabindex="-1" class="request-panel" aria-labelledby="request-title">
@@ -35,7 +36,7 @@
                 <input type="hidden" name="longitude" data-longitude value="{{ $previous('longitude') }}">
                 <button type="button" class="button button-light" data-location><x-site.icon name="pin" :size="18" /> Konumumu Al</button>
                 <button type="button" class="button button-light" data-remove-location @if(!$previous('latitude') || !$previous('longitude')) hidden @endif>Konumu Kaldır</button>
-                <a data-map hidden target="_blank" rel="noopener noreferrer">Haritada Aç</a>
+                <a data-map hidden href="#servis-talebi" target="_blank" rel="noopener noreferrer">Haritada Aç</a>
                 <button type="button" class="button button-light" data-copy hidden>Konum Bağlantısını Kopyala</button>
                 <p data-location-status role="status">{{ $previous('latitude') && $previous('longitude') ? 'Konum talebe eklendi.' : 'Konum paylaşımı isteğe bağlıdır. Eklerseniz talebinizle birlikte gönderilir.' }}</p>
             </div>

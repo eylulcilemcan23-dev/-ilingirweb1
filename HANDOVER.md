@@ -1,10 +1,10 @@
 # CilingirWeb proje devri
 
-Codex, Claude ve MiMo yeni çalışmaya [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md) ve [PROJECT_STATUS.md](PROJECT_STATUS.md) dosyalarından başlamalıdır. SQLite ve MySQL doğrulaması [TEST_REPORT.md](TEST_REPORT.md) dosyasındadır.
+Proje Aşama 06'dan itibaren Claude tarafından sürdürülür. Codex, Claude ve MiMo yeni çalışmaya [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md) ve [PROJECT_STATUS.md](PROJECT_STATUS.md) dosyalarından başlamalıdır. SQLite ve MySQL doğrulaması [TEST_REPORT.md](TEST_REPORT.md) dosyasındadır.
 
 ## Çalıştırma
 
-[README.md](README.md) üzerinden kurun. Aşama 03 dalında `php artisan migrate`, `php artisan filament:assets` ve `npm run build` çalıştırın. İlk yönetici için etkileşimli `php artisan cilingirweb:admin-olustur` komutu kullanılır. Yönetim paneli `/admin` adresindedir. Demo hizmetleri inceleme ortamına `php artisan db:seed --class=DemoServiceSeeder` ile eklenebilir.
+[README.md](README.md) üzerinden kurun. Güncel dalda `php artisan migrate`, `php artisan filament:assets` ve `npm run build` çalıştırın. İlk yönetici için etkileşimli `php artisan cilingirweb:admin-olustur` komutu kullanılır. Yönetim paneli `/admin` adresindedir. Demo hizmetleri inceleme ortamına `php artisan db:seed --class=DemoServiceSeeder` ile eklenebilir.
 
 ## Veri ve yetki
 
@@ -30,4 +30,17 @@ Tahsilat tamamlanan işte kaydedilir. Tutar kuruş cinsindendir, yöntem nakit/k
 - Para birimi TL, kalıcı hesap birimi kuruştur. PHP hesaplamaları tam sayıda kalır. Gün, hafta, ay ve yıl sınırları uygulamanın `Europe/Istanbul` saat dilimini kullanır.
 - SQLite `IMMEDIATE` işlemleriyle yazmaları sıraya alır. MySQL servis kaydını satır düzeyinde kilitler. İki ayrı süreçle mükerrer tahsilat kontrolü [TEST_REPORT.md](TEST_REPORT.md) dosyasında belgelenir.
 
-Aşama 06, kullanıcı onayından sonra başlayabilir.
+## Aşama 06 devri: güvenlik, SEO, performans (v0.6.0)
+
+- **2FA:** `App\Models\User` Filament `HasAppAuthentication` ve `HasAppAuthenticationRecovery` sözleşmelerini uygular. `users.app_authentication_secret` ve `app_authentication_recovery_codes` şifreli (`encrypted`) ve `$hidden`. Panel ayarı `AdminPanelProvider::multiFactorAuthentication()`; zorunluluk `config('site.admin_mfa_required')` (`ADMIN_MFA_REQUIRED`, üretimde varsayılan açık). Zorunluluk rota kaydında okunduğu için değişiklikten sonra `php artisan config:cache` yenilenmelidir. Yönetici telefonunu kaybederse kurtarma koduyla girer; kod da yoksa SSH'tan `php artisan tinker` ile ilgili kullanıcının iki alanı `null` yapılır ve yeni kurulum istenir.
+- **Başlıklar:** `App\Http\Middleware\SecurityHeaders` tüm web yanıtlarına eklenir (`bootstrap/app.php`). Tam `script-src` CSP yok; Livewire/Filament satır içi betikleri bozulur.
+- **Yayın kilidi:** `App\Support\LaunchReadiness` → `canCollectPersonalData()` (form/POST), `isIndexable()` (robots, sitemap, meta robots), `checks()` (`cilingirweb:yayin-kontrol`). KVKK metni en az 200 karakter olmalıdır.
+- **Yapılandırılmış veri:** `App\Support\StructuredData`. Mobil işletme olduğundan adres ve koordinat bilerek yok; puan/yorum üretilmez. Yeni alan eklerken yalnızca panelde girilen gerçek veriyi kullanın.
+- **Google:** `google_site_verification` ve `google_analytics_id` site ayarlarında (öncelikli) veya `.env`'de. Analytics `resources/js/app.js` içindeki onay bandından sonra yüklenir.
+- **İletişim düğmeleri:** `components/site/actions.blade.php`; numara yoksa `aria-disabled` pasif düğme.
+- **Hata sayfaları:** `resources/views/errors/*.blade.php`, veritabanına bağlı değildir (500/503'te de çalışır).
+- **Performans:** mobil menü ilk boyamada `html.js` sınıfıyla kapalı gelir; `door-800.webp` mobil varyant; liste dizinleri `2026_12_10_000000` migration'ında.
+- **Yedek:** `scripts/yedekle.sh`, `scripts/geri-yukle.sh`, rehber `docs/YEDEKLEME.md`.
+- **Test notu:** `FinanceConcurrencyTest` SQLite + PHP < 8.4'te atlanır; MySQL'de her zaman çalıştırın.
+
+Aşama 07 (gerçek hosting ve canlı yayın) kullanıcı onayından sonra başlayabilir.
