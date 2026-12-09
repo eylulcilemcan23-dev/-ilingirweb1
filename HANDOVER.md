@@ -51,4 +51,6 @@ Tahsilat tamamlanan işte kaydedilir. Tutar kuruş cinsindendir, yöntem nakit/k
 - **Belge kökü değiştirilemeyen hosting:** `kurulum/public_html-index.php` (`$app->usePublicPath(__DIR__)`), uygulama `~/cilingirweb` adında olmalı.
 - **Çeviri düzeltmesi:** `lang/vendor/filament-panels/tr/auth/multi-factor/recovery-codes-modal-content.php` (Filament güncellemesinde kontrol edin).
 - **Etiketler:** Claude oturumu GitHub'a etiket gönderemiyor (proxy 403). Etiketleri depo sahibi Releases sayfasından oluşturur.
-- **Kalan:** gerçek hosting kurulumu ve canlı testler (Aşama 08), ardından `v1.0.0` final etiketi.
+- **Durum:** Aşama 07 onaylandı, PR #6 `337deb0` ile birleştirildi. Paket `CilingirWeb-v1.0.0-rc1.zip`, SHA-256 `001cadff3d227d9df78f36a46a449f814b547b5535dfd077646bf494c1ee19bb`.
+- **Eksik etiket:** `v0.6.0` (`7c99c8d`) depo sahibi tarafından oluşturulmalı.
+- **Kalan (Aşama 08, onay bekliyor):** gerçek hosting kurulumu ve canlı testler; ardından aynı commit'ten `scripts/paket-olustur.sh v1.0.0` ile final paket ve `v1.0.0` etiketi. Yeni özellik geliştirilmeyecek.

@@ -8,6 +8,7 @@
 
 Hazır kurulum paketi ve belgeler:
 
+- [Sunucu gereksinimleri (minimum / önerilen)](docs/SUNUCU-GEREKSINIMLERI.md)
 - [Hosting kurulum rehberi](docs/HOSTING-KURULUM.md): cPanel, SSH'lı ve SSH'sız kurulum, HTTPS, belge kökü, cron, izinler.
 - [Müşteri kullanım kılavuzu](docs/KULLANIM-KILAVUZU.md)
 - [Yayın öncesi kontrol listesi](docs/YAYIN-KONTROL-LISTESI.md)
