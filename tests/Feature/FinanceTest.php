@@ -142,6 +142,30 @@ class FinanceTest extends TestCase
         $this->assertSame(2, $job->paymentCorrections()->count());
     }
 
+    public function test_turkish_period_dates_and_monday_buckets_exclude_outside_entries(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-09 12:00:00', 'Europe/Istanbul'));
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->actingAs($admin);
+        foreach (['2026-11-30' => '900', '2026-12-01' => '10', '2026-12-06' => '2', '2026-12-07' => '3', '2026-12-31' => '5', '2027-01-01' => '800'] as $date => $amount) {
+            app(FinanceLedger::class)->saveManual($admin, FinanceKind::Income, $this->entry(['occurred_on' => $date, 'amount' => $amount]));
+        }
+
+        Livewire::test(FinanceDashboard::class)
+            ->assertSet('customFrom', '01.12.2026')->assertSet('customTo', '31.12.2026')
+            ->call('selectPeriod', 'day')->assertSet('customFrom', '09.12.2026')->assertSet('customTo', '09.12.2026')
+            ->call('selectPeriod', 'week')->assertSet('customFrom', '07.12.2026')->assertSet('customTo', '13.12.2026')
+            ->call('selectPeriod', 'year')->assertSet('customFrom', '01.01.2026')->assertSet('customTo', '31.12.2026');
+
+        $result = app(FinanceReport::class)->summary(CarbonImmutable::parse('2026-12-01'), CarbonImmutable::parse('2026-12-31'));
+        $this->assertSame(['income' => 2000, 'expense' => 0], $result['totals']);
+        $this->assertSame([
+            '01.12' => ['income' => 1200, 'expense' => 0],
+            '07.12' => ['income' => 300, 'expense' => 0],
+            '28.12' => ['income' => 500, 'expense' => 0],
+        ], $result['buckets']);
+    }
+
     private function entry(array $overrides = []): array
     {
         return array_replace([
