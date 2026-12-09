@@ -9,7 +9,7 @@ use Illuminate\Validation\Rules\Password;
 
 class ChangePassword extends EditProfile
 {
-    protected static ?string $title = 'Parola Değiştir';
+    protected static ?string $title = 'Hesap Güvenliği';
 
     public function form(Schema $schema): Schema
     {

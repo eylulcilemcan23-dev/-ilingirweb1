@@ -67,3 +67,25 @@ Temel commit `d0d0a2c`, geliştirme dalı `feature/v0.5.0-finans-yonetimi`.
 | Statik kontroller | Pint, Vite üretim derlemesi, Laravel rota ve Blade önbelleği geçti. |
 
 Demo sentetik gelir-gider kayıtları ile izole SQLite üzerinde çalışır. Üretim cPanel hesabına dağıtım yapılmadı.
+
+# Aşama 06 test raporu
+
+Temel commit `bc0860e`, geliştirme dalı `feature/v0.6.0-guvenlik-seo`. Test ortamı: PHP 8.3.6 (CLI), Composer 2, Node.js 22, MySQL 8.4.13 (Docker), Chromium 1243 (Playwright), Lighthouse 12.
+
+| Kontrol | Sonuç |
+| --- | --- |
+| Devir doğrulaması (`bc0860e`, değişiklik öncesi) | SQLite'ta 24 test, 454 doğrulama geçti. Pint, Composer doğrulaması ve Vite derlemesi geçti. |
+| v0.6.0 SQLite (PHP 8.3) | 34 test geçti, 1 test atlandı, 552 doğrulama. Atlanan: `FinanceConcurrencyTest` (aşağıdaki not). |
+| v0.6.0 MySQL 8.4.13 | 35 test, 559 doğrulama geçti. Eşzamanlı tahsilat testi ayrıca 3 kez art arda geçti. |
+| Yeni güvenlik/SEO testleri (11) | Güvenlik başlıkları, HSTS, panel `no-store`; 2FA kodsuz/yanlış kodla giriş reddi ve doğru kodla giriş; sır ve kurtarma kodlarının şifreli saklanması; zorunlu 2FA yönlendirmesi; giriş deneme sınırı; demo indeks engeli; Locksmith/Service JSON-LD (adres/puan yok); geçersiz Google değerlerinin basılmaması; KVKK metni yokken formun kapalı olması ve yayın kontrolü hatası; pasif iletişim düğmeleri; Türkçe 404; üretimde demo seeder engeli; XSS kaçışı, kötü niyetli slug ve medya yol geçişi. |
+| Servis ve finans regresyonu | Önceki 24 testin tamamı (servis talebi, tahsilat, düzeltme, finans dönemleri, yetki) her iki veritabanında geçti. |
+| Statik kontroller | `vendor/bin/pint --test`, `composer validate --strict`, `route:cache`, `view:cache`, `config:cache` geçti. |
+| Güvenlik denetimi | `composer audit`: açık yok. `npm audit`: 0 açık. |
+| Üretim derlemesi | `npm run build` geçti. Site CSS 32,8 KB (gzip 6,6 KB), JS 3,0 KB (gzip 1,3 KB). |
+| Chromium | Masaüstü 1440 × 1000 ve iPhone 13: ana sayfa, iletişim, bölgeler, hizmet detayı, 404, panel finans, site ayarları SEO sekmesi, Hesap Güvenliği ve 2FA QR kurulum penceresi. Mobil menü aç/kapat ve Escape çalıştı. Konsolda yalnız 404 sayfasının beklenen 404 kaydı vardı. |
+| Lighthouse (mobil) | Canlı modda ana sayfa 99/100/100/100, hizmet ve bölge sayfaları 100/100/100/100; CLS 0. Ayrıntı: `docs/GUVENLIK-SEO-PERFORMANS.md`. |
+| Yedekleme | `yedekle.sh` → `geri-yukle.sh` MySQL 8.4 üzerinde uçtan uca denendi; bütünlük, görsel geri yükleme, eski görsellerin korunması, web kökü ve 600 dışı izin reddi doğrulandı. |
+
+Not: Laravel 12, SQLite için `IMMEDIATE` işlem kipini yalnızca PHP 8.4+'ta uygular. PHP 8.3'te SQLite eşzamanlılık testi kararsız olduğundan (değişiklik öncesi kodda da 6 denemede 2 hata) bu kombinasyonda atlanır. Üretim veritabanı MySQL'dir ve test MySQL'de satır kilidiyle her çalıştırmada geçmektedir. PHP 8.4 Docker imajına eklenti kurulumu bu ortamın ağ kısıtı nedeniyle yapılamadı.
+
+Gerçek hosting dağıtımı yapılmadı. Ekran görüntüleri `docs/ekran-goruntuleri/` altındadır ve yalnızca sentetik veriler içerir.

@@ -1,22 +1,9 @@
-# CilingirWeb v0.2.1 proje devri
+# CilingirWeb proje devri (özet)
 
-Güncel v0.3.0 devir bilgileri için [HANDOVER.md](HANDOVER.md) dosyasına bakın.
-Aşama 01 Laravel ve Filament altyapısını, Aşama 02 Blade ve Tailwind müşteri sitesini kapsar. Yönetici girişi `/admin/login`, uygulama sağlık kontrolü `/up`, müşteri sitesi `/` adresindedir.
+Bu dosya kısa giriş noktasıdır. Güncel ve ayrıntılı devir bilgisi [HANDOVER.md](HANDOVER.md) dosyasındadır.
 
-## Kurulum ve inceleme
-
-Yerel kurulum, MySQL, cPanel, üretim derlemesi ve ortam değişkenleri [README.md](README.md) içinde belgelenir. Kod değişikliklerinde [AGENTS.md](AGENTS.md) kuralları geçerlidir. Aşama 02 incelemesi [PR #1](https://github.com/eylulcilemcan23-dev/-ilingirweb1/pull/1) üzerinden izlenebilir.
-
-Müşteri sitesini örnek içerikle incelemek için migration sonrasında `php artisan db:seed --class=DemoServiceSeeder` ve `npm run build` çalıştırın. Demo verileri mevcut hizmetleri değiştirmez. Üretim yayını öncesinde gerçek işletme adı, iletişim kanalları, servis bölgeleri ve KVKK aydınlatma metni işletme tarafından sağlanmalıdır. Onaylanmış müşteri yorumları gelene kadar yorum bölümü yayınlanmaz.
-
-## Son doğrulama
-
-- SQLite ve MySQL 8.4 üzerinde 7 test ve 97 doğrulama.
-- Chromium ile 320–1440 piksel aralığında beş görünüm. Mobil iletişim düğmelerinde dokunma alanı ve görünür klavye odağı, hizmet kartlarında yükseklik ve metin, ana sayfadan servis talebine klavyeyle erişim kontrol edildi.
-- Üretim derlemesi ve Pint denetimi tamamlandı.
-
-## Aşama 03 için başlangıç noktası
-
-Hizmetler `App\Models\Service` Eloquent modeli ve `services` tablosu üzerinden sunulur. Filament hizmet yönetimi, onaydan sonra bu kayıtlara bağlanabilir. Yayın durumu ile demo durumu ayrı alanlardır. Yönetici yetki sınırı `User::canAccessPanel()` içinde uygulanır. Marka ve iletişim bilgileri `config/site.php` ile ortam değişkenlerinden okunur.
-
-Servis talebi formu ön yüz önizlemesidir. Sunucuya gönderim, kayıt ve bildirim akışları Aşama 04 kapsamındadır.
+- **Güncel sürüm:** v0.6.0 (inceleme, dal `feature/v0.6.0-guvenlik-seo`). Son onaylı sürüm v0.5.0 (`bc0860e`).
+- **Başlangıç sırası:** [AGENTS.md](AGENTS.md) → [ROADMAP.md](ROADMAP.md) → [PROJECT_STATUS.md](PROJECT_STATUS.md) → [HANDOVER.md](HANDOVER.md) → [TEST_REPORT.md](TEST_REPORT.md).
+- **Adresler:** müşteri sitesi `/`, yönetici girişi `/admin/login`, sağlık kontrolü `/up`.
+- **Kurulum:** [README.md](README.md). Yedekleme: [docs/YEDEKLEME.md](docs/YEDEKLEME.md). Güvenlik/SEO/performans: [docs/GUVENLIK-SEO-PERFORMANS.md](docs/GUVENLIK-SEO-PERFORMANS.md).
+- **Geliştirici geçmişi:** Aşama 01–05 Codex, Aşama 06 Claude tarafından yapıldı. Codex, Claude ve MiMo aynı kurallarla çalışır.

@@ -9,6 +9,12 @@ class DemoServiceSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->isProduction()) {
+            $this->command?->error('Demo kayıtları üretim ortamında oluşturulamaz.');
+
+            return;
+        }
+
         $services = [
             ['ev-kapisi-acma', 'Ev Kapısı Açma', 'Anahtar içeride kaldığında veya kapı kilitlendiğinde kapı tipine uygun açma desteği.', 'Kapının ve kilit sisteminin durumu yerinde değerlendirilir. İşlem öncesinde erişim yetkisi doğrulanır ve uygun yöntem açıklanır.', 'door'],
             ['kilit-degistirme', 'Kilit Değiştirme', 'Yeni taşındığınızda veya kilidiniz arızalandığında uyumlu bir kilitle değişim.', 'Mevcut mekanizma ve kapı özellikleri incelenir. Uyumlu seçenekler, parça ve işçilik kapsamı belirlendikten sonra kilit değiştirilir.', 'lock'],

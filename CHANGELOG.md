@@ -1,6 +1,20 @@
 # Değişiklik günlüğü
 
-## v0.5.0 · İnceleme
+## v0.6.0 · İnceleme
+
+- Yöneticiler için uygulama tabanlı iki aşamalı doğrulama ve 8 kurtarma kodu. Üretimde varsayılan olarak zorunlu (`ADMIN_MFA_REQUIRED`). Profil sayfası **Hesap Güvenliği** oldu.
+- Güvenlik başlıkları (nosniff, çerçeve engeli, Referrer/Permissions-Policy, temel CSP, HTTPS'te HSTS); panel ve makbuz sayfalarında önbellek ve indeksleme engeli.
+- Üretimde `APP_DEBUG` zorla kapatılır. Demo seeder üretimde çalışmaz. `php artisan cilingirweb:yayin-kontrol` komutu.
+- Demo kapalıyken nihai KVKK metni girilmeden servis formu kapalı ve site indekslenmez.
+- Telefon/WhatsApp numarası yoksa iletişim düğmeleri pasif.
+- Locksmith + Service yapılandırılmış verisi (adres/puan/yorum olmadan, hizmet bölgeleriyle), og:site_name, twitter kartı, sitemap `lastmod`, Search Console doğrulama ve onaya bağlı Google Analytics alanları. Robots.txt servis talebi yollarını engeller.
+- Hizmet ve bölge sayfalarında bölge/iç bağlantı içerikleri.
+- Mobil ana görsel varyantı (`srcset`), görsellerde lazy loading, mobil menü kaynaklı düzen kaymasının giderilmesi, liste sorguları için veritabanı dizinleri.
+- Türkçe 403/404/405/419/429/500/503 sayfaları.
+- `scripts/yedekle.sh` ve `scripts/geri-yukle.sh`; cPanel cron rehberi.
+- Düzeltme: Site ayarlarında SSS anahtarı yokken ana sayfanın hata vermesi.
+
+## v0.5.0 · Onaylandı
 
 - Tamamlanan ve tahsil edilen servisten otomatik, tekil gelir kaydı. Önceki tahsilatlar migration ile taşınır.
 - Manuel gelir, gider ekleme/düzenleme ve kategoriler.

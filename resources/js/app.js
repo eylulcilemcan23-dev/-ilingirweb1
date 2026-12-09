@@ -6,6 +6,7 @@ if (toggle && menu) {
     const setMenu = (open) => {
         toggle.setAttribute('aria-expanded', String(open));
         menu.hidden = mobile.matches && !open;
+        menu.classList.toggle('is-open', open);
     };
     const syncMenu = () => {
         toggle.hidden = !mobile.matches;
@@ -83,5 +84,35 @@ for (const form of document.querySelectorAll('[data-request-form]')) {
     });
     window.addEventListener('pageshow', () => {
         submit.disabled = false;
+    });
+}
+
+const consent = document.querySelector('[data-analytics]');
+if (consent) {
+    const id = consent.dataset.analytics;
+    const key = 'cilingirweb-analytics-consent';
+    const load = () => {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function gtag() { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', id, { anonymize_ip: true });
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+        document.head.append(script);
+    };
+    let choice = null;
+    try { choice = localStorage.getItem(key); } catch { /* depolama kapalı */ }
+    if (choice === 'granted') {
+        load();
+    } else if (choice !== 'denied') {
+        consent.hidden = false;
+    }
+    consent.addEventListener('click', (event) => {
+        const value = event.target.closest('[data-consent]')?.dataset.consent;
+        if (!value) return;
+        try { localStorage.setItem(key, value); } catch { /* depolama kapalı */ }
+        consent.hidden = true;
+        if (value === 'granted') load();
     });
 }

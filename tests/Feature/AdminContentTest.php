@@ -58,6 +58,9 @@ class AdminContentTest extends TestCase
         $service = Service::where('slug', 'ornek-servis')->sole();
 
         $this->get('/hizmetler/ornek-servis')->assertOk()->assertSee('Örnek SEO başlığı')->assertSee('Parça durumuna göre');
+        $this->get('/robots.txt')->assertOk()->assertSee("Disallow: /\n", false);
+        SiteSetting::whereKey(1)->update(['data' => json_encode(['privacy' => str_repeat('Aydınlatma metni. ', 20)])]);
+        app()->forgetScopedInstances();
         $this->get('/sitemap.xml')->assertOk()->assertSee('/hizmetler/ornek-servis');
         $this->get('/robots.txt')->assertOk()->assertSee('Sitemap:');
 

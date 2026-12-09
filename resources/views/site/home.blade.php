@@ -14,7 +14,11 @@
                 <div class="hero-note"><x-site.icon name="shield" :size="17" /> @if(! $content->get('phone') && ! $content->get('whatsapp')) İletişim bilgileri henüz tanımlanmadı. @else İşlem öncesi kapsam ve ücret bilgisi. @endif</div>
             </div>
             <figure class="hero-image">
-                <img src="{{ \App\Support\SiteImage::url($content->get('cover')) ?? asset('images/door.webp') }}" alt="" width="1200" height="800" fetchpriority="high">
+                @if($cover = \App\Support\SiteImage::url($content->get('cover')))
+                    <img src="{{ $cover }}" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
+                @else
+                    <img src="{{ asset('images/door.webp') }}" srcset="{{ asset('images/door-800.webp') }} 800w, {{ asset('images/door.webp') }} 1200w" sizes="(max-width: 960px) 100vw, 50vw" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
+                @endif
             </figure>
         </div>
     </section>
@@ -50,7 +54,8 @@
     <section class="section shell faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Sıkça sorulan sorular</h2>
         <div>
-            @foreach ($questions as $item)
+            @foreach ($questions as $key => $item)
+                @php($item = is_array($item) ? $item : ['question' => $key, 'answer' => $item])
                 <details><summary>{{ $item['question'] }} <x-site.icon name="plus" :size="19" /></summary><p>{{ $item['answer'] }}</p></details>
             @endforeach
         </div>

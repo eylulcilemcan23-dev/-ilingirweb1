@@ -14,3 +14,9 @@
 - Servis sürecinde durum geçişlerini ServiceWorkflow üzerinden yap. Tahsilatı kuruş cinsinden sakla ve eşzamanlı tekrar işlemlerini veritabanı kilidiyle önle. Kamuya açık yanıtlarda müşteri adı, telefon, adres veya koordinat yayınlama. Genel log ve bildirimlere müşteri kişisel verisi yazma.
 
 - Finans raporları ve tahsilatları için tam sayı kuruş kullan. Otomatik servis geliri eşsiz servis anahtarıyla tahsilat transaction'ında güncellenir. Tahsilat düzeltmelerini Finans Hareketleri ekranından doğrudan düzenleme; gerekçe ve önceki/sonraki değerler servis geçmişine yazılır.
+
+- Güvenlik (v0.6.0): Yönetici 2FA alanlarını şifreli ve gizli tut; sır veya kurtarma kodunu loglama, işlem geçmişine yazma veya test çıktısında gösterme. `SecurityHeaders` ara katmanını kaldırma. Üretimde `APP_DEBUG` açılmasına izin verme.
+- Yayın kilidi: Demo kapalıyken KVKK metni olmadan kişisel veri toplanmaz ve site indekslenmez; bu kontrolü `LaunchReadiness` üzerinden yap. Yayın öncesi `php artisan cilingirweb:yayin-kontrol` çalıştır.
+- SEO: Mobil çilingir için sahte adres, koordinat, puan veya yorum yayınlama. Yapılandırılmış veride yalnızca panelde girilmiş gerçek bilgileri kullan. Analytics kullanıcı onayı olmadan yüklenmez.
+- Yedekler herkese açık dizinlerde veya depo içinde tutulmaz. Gerçek yedek veya müşteri verisi commit'leme.
+- Testler: SQLite + PHP 8.3'te eşzamanlılık testi atlanır; veritabanı değişikliklerinde MySQL 8.4 test veritabanında tüm paketi çalıştır. Ücretli servis satın alma ve gerçek hosting değişikliği kullanıcı onayı gerektirir.

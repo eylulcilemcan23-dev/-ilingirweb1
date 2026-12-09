@@ -3,6 +3,7 @@
 use App\Http\Controllers\PublicServiceRequestController;
 use App\Models\CustomerReview;
 use App\Models\Service;
+use App\Support\LaunchReadiness;
 use App\Support\SiteContent;
 use App\Support\SiteImage;
 use Illuminate\Support\Facades\Route;
@@ -23,21 +24,21 @@ Route::view('/gizlilik-ve-kvkk', 'site.privacy')->name('site.privacy');
 Route::get('/medya/{image}', [SiteImage::class, 'show'])
     ->where('image', '[a-f0-9-]{36}\.(jpg|png|webp)')->name('site.media');
 
-Route::get('/robots.txt', function (SiteContent $content) {
-    $robots = "User-agent: *\nDisallow: /admin\n";
-    if (config('site.demo') || ! $content->get('indexable', true)) {
+Route::get('/robots.txt', function (LaunchReadiness $readiness) {
+    $robots = "User-agent: *\nDisallow: /admin\nDisallow: /servis-talebi\n";
+    if (! $readiness->isIndexable()) {
         return response($robots."Disallow: /\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 
     return response($robots.'Sitemap: '.route('site.sitemap')."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
 })->name('site.robots');
 
-Route::get('/sitemap.xml', function (SiteContent $content) {
+Route::get('/sitemap.xml', function (LaunchReadiness $readiness) {
     $links = [];
-    if (! config('site.demo') && $content->get('indexable', true)) {
-        $links = array_map(fn ($page) => route('site.'.$page), array_keys(SiteContent::PAGES));
-        foreach (Service::visibleOnSite()->pluck('slug') as $slug) {
-            $links[] = route('site.service', $slug);
+    if ($readiness->isIndexable()) {
+        $links = array_map(fn ($page) => ['loc' => route('site.'.$page), 'lastmod' => null], array_keys(SiteContent::PAGES));
+        foreach (Service::visibleOnSite()->get(['slug', 'updated_at']) as $service) {
+            $links[] = ['loc' => route('site.service', $service->slug), 'lastmod' => $service->updated_at?->toAtomString()];
         }
     }
 
