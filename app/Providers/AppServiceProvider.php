@@ -16,6 +16,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -27,6 +28,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $publicUrl = config('app.url');
+        if (parse_url($publicUrl, PHP_URL_SCHEME) === 'https') {
+            URL::useOrigin($publicUrl);
+            URL::forceHttps();
+        }
+
         RateLimiter::for('service-intake', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
 
         foreach ([Service::class, ServiceRegion::class, CustomerReview::class, Customer::class, ServiceRequest::class] as $model) {

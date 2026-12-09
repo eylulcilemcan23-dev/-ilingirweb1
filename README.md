@@ -1,4 +1,4 @@
-# CilingirWeb v0.4.0
+# CilingirWeb v0.4.1
 
 7/24 mobil çilingir hizmeti için Türkçe web sitesi ve işletme yönetim sistemi. Aşama 02, Laravel ve Filament altyapısına Blade ve Tailwind CSS ile hazırlanmış müşteri sitesini ekler. Yönetici paneli `/admin` yolundadır. Sağlık kontrolü `/up` yolundadır.
 
@@ -116,3 +116,9 @@ Aşama 04 için `php artisan migrate` çalıştırın ve güncel Vite varlıklar
 - Panel bildirimi, gösterge paneli ve servis listesi yaklaşık 10 saniyede bir yenilenir. Bildirimler uygulamanın veritabanındadır ve kuyruk işçisi, SMS ya da dış bildirim servisi gerektirmez.
 - Ücret TL olarak girilir ve kuruş cinsinden saklanır. Tahsilat yalnızca tamamlanan işler için kaydedilir. Tahsil edilmiş kayıt ikinci kez tahsil edilemez.
 - Veritabanı, depolama alanı ve yedeklere erişimi yetkili işletme hesaplarıyla sınırlayın. [Devir belgesi](HANDOVER.md) ve [test raporu](TEST_REPORT.md) ek işletim ayrıntılarını içerir.
+
+## HTTPS önizlemesi ve ters vekil
+
+TLS dıştaki vekil sunucuda sonlanıyorsa `APP_URL` değerini tarayıcıda açılan tam HTTPS adresine ayarlayın. Laravel, HTTPS olarak yapılandırılan bu adresi Vite varlıkları, işlem bağlantıları ve yönlendirmeler için kullanır. Ayrı bir HTTPS varlık sunucusu yoksa `ASSET_URL` boş kalmalıdır. HTTPS önizlemesinde `SESSION_SECURE_COOKIE=true` kullanın.
+
+`npm run build` sonrasında `public/build/manifest.json` ile `public/build/assets/` dizinini birlikte dağıtın. Ortam değişkenlerini güncellediğinizde eski yapılandırma önbelleğini temizleyip uygulama sürecini yeniden başlatın.

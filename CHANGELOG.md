@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## v0.4.1 · İnceleme
+
+- TLS sonlandıran ters vekil arkasında Vite CSS/JavaScript, form ve yönlendirme adresleri için yapılandırılan HTTPS kökeni kullanılır.
+
 ## v0.4.0 · İnceleme
 
 - Doğrulanan servis talebi formu, isteğe bağlı GPS ve oturuma bağlı teslim makbuzu.
