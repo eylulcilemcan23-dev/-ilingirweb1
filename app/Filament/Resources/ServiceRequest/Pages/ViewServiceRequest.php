@@ -7,7 +7,9 @@ use App\Enums\ServiceStatus;
 use App\Filament\Resources\ServiceRequestResource;
 use App\Models\ServiceRequest;
 use App\Services\ServiceWorkflow;
+use App\Support\Lira;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -55,18 +57,39 @@ class ViewServiceRequest extends ViewRecord
                 }),
             Action::make('payment')->label('Ücret ve Tahsilat')->visible(fn () => $record->status === ServiceStatus::Completed && ! $record->paid_at)
                 ->fillForm(fn () => [
-                    'amount' => $record->amount_minor !== null ? number_format($record->amount_minor / 100, 2, '.', '') : null,
+                    'amount' => $record->amount_minor !== null ? Lira::input($record->amount_minor) : null,
                     'payment_method' => $record->payment_method?->value,
                     'paid' => false,
-                ])->schema([
-                    TextInput::make('amount')->label('Ücret (TL)')->inputMode('decimal')->required(),
-                    Select::make('payment_method')->label('Ödeme yöntemi')->options(PaymentMethod::class),
-                    Toggle::make('paid')->label('Tahsil edildi')->default(false),
-                ])->action(function (array $data) use ($record) {
+                ])->schema($this->paymentFields())->action(function (array $data) use ($record) {
                     app(ServiceWorkflow::class)->savePayment($record, auth()->user(), $data);
                     $record->refresh();
                     Notification::make()->title('Ücret bilgisi kaydedildi')->success()->send();
                 }),
+            Action::make('correct_payment')->label('Tahsilatı Düzelt')->color('gray')
+                ->visible(fn () => $record->status === ServiceStatus::Completed && $record->paid_at !== null)
+                ->fillForm(fn () => [
+                    'amount' => Lira::input($record->amount_minor),
+                    'payment_method' => $record->payment_method?->value,
+                    'paid' => true,
+                    'revision' => $record->payment_revision,
+                ])->schema([
+                    ...$this->paymentFields(),
+                    Hidden::make('revision')->required(),
+                    Textarea::make('reason')->label('Düzeltme nedeni')->required()->maxLength(500),
+                ])->action(function (array $data) use ($record) {
+                    app(ServiceWorkflow::class)->correctPayment($record, auth()->user(), $data);
+                    $record->refresh();
+                    Notification::make()->title('Tahsilat düzeltildi')->success()->send();
+                }),
+        ];
+    }
+
+    private function paymentFields(): array
+    {
+        return [
+            TextInput::make('amount')->label('Ücret (TL)')->inputMode('decimal')->required()->rule(Lira::AMOUNT_RULE),
+            Select::make('payment_method')->label('Ödeme yöntemi')->options(PaymentMethod::class),
+            Toggle::make('paid')->label('Tahsil edildi')->default(false),
         ];
     }
 

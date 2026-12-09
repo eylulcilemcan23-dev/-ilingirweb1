@@ -1,6 +1,13 @@
 # Değişiklik günlüğü
 
-## v0.4.1 · İnceleme
+## v0.5.0 · İnceleme
+
+- Tamamlanan ve tahsil edilen servisten otomatik, tekil gelir kaydı. Önceki tahsilatlar migration ile taşınır.
+- Manuel gelir, gider ekleme/düzenleme ve kategoriler.
+- Dönem ve özel tarih filtreleri, gelir-gider grafikleri, ödeme yöntemi dağılımı ve güncel bekleyen tahsilatlar.
+- Kuruş bazlı hesaplar, işlemsel tahsilat ve önceki/sonraki değerleri tutan düzeltme geçmişi.
+
+## v0.4.1
 
 - TLS sonlandıran ters vekil arkasında Vite CSS/JavaScript, form ve yönlendirme adresleri için yapılandırılan HTTPS kökeni kullanılır.
 

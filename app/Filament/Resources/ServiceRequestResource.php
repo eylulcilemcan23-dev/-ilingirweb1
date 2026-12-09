@@ -10,6 +10,7 @@ use BackedEnum;
 use Filament\Actions\ViewAction;
 use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
@@ -37,6 +38,7 @@ class ServiceRequestResource extends Resource
             TextColumn::make('status')->label('Durum')->badge(),
             TextColumn::make('created_at')->label('Talep zamanı')->dateTime('d.m.Y H:i')->sortable()->toggleable(),
         ])->filters([
+            Filter::make('pending_collection')->label('Bekleyen tahsilat')->query(fn ($query) => $query->pendingCollection()),
             SelectFilter::make('status')->label('Durum')->options(ServiceStatus::options()),
             SelectFilter::make('source')->label('Kanal')->options(['web' => 'Web', 'phone' => 'Telefon']),
         ])->recordActions([ViewAction::make()->label('Talebi Aç')])

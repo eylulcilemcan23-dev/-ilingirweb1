@@ -5,7 +5,8 @@
 | 01 | Laravel, MySQL, Filament giriş ve cPanel altyapısı | Onaylandı · v0.1.0 |
 | 02 | Blade ve Tailwind müşteri sitesi | Onaylandı · v0.2.1 |
 | 03 | İşletme, site içeriği ve SEO yönetimi | Onaylandı · v0.3.0 |
-| 04 | Servis talepleri, müşteri sicili ve tahsilat hazırlığı | v0.4.0 · İnceleme |
-| 05 | Gelir-gider ve finans modülü | Kapsam ve onay bekleniyor |
+| 04 | Servis talepleri, müşteri sicili ve tahsilat hazırlığı | Onaylandı · v0.4.1 |
+| 05 | İşletme içi gelir-gider ve kazanç takibi | v0.5.0 · İnceleme |
+| 06 | Sonraki işletme modülü | Kapsam ve onay bekleniyor |
 
-Aşama 04 başlangıcı `a75d08b`, inceleme dalı `feature/v0.4.0-servis-yonetimi`. Proje kuralları ve ortak geliştirme işleyişi [AGENTS.md](AGENTS.md) dosyasındadır.
+Aşama 05 başlangıcı `d0d0a2c`, inceleme dalı `feature/v0.5.0-finans-yonetimi`. Proje kuralları ve ortak geliştirme işleyişi [AGENTS.md](AGENTS.md) dosyasındadır.

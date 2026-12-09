@@ -50,3 +50,20 @@ Temel commit `a75d08b`, geliştirme dalı `feature/v0.4.0-servis-yonetimi`.
 - İzole HTTPS ters vekilinde Chromium ile 1440 × 1000 masaüstü ve 390 × 844 mobil görünüm test edildi. CSS ve JavaScript 200, form POST 303 ve HTTPS onay sayfası başarılı. Karma içerik hatası gözlenmedi.
 - Cloud Browser, canlı önizlemenin OpenAI oturum açma yönlendirmesinde otomatik güvenlik incelemesiyle engellendi. Oturum gerektiren gerçek adres üzerindeki tarayıcı kontrolü bu nedenle tamamlanamadı. Ekran görüntüleri yerel HTTPS testinden alındı.
 - SQLite ve MySQL 8.4.10 üzerinde ayrı ayrı 19 test ve 366 doğrulama, Pint ve üretim derlemesi geçti. CSS/JavaScript kaynakları ve Blade tasarımı değişmedi.
+
+# Aşama 05 test raporu
+
+Temel commit `d0d0a2c`, geliştirme dalı `feature/v0.5.0-finans-yonetimi`.
+
+| Kontrol | Sonuç |
+| --- | --- |
+| PR #3 son teknik doğrulama | SQLite ve MySQL'de 19 test, 366 doğrulama. Vite manifest dosyaları, HTTPS varlık ve form adresleri, üretim derlemesi ve Pint geçti. |
+| v0.5.0 SQLite | 23 test, 444 doğrulama geçti. |
+| v0.5.0 MySQL 8.4.10 | 23 test, 444 doğrulama geçti. |
+| Eşzamanlı tahsilat | İki ayrı PHP süreci aynı tamamlanmış servisi aynı anda tahsil etmeyi denedi. Her iki veritabanında bir kayıt oluştu, diğer deneme mükerrer olarak reddedildi. |
+| Finans kuralları | Manuel tekrar gönderim, gider düzenleme, gelir/gider/net hesapları, geçersiz tutar, yetki, bekleyen ve iptal servisler, tahsilat düzeltmesi, geri alma ve yeniden tahsilat doğrulandı. |
+| Geçmiş veri | v0.4.1 demo veritabanındaki mevcut tamamlanmış tahsilat migration sonrası bir gelir kaydına taşındı. |
+| Chromium | 1440 × 1000 ve 390 × 844. Dönemler, özel tarih aralığı, hareket listesi, gelir/gider açma ve gider düzenleme formu geçti. |
+| Statik kontroller | Pint, Vite üretim derlemesi, Laravel rota ve Blade önbelleği geçti. |
+
+Demo sentetik gelir-gider kayıtları ile izole SQLite üzerinde çalışır. Üretim cPanel hesabına dağıtım yapılmadı.

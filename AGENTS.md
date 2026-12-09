@@ -12,3 +12,5 @@
 - Filament içerik işlemlerinde yönetici politikalarını, kalıcı kimlik doğrulama ve CSRF denetimini koru. Kayıt geçmişine parola, içerik alanı değerleri veya dosya içeriği yazma.
 - Site metinlerini Blade ile kaçışlı göster. Görsel yüklemelerinde tür, boyut, boyutlar ve kayıt dosya yolu denetimlerini koru. Demo verileri ile gerçek yayın içeriğini ayrı tut.
 - Servis sürecinde durum geçişlerini ServiceWorkflow üzerinden yap. Tahsilatı kuruş cinsinden sakla ve eşzamanlı tekrar işlemlerini veritabanı kilidiyle önle. Kamuya açık yanıtlarda müşteri adı, telefon, adres veya koordinat yayınlama. Genel log ve bildirimlere müşteri kişisel verisi yazma.
+
+- Finans raporları ve tahsilatları için tam sayı kuruş kullan. Otomatik servis geliri eşsiz servis anahtarıyla tahsilat transaction'ında güncellenir. Tahsilat düzeltmelerini Finans Hareketleri ekranından doğrudan düzenleme; gerekçe ve önceki/sonraki değerler servis geçmişine yazılır.

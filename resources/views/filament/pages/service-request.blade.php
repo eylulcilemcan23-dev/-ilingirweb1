@@ -1,5 +1,8 @@
 <x-filament-panels::page>
-    @php($request = $this->getRecord())
+    @php
+        $request = $this->getRecord();
+        $corrections = $request->paymentCorrections()->with('user')->latest('id')->get();
+    @endphp
     <div class="grid gap-4 lg:grid-cols-2">
         <x-filament::section heading="Talep bilgileri">
             <dl class="grid gap-3 text-sm">
@@ -25,9 +28,26 @@
             </div>
         </x-filament::section>
         <x-filament::section heading="Tahsilat">
-            <p>{{ $request->amount_minor === null ? 'Ücret henüz kaydedilmedi.' : number_format($request->amount_minor / 100, 2, ',', '.').' TL' }}</p>
+            <p>{{ $request->amount_minor === null ? 'Ücret henüz kaydedilmedi.' : \App\Support\Lira::format($request->amount_minor) }}</p>
             @if($request->payment_method)<p>{{ $request->payment_method->getLabel() }}</p>@endif
             <p>{{ $request->paid_at ? 'Tahsil edildi · '.$request->paid_at->format('d.m.Y H:i') : 'Tahsil edilmedi' }}</p>
+            @if($corrections->isNotEmpty())
+            <h3 class="mt-4 font-semibold">Tahsilat düzeltmeleri</h3>
+            <ul class="mt-3 grid gap-3 text-sm">
+                @foreach($corrections as $correction)
+                    @php
+                        $before = $correction->before;
+                        $after = $correction->after;
+                    @endphp
+                    <li>
+                        <p class="font-semibold">{{ $correction->reason }}</p>
+                        <p>{{ $correction->created_at->format('d.m.Y H:i') }} · {{ $correction->user?->name ?? 'Silinmiş hesap' }}</p>
+                        <p>Önce: {{ \App\Support\Lira::format($before['amount_minor']) }} · {{ \App\Enums\PaymentMethod::tryFrom($before['payment_method'] ?? '')?->getLabel() ?? 'Yöntem yok' }} · {{ $before['paid_at'] ? 'Tahsil edildi' : 'Bekliyor' }}</p>
+                        <p>Sonra: {{ \App\Support\Lira::format($after['amount_minor']) }} · {{ \App\Enums\PaymentMethod::tryFrom($after['payment_method'] ?? '')?->getLabel() ?? 'Yöntem yok' }} · {{ $after['paid_at'] ? 'Tahsil edildi' : 'Bekliyor' }}</p>
+                    </li>
+                @endforeach
+            </ul>
+            @endif
         </x-filament::section>
         <x-filament::section heading="Durum geçmişi">
             <ol class="grid gap-3 text-sm">
