@@ -20,3 +20,5 @@
 - SEO: Mobil çilingir için sahte adres, koordinat, puan veya yorum yayınlama. Yapılandırılmış veride yalnızca panelde girilmiş gerçek bilgileri kullan. Analytics kullanıcı onayı olmadan yüklenmez.
 - Yedekler herkese açık dizinlerde veya depo içinde tutulmaz. Gerçek yedek veya müşteri verisi commit'leme.
 - Testler: SQLite + PHP 8.3'te eşzamanlılık testi atlanır; veritabanı değişikliklerinde MySQL 8.4 test veritabanında tüm paketi çalıştır. Ücretli servis satın alma ve gerçek hosting değişikliği kullanıcı onayı gerektirir.
+- Üretim paketi (v1.0.0): Paketi yalnızca `scripts/paket-olustur.sh` ile üret; gizli bilgi denetimi geçmeden paylaşma. `.env`, yedek, log, veritabanı dosyası veya ilk yönetici bilgi dosyasını pakete, depoya ya da sohbete koyma. Kurulum komutunda parolayı konsola yazdırma.
+- Sürüm etiketleri: `v1.0.0` final etiketi gerçek hosting testleri tamamlanmadan ve kullanıcı onayı olmadan oluşturulmaz. Hosting, alan adı veya ücretli hizmet satın alma.

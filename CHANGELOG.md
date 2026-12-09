@@ -1,6 +1,15 @@
 # Değişiklik günlüğü
 
-## v0.6.0 · İnceleme
+## v1.0.0 · Sürüm adayı (gerçek hosting testi bekleniyor)
+
+- `php artisan cilingirweb:kurulum`: hosting gereksinim denetimi, `APP_KEY` üretimi, migration, demo kayıtlarının silinmesi, ilk yöneticinin rastgele geçici parolayla (yalnızca 600 izinli özel dosyada) oluşturulması, önbellekler ve yayın kontrolü. Tekrar çalıştırılması güvenlidir; SSH'sız hostingde cPanel Cron ile çalışır.
+- Yayın kontrolüne eklenenler: tüm yöneticilerde 2FA, demo kayıt yokluğu, ilk yönetici parola dosyasının silinmesi.
+- `scripts/paket-olustur.sh` ve `scripts/paket-denetle.sh`: cPanel kurulum ZIP'i ve gizli bilgi taraması.
+- `.env.uretim.example` ve belge kökü değiştirilemeyen hostingler için `kurulum/public_html-index.php`.
+- Hosting kurulum rehberi, müşteri kullanım kılavuzu, yayın öncesi kontrol listesi.
+- Düzeltmeler: kurtarma kodları penceresindeki çevrilmemiş “or” → “veya”; ilk 2FA kurulumunda gereksiz “Kurtarma kodları yenilendi” kaydı.
+
+## v0.6.0 · Onaylandı
 
 - Yöneticiler için uygulama tabanlı iki aşamalı doğrulama ve 8 kurtarma kodu. Üretimde varsayılan olarak zorunlu (`ADMIN_MFA_REQUIRED`). Profil sayfası **Hesap Güvenliği** oldu.
 - Güvenlik başlıkları (nosniff, çerçeve engeli, Referrer/Permissions-Policy, temel CSP, HTTPS'te HSTS); panel ve makbuz sayfalarında önbellek ve indeksleme engeli.

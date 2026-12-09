@@ -2,8 +2,10 @@
 
 namespace App\Support;
 
+use App\Console\Commands\Install;
 use App\Models\Service;
 use App\Models\ServiceRegion;
+use App\Models\User;
 
 class LaunchReadiness
 {
@@ -44,6 +46,10 @@ class LaunchReadiness
             'Telefon veya WhatsApp girildi' => $phone !== '' || $whatsapp !== '',
             'Nihai KVKK aydınlatma metni girildi' => $this->hasPrivacyNotice(),
             'Gerçek hizmet yayında' => Service::query()->where('is_published', true)->where('is_demo', false)->exists(),
+            'Demo hizmet/bölge kaydı yok' => ! Service::query()->where('is_demo', true)->exists()
+                && ! ServiceRegion::query()->where('is_demo', true)->exists(),
+            'Tüm yöneticilerde 2FA kurulu' => ! User::query()->where('is_admin', true)->whereNull('app_authentication_secret')->exists(),
+            'İlk yönetici parola dosyası silindi' => ! is_file(storage_path(Install::CREDENTIAL_FILE)),
             'Gerçek hizmet bölgesi tanımlı' => ServiceRegion::query()->where('is_active', true)->where('is_demo', false)->exists(),
         ];
     }

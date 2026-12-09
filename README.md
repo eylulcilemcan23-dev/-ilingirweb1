@@ -1,8 +1,21 @@
-# CilingirWeb v0.6.0
+# CilingirWeb v1.0.0 (sürüm adayı)
 
 7/24 mobil çilingir hizmeti için Türkçe web sitesi ve işletme yönetim sistemi. Aşama 02, Laravel ve Filament altyapısına Blade ve Tailwind CSS ile hazırlanmış müşteri sitesini ekler. Yönetici paneli `/admin` yolundadır. Sağlık kontrolü `/up` yolundadır.
 
 Önceki Next.js sürümüne Git geçmişindeki `17fa905` commit’inden erişilebilir.
+
+## Üretim kurulumu (müşteri teslimi)
+
+Hazır kurulum paketi ve belgeler:
+
+- [Hosting kurulum rehberi](docs/HOSTING-KURULUM.md): cPanel, SSH'lı ve SSH'sız kurulum, HTTPS, belge kökü, cron, izinler.
+- [Müşteri kullanım kılavuzu](docs/KULLANIM-KILAVUZU.md)
+- [Yayın öncesi kontrol listesi](docs/YAYIN-KONTROL-LISTESI.md)
+- [Yedekleme ve geri yükleme](docs/YEDEKLEME.md)
+- Paket üretimi: `scripts/paket-olustur.sh v1.0.0` → `dist/CilingirWeb-v1.0.0.zip` (Composer bağımlılıkları, derlenmiş CSS/JS ve Filament dosyaları dahil; `.env`, test, demo ve geliştirme dosyaları hariç). Paket `scripts/paket-denetle.sh` ile gizli bilgi taramasından geçmeden oluşmaz.
+- Sunucuda tek komut: `php artisan cilingirweb:kurulum --eposta=...` (SSH yoksa cPanel Cron ile bir kez).
+
+Aşağıdaki bölümler geliştirme ortamı içindir.
 
 ## Gereksinimler
 
