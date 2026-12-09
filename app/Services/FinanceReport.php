@@ -40,7 +40,7 @@ class FinanceReport
                 'week' => $row->occurred_on->startOfWeek(CarbonImmutable::MONDAY),
                 default => $row->occurred_on,
             };
-            $label = $start->format(match ($mode) {
+            $label = ($mode === 'week' ? $start->max($from) : $start)->format(match ($mode) {
                 'year' => 'Y',
                 'month' => 'm.Y',
                 default => 'd.m',

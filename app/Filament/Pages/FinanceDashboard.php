@@ -58,21 +58,23 @@ class FinanceDashboard extends Page
         };
 
         $this->period = $period;
-        $this->customFrom = $this->from = $from->toDateString();
-        $this->customTo = $this->to = $to->toDateString();
+        $this->from = $from->toDateString();
+        $this->to = $to->toDateString();
+        $this->customFrom = $from->format('d.m.Y');
+        $this->customTo = $to->format('d.m.Y');
         $this->resetValidation();
     }
 
     public function applyDateRange(): void
     {
         $data = $this->validate([
-            'customFrom' => ['required', 'date_format:Y-m-d'],
-            'customTo' => ['required', 'date_format:Y-m-d', 'after_or_equal:customFrom'],
+            'customFrom' => ['required', 'date_format:d.m.Y'],
+            'customTo' => ['required', 'date_format:d.m.Y', 'after_or_equal:customFrom'],
         ], [], ['customFrom' => 'başlangıç tarihi', 'customTo' => 'bitiş tarihi']);
 
         $this->period = 'custom';
-        $this->from = $data['customFrom'];
-        $this->to = $data['customTo'];
+        $this->from = CarbonImmutable::createFromFormat('!d.m.Y', $data['customFrom'])->toDateString();
+        $this->to = CarbonImmutable::createFromFormat('!d.m.Y', $data['customTo'])->toDateString();
     }
 
     protected function getViewData(): array

@@ -37,7 +37,7 @@ class FinanceEntryResource extends Resource
     public static function fields(FinanceKind $kind): array
     {
         return [
-            DatePicker::make('occurred_on')->label('Tarih')->default(today())->required(),
+            DatePicker::make('occurred_on')->label('Tarih')->native(false)->displayFormat('d.m.Y')->default(today())->required(),
             TextInput::make('amount')->label('Tutar (TL)')->inputMode('decimal')->required()->rule(Lira::AMOUNT_RULE),
             Select::make('category')->label('Kategori')->options($kind->categories())->required(),
             Select::make('payment_method')->label('Ödeme yöntemi')->options(PaymentMethod::class)->required($kind === FinanceKind::Income),

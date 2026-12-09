@@ -64,10 +64,10 @@ class FinanceTest extends TestCase
         $this->assertSame('−0,09 TL', Lira::format(-9));
 
         Livewire::test(FinanceDashboard::class)
-            ->set('customFrom', today()->subDays(3)->toDateString())
-            ->set('customTo', today()->subDay()->toDateString())
+            ->set('customFrom', today()->subDays(3)->format('d.m.Y'))
+            ->set('customTo', today()->subDay()->format('d.m.Y'))
             ->call('applyDateRange')->assertHasNoErrors()->assertSee('Bu dönemde gelir veya gider kaydı yok.')
-            ->set('customFrom', today()->toDateString())->call('applyDateRange')->assertHasErrors(['customTo']);
+            ->set('customFrom', today()->format('d.m.Y'))->call('applyDateRange')->assertHasErrors(['customTo']);
     }
 
     public function test_invalid_amounts_categories_and_unauthorized_finance_are_rejected(): void

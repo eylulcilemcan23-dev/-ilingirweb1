@@ -15,10 +15,10 @@
         </div>
         <form wire:submit="applyDateRange" class="mt-4 flex flex-wrap items-end gap-3">
             <label class="grid gap-1 text-sm" for="finance-from">Başlangıç
-                <x-filament::input.wrapper><x-filament::input id="finance-from" type="date" required wire:model="customFrom" /></x-filament::input.wrapper>
+                <x-filament::input.wrapper><x-filament::input id="finance-from" type="text" placeholder="GG.AA.YYYY" maxlength="10" size="12" required wire:model="customFrom" /></x-filament::input.wrapper>
             </label>
             <label class="grid gap-1 text-sm" for="finance-to">Bitiş
-                <x-filament::input.wrapper><x-filament::input id="finance-to" type="date" required wire:model="customTo" /></x-filament::input.wrapper>
+                <x-filament::input.wrapper><x-filament::input id="finance-to" type="text" placeholder="GG.AA.YYYY" maxlength="10" size="12" required wire:model="customTo" /></x-filament::input.wrapper>
             </label>
             <x-filament::button type="submit" color="gray">Tarih Aralığını Uygula</x-filament::button>
             @foreach($errors->all() as $message)<p class="w-full text-sm text-red-600" role="alert">{{ $message }}</p>@endforeach

@@ -7,6 +7,8 @@ return [
     'numeric' => ':attribute sayı olmalıdır.',
     'prohibited' => ':attribute gönderilemez.',
     'required_with' => ':values ile birlikte :attribute alanı zorunludur.',
+    'after_or_equal' => ':attribute, :date ile aynı gün veya daha sonra olmalıdır.',
+    'date_format' => ':attribute için geçerli bir tarih girin.',
     'array' => ':attribute alanı bir liste olmalıdır.',
     'current_password' => 'Mevcut parola hatalı.',
     'dimensions' => ':attribute izin verilen görsel boyutlarını aşıyor.',
