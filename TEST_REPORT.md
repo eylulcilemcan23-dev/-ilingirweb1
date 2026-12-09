@@ -89,3 +89,21 @@ Temel commit `bc0860e`, geliştirme dalı `feature/v0.6.0-guvenlik-seo`. Test or
 Not: Laravel 12, SQLite için `IMMEDIATE` işlem kipini yalnızca PHP 8.4+'ta uygular. PHP 8.3'te SQLite eşzamanlılık testi kararsız olduğundan (değişiklik öncesi kodda da 6 denemede 2 hata) bu kombinasyonda atlanır. Üretim veritabanı MySQL'dir ve test MySQL'de satır kilidiyle her çalıştırmada geçmektedir. PHP 8.4 Docker imajına eklenti kurulumu bu ortamın ağ kısıtı nedeniyle yapılamadı.
 
 Gerçek hosting dağıtımı yapılmadı. Ekran görüntüleri `docs/ekran-goruntuleri/` altındadır ve yalnızca sentetik veriler içerir.
+
+# Aşama 07 test raporu (v1.0.0 sürüm adayı)
+
+Temel commit `7c99c8d` (PR #5 birleştirmesi), geliştirme dalı `feature/v1.0.0-production-ready`. Ortam: PHP 8.3.6, MySQL 8.4.13 (Docker), Node.js 22, Chromium 1243.
+
+| Kontrol | Sonuç |
+| --- | --- |
+| Regresyon SQLite (PHP 8.3) | 38 test geçti, 1 bilinçli atlama (SQLite eşzamanlılık, PHP < 8.4), 584 doğrulama. |
+| Regresyon MySQL 8.4.13 | 39 test, 591 doğrulama geçti (servis, tahsilat, eşzamanlı tahsilat, finans, güvenlik, SEO, kurulum). |
+| Yeni kurulum testleri (4) | Yönetici e-postası olmadan kurulumun reddi; tek yönetici, 24 karakterli parola yalnız 0600 dosyada ve konsolda yok; demo bölgelerinin silinmesi; tekrar çalıştırmada ikinci yönetici oluşmaması; eksik PHP eklentisinde hiçbir değişiklik yapılmaması; gereksinim listesi; yayın kontrolünde 2FA maddesi; işlem geçmişi kayıtları; “veya” çevirisi. |
+| Kurulum paketi | `scripts/paket-olustur.sh` → ~35 MB ZIP. `public/build` (CSS/JS manifest), `public/css|js|fonts/filament`, `vendor` (geliştirme bağımlılıkları hariç), `.env.uretim.example`, `kurulum/public_html-index.php` mevcut. |
+| Gizli bilgi denetimi | `scripts/paket-denetle.sh` geçti: `.env`, veritabanı, log, anahtar/sertifika, kimlik dosyası yok; vendor içindeki üçüncü taraf test anahtarları ve 113 `.git` dizini temizlendi (denetim bunları ilk denemede yakaladı). |
+| Temiz kurulum (ZIP → boş MySQL 8.4) | `.env.uretim.example` → `.env`, `cilingirweb:kurulum --eposta=…`: gereksinimler [TAMAM], `APP_KEY` üretildi, 6 demo bölge silindi, 1 yönetici, parola dosyası 0600. İkinci çalıştırma yönetici oluşturmadı. |
+| Üretim modu tarayıcı testi | `/`, `/hizmetler`, `/iletisim`, `/up`, `/robots.txt`, `/admin/login` 200; `/olmayan` Türkçe 404; CSS/JS 200. Geçici parolayla giriş → zorunlu 2FA kurulum sayfası; 2FA kurulmadan `/admin/finans` açılmadı; QR sırrı + TOTP kodu + parola → 8 kurtarma kodu → etkinleştirme → Kontrol Paneli 200. Sır veritabanında şifreli. |
+| Belge kökü Yöntem B (`public_html`) | `kurulum/public_html-index.php` ile site, panel, Vite ve Filament varlıkları 200. |
+| Statik ve güvenlik | Pint, `composer validate --strict`, `composer audit` (açık yok), `npm audit` (0 açık), betik söz dizimi. |
+
+Gerçek cPanel hosting üzerinde kurulum yapılmadı (kapsam dışı). PHP yolu, `mysqldump` sürümü, AutoSSL ve cron davranışı gerçek hostingde Aşama 08'de doğrulanacaktır. v1.0.0 final etiketi bu testlerden sonra oluşturulacaktır.

@@ -43,4 +43,12 @@ Tahsilat tamamlanan işte kaydedilir. Tutar kuruş cinsindendir, yöntem nakit/k
 - **Yedek:** `scripts/yedekle.sh`, `scripts/geri-yukle.sh`, rehber `docs/YEDEKLEME.md`.
 - **Test notu:** `FinanceConcurrencyTest` SQLite + PHP < 8.4'te atlanır; MySQL'de her zaman çalıştırın.
 
-Aşama 07 (gerçek hosting ve canlı yayın) kullanıcı onayından sonra başlayabilir.
+## Aşama 07 devri: üretim paketi ve teslim (v1.0.0 sürüm adayı)
+
+- **Kurulum komutu:** `App\Console\Commands\Install` (`cilingirweb:kurulum`). Sıra: `HostRequirements` denetimi → `APP_KEY` yoksa `key:generate` → `migrate --force` → `SITE_DEMO=false` ise `is_demo` hizmet/bölgeleri siler → hiç yönetici yoksa `--eposta` ile rastgele 24 karakterli parolalı yönetici ve `storage/app/private/ilk-yonetici-bilgisi.txt` (0600) → üretimde `optimize` → `cilingirweb:yayin-kontrol`. Parola konsola yazılmaz (cron e-postasına sızmasın diye). Tekrar çalıştırılması güvenlidir.
+- **Gereksinimler:** `App\Support\HostRequirements` (PHP 8.3+, `composer check-platform-reqs --no-dev` eklentileri + `pdo_mysql`, `curl`, `xml`; yazılabilir dizinler; `public/build` ve Filament dosyaları). Yeni Composer bağımlılığı eklerken bu listeyi güncelleyin.
+- **Paket:** `scripts/paket-olustur.sh SÜRÜM` commit'lenmiş dosyalardan (`git archive`) üretir; `--no-dev` Composer, `npm run build`, `filament:assets`, vendor içindeki `.git`/test/fixture dizinlerini temizler, `scripts/paket-denetle.sh` ile tarar. `dist/` Git dışıdır. Paket ~35 MB, açılmış ~150 MB.
+- **Belge kökü değiştirilemeyen hosting:** `kurulum/public_html-index.php` (`$app->usePublicPath(__DIR__)`), uygulama `~/cilingirweb` adında olmalı.
+- **Çeviri düzeltmesi:** `lang/vendor/filament-panels/tr/auth/multi-factor/recovery-codes-modal-content.php` (Filament güncellemesinde kontrol edin).
+- **Etiketler:** Claude oturumu GitHub'a etiket gönderemiyor (proxy 403). Etiketleri depo sahibi Releases sayfasından oluşturur.
+- **Kalan:** gerçek hosting kurulumu ve canlı testler (Aşama 08), ardından `v1.0.0` final etiketi.

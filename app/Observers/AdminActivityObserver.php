@@ -28,7 +28,8 @@ class AdminActivityObserver
                 $this->record($model, $model->app_authentication_secret ? '2FA açıldı' : '2FA kapatıldı');
             }
 
-            if ($model->wasChanged('app_authentication_recovery_codes') && ! $model->wasChanged('app_authentication_secret')) {
+            if ($model->wasChanged('app_authentication_recovery_codes') && filled($model->getPrevious()['app_authentication_recovery_codes'] ?? null)
+                && filled($model->app_authentication_recovery_codes)) {
                 $this->record($model, 'Kurtarma kodları yenilendi');
             }
 

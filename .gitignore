@@ -29,8 +29,10 @@ Thumbs.db
 # Yerel veritabanları ve gizli dosyalar
 /database/*.sqlite*
 /.env.*
+!/.env.uretim.example
 !/.env.example
 *.pem
 /public/css/filament/
 /public/fonts/filament/
 /public/js/filament/
+/dist
