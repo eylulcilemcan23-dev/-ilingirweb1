@@ -18,6 +18,7 @@
     </div>
     <x-filament::section heading="Hızlı işlemler">
         <div class="flex flex-wrap gap-3">
+            <x-filament::button tag="a" color="gray" :href="\App\Filament\Pages\FinanceDashboard::getUrl()">Finans Paneli</x-filament::button>
             <x-filament::button tag="a" :href="\App\Filament\Resources\ServiceRequestResource::getUrl()">Servis Talepleri</x-filament::button>
             <x-filament::button tag="a" color="gray" :href="\App\Filament\Resources\ServiceResource::getUrl()">Hizmetleri Yönet</x-filament::button>
             <x-filament::button tag="a" color="gray" :href="\App\Filament\Resources\ServiceRegionResource::getUrl()">Bölgeleri Yönet</x-filament::button>

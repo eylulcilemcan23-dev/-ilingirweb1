@@ -1,4 +1,4 @@
-# CilingirWeb v0.4.1
+# CilingirWeb v0.5.0
 
 7/24 mobil çilingir hizmeti için Türkçe web sitesi ve işletme yönetim sistemi. Aşama 02, Laravel ve Filament altyapısına Blade ve Tailwind CSS ile hazırlanmış müşteri sitesini ekler. Yönetici paneli `/admin` yolundadır. Sağlık kontrolü `/up` yolundadır.
 
@@ -122,3 +122,11 @@ Aşama 04 için `php artisan migrate` çalıştırın ve güncel Vite varlıklar
 TLS dıştaki vekil sunucuda sonlanıyorsa `APP_URL` değerini tarayıcıda açılan tam HTTPS adresine ayarlayın. Laravel, HTTPS olarak yapılandırılan bu adresi Vite varlıkları, işlem bağlantıları ve yönlendirmeler için kullanır. Ayrı bir HTTPS varlık sunucusu yoksa `ASSET_URL` boş kalmalıdır. HTTPS önizlemesinde `SESSION_SECURE_COOKIE=true` kullanın.
 
 `npm run build` sonrasında `public/build/manifest.json` ile `public/build/assets/` dizinini birlikte dağıtın. Ortam değişkenlerini güncellediğinizde eski yapılandırma önbelleğini temizleyip uygulama sürecini yeniden başlatın.
+
+## Finans ve kazanç takibi
+
+`/admin/finans` günlük, haftalık, aylık ve yıllık görünüm ile özel tarih aralığını içerir. Tarih filtresi kayda alınmış gelir ve giderleri etkiler. Bekleyen tahsilat kutusu güncel açık bakiyeyi gösterir. Tutarı henüz girilmemiş tamamlanmış servisler bekleyen iş sayısına dahil edilir.
+
+`/admin/finans-hareketleri` ekranından manuel gelir eklenebilir, gider eklenip düzenlenebilir. Servisten gelen gelir satırı, ilgili servisin **Tahsilatı Düzelt** işlemiyle yönetilir. Tahsilatı geri alıp beklemeye döndürmek, gelir satırını rapor dışında bırakır. Düzeltme nedeni ve önceki/sonraki değerler servis ayrıntısında görülebilir.
+
+Mevcut veritabanında migration, daha önce tahsil edilmiş tamamlanan servisleri gelir tablosuna taşır. Üretim migration'ından önce veritabanını yedekleyin. Finans ekranları işletme içi takiptir. [Devir belgesi](HANDOVER.md) ve [test raporu](TEST_REPORT.md) teknik ayrıntıları içerir.

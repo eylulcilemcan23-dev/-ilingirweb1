@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Customer;
 use App\Models\CustomerReview;
+use App\Models\FinanceEntry;
 use App\Models\Service;
 use App\Models\ServiceRegion;
 use App\Models\ServiceRequest;
@@ -36,11 +37,11 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('service-intake', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
 
-        foreach ([Service::class, ServiceRegion::class, CustomerReview::class, Customer::class, ServiceRequest::class] as $model) {
+        foreach ([Service::class, ServiceRegion::class, CustomerReview::class, Customer::class, ServiceRequest::class, FinanceEntry::class] as $model) {
             Gate::policy($model, AdminContentPolicy::class);
         }
 
-        foreach ([Service::class, ServiceRegion::class, CustomerReview::class, SiteSetting::class, User::class] as $model) {
+        foreach ([Service::class, ServiceRegion::class, CustomerReview::class, SiteSetting::class, User::class, FinanceEntry::class] as $model) {
             $model::observe(AdminActivityObserver::class);
         }
     }

@@ -20,4 +20,14 @@ Müşteriler `customers`, talep anındaki iletişim/adres kopyaları ve tahsilat
 
 Web formu CSRF, oturuma bağlı bir defalık kayıt anahtarı, iki dakikalık içerik tekrarı denetimi, gizli spam alanı ve IP başına dakika sınırı uygular. GPS koordinatları çift olarak ve aralık denetimiyle kaydedilir. Talep ve müşteri ayrıntılarının tek erişim alanı yetkili paneldir. Genel SQL hata kayıtları sorgu parametresi içermez.
 
-Tahsilat tamamlanan işte kaydedilir. Tutar kuruş cinsindendir, yöntem nakit/kart/havale, tahsilat zamanı `paid_at` alanındadır. Tahsil edilen kayıt bu aşamada tekrar değiştirilemez. Finans modülü Aşama 05 kapsamındadır ve kullanıcı onayı beklenir.
+Tahsilat tamamlanan işte kaydedilir. Tutar kuruş cinsindendir, yöntem nakit/kart/havale, tahsilat zamanı `paid_at` alanındadır. Aşama 05'te tahsil edilmiş servis, gerekçeli düzeltme işlemiyle değiştirilebilir. Düzeltme geçmişi servis ayrıntısındadır.
+
+## Finans devri
+
+- `finance_entries` otomatik gelir ve manuel hareketlerin ortak tablosudur. `service_request_id` eşsizdir. Servis geliri ve tahsilat aynı transaction içinde güncellenir. Migration önceki tamamlanmış ve tahsil edilmiş servisleri bu tabloya taşır.
+- `payment_corrections` düzeltmenin yapan hesabını, tarihini, gerekçesini ve önceki/sonraki tutar, yöntem ve tahsilat zamanını tutar. Aynı kaydı açık tutan iki ekran arasında eski düzeltme sürümü reddedilir.
+- Tahsilat geri alınırsa finans satırı rapor dışında kalır. Servis yeniden tahsil edilirse aynı hareket satırı yeni tahsilatla güncellenir. Tutarla birlikte ödeme yöntemini düzeltmek, ilk tahsilat tarihini korur.
+- Para birimi TL, kalıcı hesap birimi kuruştur. PHP hesaplamaları tam sayıda kalır. Gün, hafta, ay ve yıl sınırları uygulamanın `Europe/Istanbul` saat dilimini kullanır.
+- SQLite `IMMEDIATE` işlemleriyle yazmaları sıraya alır. MySQL servis kaydını satır düzeyinde kilitler. İki ayrı süreçle mükerrer tahsilat kontrolü [TEST_REPORT.md](TEST_REPORT.md) dosyasında belgelenir.
+
+Aşama 06, kullanıcı onayından sonra başlayabilir.

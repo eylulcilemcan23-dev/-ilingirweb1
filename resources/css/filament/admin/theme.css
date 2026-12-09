@@ -15,3 +15,9 @@
     .admin-summary p { @apply mt-1 text-sm; }
     .fi-logo { font-weight: 800; }
 }
+
+@layer components {
+    .finance-track { @apply h-2.5 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800; }
+    .finance-bar { @apply block h-full rounded-full; width: var(--fill); background: #bf8e32; }
+    .finance-expense { background: #506884; }
+}

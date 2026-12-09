@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Models\AdminActivity;
 use App\Models\CustomerReview;
+use App\Models\FinanceEntry;
 use App\Models\Service;
 use App\Models\ServiceRegion;
 use App\Models\User;
@@ -45,6 +46,7 @@ class AdminActivityObserver
             Service::class => 'Hizmet',
             ServiceRegion::class => 'Hizmet bölgesi',
             CustomerReview::class => 'Müşteri yorumu',
+            FinanceEntry::class => 'Finans hareketi',
             User::class => 'Yönetici hesabı',
             default => 'Site ayarları',
         };
