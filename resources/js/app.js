@@ -28,6 +28,15 @@ for (const button of document.querySelectorAll('[data-location]')) {
     const status = controls.querySelector('[data-location-status]');
     const map = controls.querySelector('[data-map]');
     const copy = controls.querySelector('[data-copy]');
+    const latitude = controls.querySelector('[data-latitude]');
+    const longitude = controls.querySelector('[data-longitude]');
+    const remove = controls.querySelector('[data-remove-location]');
+
+    remove.addEventListener('click', () => {
+        latitude.value = longitude.value = '';
+        map.hidden = copy.hidden = remove.hidden = true;
+        status.textContent = 'Konum talebe eklenmeyecek.';
+    });
 
     button.addEventListener('click', () => {
         map.hidden = true;
@@ -40,12 +49,15 @@ for (const button of document.querySelectorAll('[data-location]')) {
         button.disabled = true;
         status.textContent = 'Tarayıcınızdan konum izni bekleniyor…';
         navigator.geolocation.getCurrentPosition(({ coords }) => {
+            latitude.value = coords.latitude.toFixed(6);
+            longitude.value = coords.longitude.toFixed(6);
             map.href = 'https://www.google.com/maps/search/?api=1&query=' +
-                encodeURIComponent(coords.latitude.toFixed(6) + ',' + coords.longitude.toFixed(6));
+                encodeURIComponent(latitude.value + ',' + longitude.value);
+            remove.hidden = false;
             map.hidden = false;
             copy.hidden = !navigator.clipboard;
             button.disabled = false;
-            status.textContent = 'Konum hazır. Haritayı açabilir veya bağlantıyı kopyalayabilirsiniz.';
+            status.textContent = 'Konum talebe eklendi. İsterseniz kaldırabilirsiniz.';
         }, () => {
             button.disabled = false;
             status.textContent = 'Konum alınamadı. İzinleri kontrol edin veya adresinizi açıklama alanına yazın.';
@@ -59,5 +71,17 @@ for (const button of document.querySelectorAll('[data-location]')) {
         } catch {
             status.textContent = 'Bağlantı kopyalanamadı. Harita bağlantısını doğrudan açabilirsiniz.';
         }
+    });
+}
+
+document.querySelector('#servis-hatalari')?.focus();
+
+for (const form of document.querySelectorAll('[data-request-form]')) {
+    const submit = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', () => {
+        submit.disabled = true;
+    });
+    window.addEventListener('pageshow', () => {
+        submit.disabled = false;
     });
 }

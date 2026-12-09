@@ -1,6 +1,12 @@
 <?php
 
 return [
+    'accepted' => ':attribute kabul edilmelidir.',
+    'between' => ['numeric' => ':attribute :min ile :max arasında olmalıdır.'],
+    'decimal' => ':attribute en fazla izin verilen ondalık basamak sayısını aşmamalıdır.',
+    'numeric' => ':attribute sayı olmalıdır.',
+    'prohibited' => ':attribute gönderilemez.',
+    'required_with' => ':values ile birlikte :attribute alanı zorunludur.',
     'array' => ':attribute alanı bir liste olmalıdır.',
     'current_password' => 'Mevcut parola hatalı.',
     'dimensions' => ':attribute izin verilen görsel boyutlarını aşıyor.',

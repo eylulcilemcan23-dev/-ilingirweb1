@@ -14,4 +14,10 @@ Codex, Claude ve MiMo yeni çalışmaya [AGENTS.md](AGENTS.md), [ROADMAP.md](ROA
 - Yönetici geçmişi işlem adı, işlem yapan hesap, kayıt türü/numarası ve zaman içerir. Yorum ve hizmet içeriği düz metin olarak kaçışlı gösterilir.
 - `SITE_DEMO=true` demo kayıtlarını gösterir ve indekslemeyi kapatır. Gerçek bilgiler tamamlandığında demo modu kapatılabilir. SEO sekmesinden indeksleme ayrıca kapatılabilir.
 
-Bir sonraki aşamaya kullanıcı onayıyla geçin. Servis talebi Aşama 04 kapsamındadır.
+## Servis ve tahsilat devri
+
+Müşteriler `customers`, talep anındaki iletişim/adres kopyaları ve tahsilat `service_requests`, durum geçmişi `service_request_events`, panel bildirimleri `notifications` tablolarındadır. `ServiceIntake` iki giriş kanalının doğrulamasını ve müşteri eşleştirmesini, `ServiceWorkflow` izinli geçişleri ve kilitli tahsilat güncellemesini yönetir.
+
+Web formu CSRF, oturuma bağlı bir defalık kayıt anahtarı, iki dakikalık içerik tekrarı denetimi, gizli spam alanı ve IP başına dakika sınırı uygular. GPS koordinatları çift olarak ve aralık denetimiyle kaydedilir. Talep ve müşteri ayrıntılarının tek erişim alanı yetkili paneldir. Genel SQL hata kayıtları sorgu parametresi içermez.
+
+Tahsilat tamamlanan işte kaydedilir. Tutar kuruş cinsindendir, yöntem nakit/kart/havale, tahsilat zamanı `paid_at` alanındadır. Tahsil edilen kayıt bu aşamada tekrar değiştirilemez. Finans modülü Aşama 05 kapsamındadır ve kullanıcı onayı beklenir.

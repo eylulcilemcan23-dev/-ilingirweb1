@@ -29,6 +29,8 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->profile(ChangePassword::class, isSimple: false)
             ->databaseTransactions()
+            ->databaseNotifications()
+            ->databaseNotificationsPollingInterval('10s')
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->brandName(config('app.name'))
             ->defaultAvatarProvider(LocalAvatarProvider::class)

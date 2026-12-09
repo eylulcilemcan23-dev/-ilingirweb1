@@ -1,6 +1,18 @@
 # Değişiklik günlüğü
 
-## v0.3.0 · İnceleme
+## v0.4.1 · İnceleme
+
+- TLS sonlandıran ters vekil arkasında Vite CSS/JavaScript, form ve yönlendirme adresleri için yapılandırılan HTTPS kökeni kullanılır.
+
+## v0.4.0 · İnceleme
+
+- Doğrulanan servis talebi formu, isteğe bağlı GPS ve oturuma bağlı teslim makbuzu.
+- Eşsiz telefonla müşteri eşleştirme, müşteri geçmişi ve telefonla açılan servis kayıtları.
+- Yönetici servis durumları, iptal nedeni, notlar, harita ve telefon kısayolları.
+- Veritabanı bildirimleri, otomatik panel yenilemesi, günlük istek ve tahsilat göstergeleri.
+- Tamamlanan işlerde kuruş bazlı ödeme bilgisi ve mükerrer tahsilat koruması.
+
+## v0.3.0
 
 - Türkçe, açık ve koyu temalı Filament kontrol paneli. Gerçek veri tabanı sayaçları, servis durumu, hızlı işlemler ve yönetici geçmişi.
 - Hizmet, bölge ve yorum yönetimi. Hizmet görselleri, isteğe bağlı fiyat, yayın durumu, sıralama ve SEO.

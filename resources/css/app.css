@@ -93,9 +93,12 @@
     .request-panel { @apply grid gap-6 rounded-2xl border border-[#e2d4b8] bg-[#f6efdf] p-5 sm:p-9 lg:grid-cols-[.78fr_1.22fr]; }
     .request-panel > div > p { @apply my-3 text-[#535967]; }
     .request-fields { @apply grid gap-3 sm:grid-cols-2; align-content: start; }
-    .request-fields label { @apply grid gap-1.5 text-sm font-semibold; }
-    .request-fields :is(input, select, textarea) { @apply min-h-11 w-full rounded-md border border-[#cfc4b0] bg-white px-3 py-2.5 font-normal; }
+    .request-fields :is(label, .request-field) { @apply grid gap-1.5 text-sm font-semibold; }
+    .request-fields :is(input:not([type=checkbox]), select, textarea) { @apply min-h-11 w-full rounded-md border border-[#cfc4b0] bg-white px-3 py-2.5 font-normal; }
     .field-wide { grid-column: 1 / -1; }
+    .request-fields .request-privacy { @apply flex min-h-11 items-center gap-3; }
+    .request-privacy input { @apply size-5 shrink-0 accent-[#9a641d]; }
+    .request-fields button:disabled { @apply cursor-wait opacity-70; }
     .location-controls { @apply flex flex-wrap items-center gap-2; }
     .location-controls a { @apply px-2 py-3 text-sm font-bold underline; }
     .location-controls p { @apply w-full text-sm text-[#454d5b]; }
@@ -147,7 +150,7 @@
         .hero .actions .button { @apply px-2 text-sm sm:text-base; }
         .hero-image { aspect-ratio: 1.55; }
         .service-image { aspect-ratio: 1.85; }
-        .request-fields :is(input, select, textarea) { @apply text-base; }
+        .request-fields :is(input:not([type=checkbox]), select, textarea) { @apply text-base; }
         .main-nav { @apply flex-col items-start gap-1; }
         .main-nav a { @apply inline-flex min-h-11 items-center; }
         .mobile-actions { @apply fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-white/15 px-3 pt-2; background: var(--navy); padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
