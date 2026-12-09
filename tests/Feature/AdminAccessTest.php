@@ -28,7 +28,7 @@ class AdminAccessTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->get('/admin/login')->assertOk();
+        $this->withoutVite()->get('/admin/login')->assertOk();
 
         Livewire::test(Login::class)
             ->fillForm(['email' => $user->email, 'password' => 'password'])
@@ -43,7 +43,7 @@ class AdminAccessTest extends TestCase
     {
         $admin = User::factory()->create(['is_admin' => true]);
 
-        $this->get('/admin/login')->assertOk();
+        $this->withoutVite()->get('/admin/login')->assertOk();
 
         Livewire::test(Login::class)
             ->fillForm(['email' => $admin->email, 'password' => 'yanlis-parola'])
@@ -65,7 +65,7 @@ class AdminAccessTest extends TestCase
     public function test_repeated_failed_attempts_limit_admin_login(): void
     {
         $admin = User::factory()->create(['is_admin' => true]);
-        $this->get('/admin/login')->assertOk();
+        $this->withoutVite()->get('/admin/login')->assertOk();
 
         $login = Livewire::test(Login::class);
 

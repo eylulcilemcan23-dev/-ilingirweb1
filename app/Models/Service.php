@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Service extends Model
 {
-    protected $fillable = ['slug', 'title', 'summary', 'description', 'icon', 'position', 'is_published', 'is_demo'];
+    protected $fillable = ['slug', 'title', 'summary', 'description', 'icon', 'position', 'is_published', 'is_demo', 'image', 'price', 'seo_title', 'seo_description', 'seo_image'];
 
     protected function casts(): array
     {

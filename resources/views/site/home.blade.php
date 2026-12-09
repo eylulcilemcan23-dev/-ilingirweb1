@@ -1,16 +1,20 @@
+@php($content = app(\App\Support\SiteContent::class))
 <x-site.layout title="7/24 Acil Çilingir Hizmeti" description="Kapı açma, kilit değiştirme, kilit göbeği değiştirme ve acil çilingir hizmetleri.">
     <section class="hero">
         <div class="shell hero-grid">
             <div class="hero-copy">
                 @if(config('site.demo'))<span class="hero-label"><span></span> Demo site</span>@endif
-                <h1>7/24 Acil<br><em>Çilingir Hizmeti</em></h1>
-                <p>Kapıda kaldığınızda ya da kilidinizi yenilemek istediğinizde ihtiyacınıza uygun çilingir desteği.</p>
+                <h1>@if($headline = $content->get('headline')){{ $headline }}@else 7/24 Acil<br><em>Çilingir Hizmeti</em>@endif</h1>
+                <p>{{ $content->get('intro', 'Kapıda kaldığınızda ya da kilidinizi yenilemek istediğinizde ihtiyacınıza uygun çilingir desteği.') }}</p>
+                @if(! $content->get('service_active', true))
+                    <p>Servis şu anda geçici olarak kapalı.</p>
+                @endif
                 <x-site.actions />
                 <a class="hero-request" href="#servis-talebi">Servis Talebi <x-site.icon name="arrow" :size="17" /></a>
-                <div class="hero-note"><x-site.icon name="shield" :size="17" /> @if(config('site.demo')) İletişim bilgileri henüz tanımlanmadı. @else İşlem öncesi kapsam ve ücret bilgisi. @endif</div>
+                <div class="hero-note"><x-site.icon name="shield" :size="17" /> @if(! $content->get('phone') && ! $content->get('whatsapp')) İletişim bilgileri henüz tanımlanmadı. @else İşlem öncesi kapsam ve ücret bilgisi. @endif</div>
             </div>
             <figure class="hero-image">
-                <img src="{{ asset('images/door.webp') }}" alt="Lacivert ahşap kapıda pirinç kapı kolu ve kilit" width="1200" height="800" fetchpriority="high">
+                <img src="{{ \App\Support\SiteImage::url($content->get('cover')) ?? asset('images/door.webp') }}" alt="" width="1200" height="800" fetchpriority="high">
             </figure>
         </div>
     </section>
@@ -42,12 +46,27 @@
         <x-site.regions />
     </section>
     <div class="section shell request-wrap"><x-site.request :$services /></div>
+    @if($questions = $content->get('questions', []))
     <section class="section shell faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Sıkça sorulan sorular</h2>
         <div>
-            @foreach (config('site.questions') as $question => $answer)
-                <details><summary>{{ $question }} <x-site.icon name="plus" :size="19" /></summary><p>{{ $answer }}</p></details>
+            @foreach ($questions as $item)
+                <details><summary>{{ $item['question'] }} <x-site.icon name="plus" :size="19" /></summary><p>{{ $item['answer'] }}</p></details>
             @endforeach
         </div>
     </section>
+    @endif
+    @if($reviews->isNotEmpty())
+        <section class="section shell" aria-labelledby="reviews-title">
+            <div class="section-head"><h2 id="reviews-title">Müşteri yorumları</h2></div>
+            <div class="region-list">
+                @foreach($reviews as $review)
+                    <blockquote class="rounded-lg border border-[#e6dfd0] bg-white p-5">
+                        <p>{{ $review->body }}</p>
+                        <footer class="mt-3 font-semibold">{{ $review->display_name }}</footer>
+                    </blockquote>
+                @endforeach
+            </div>
+        </section>
+    @endif
 </x-site.layout>

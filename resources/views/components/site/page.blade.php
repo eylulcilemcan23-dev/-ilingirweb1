@@ -1,5 +1,5 @@
-@props(['title', 'description'])
-<x-site.layout :$title :$description>
+@props(['title', 'description', 'seo' => []])
+<x-site.layout :$title :$description :$seo>
     <section class="sub-hero"><div class="shell"><a href="{{ route('site.home') }}">Ana Sayfa</a><h1>{{ $title }}</h1><p>{{ $description }}</p></div></section>
     <div class="shell section">{{ $slot }}</div>
 </x-site.layout>

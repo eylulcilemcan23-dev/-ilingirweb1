@@ -3,7 +3,7 @@
         <h2>İletişim kanalları</h2>
         <ul class="channel-list">
             @foreach (['phone' => 'Telefon', 'whatsapp' => 'WhatsApp'] as $key => $label)
-                @php($number = preg_replace('/[^0-9]/', '', (string) config('site.'.$key)))
+                @php($number = preg_replace('/[^0-9]/', '', (string) app(\App\Support\SiteContent::class)->get($key)))
                 <li><x-site.icon :name="$key === 'phone' ? 'phone' : 'chat'" />
                     <div><strong>{{ $label }}</strong>
                         @if($number)
@@ -15,6 +15,12 @@
                 </li>
             @endforeach
         </ul>
+        @if($email = app(\App\Support\SiteContent::class)->get('email'))
+            <p class="mt-3"><a class="text-link" href="mailto:{{ $email }}">{{ $email }}</a></p>
+        @endif
+        @if($hours = app(\App\Support\SiteContent::class)->get('hours'))
+            <p>{{ $hours }}</p>
+        @endif
     </section>
     <x-site.request :$services />
 </x-site.page>

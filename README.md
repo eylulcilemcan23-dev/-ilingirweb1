@@ -1,4 +1,4 @@
-# CilingirWeb v0.2.1
+# CilingirWeb v0.3.0
 
 7/24 mobil çilingir hizmeti için Türkçe web sitesi ve işletme yönetim sistemi. Aşama 02, Laravel ve Filament altyapısına Blade ve Tailwind CSS ile hazırlanmış müşteri sitesini ekler. Yönetici paneli `/admin` yolundadır. Sağlık kontrolü `/up` yolundadır.
 
@@ -100,3 +100,9 @@ Seeder, mevcut hizmet kayıtlarını ezmez. Hizmetler `services` tablosunda baş
 - Örnek hizmetler ve bölgeler `SITE_DEMO=true` ile gösterilir ve sayfalara indeksleme engeli eklenir. İletişim, gerçek servis kapsamı ve işletme aydınlatma metni hazırlandığında `SITE_DEMO=false` kullanın. Demo hizmetler bu durumda gizlenir.
 - Servis formu önizlemedir ve sunucuya veri göndermez. Konum özelliği HTTPS veya localhost ve kullanıcı izni gerektirir. Harita bağlantısı tarayıcıda hazırlanır. Dış haritayı ancak ziyaretçi bağlantıyı açarsa çağırır.
 - `public/images/door.webp` ana kapı görselidir. Hizmet kartları için aynı stilde dört WebP görseli üretildi. Üçüncü taraf stok görsel kullanılmadı.
+
+## Yönetim paneli
+
+Aşama 03, `/admin` altında hizmet, bölge, yorum, site ayarları ve SEO yönetimini ekler. Parola değişimine yönetici hesap menüsünden erişilir. Yorumlar ancak onaylanıp yayımlandığında sitede görünür. Görseller en fazla 2 MiB ve 4096 × 4096 piksel boyutunda JPEG, PNG veya WebP olarak yüklenebilir.
+
+Kurulumun ardından mevcut veritabanında `php artisan migrate` çalıştırın ve müşteri sitesi ile Filament teması için `npm run build` çıktısını dağıtın. Veritabanı ve `storage/app/private/site-media` klasörünü birlikte yedekleyin. Ayrıntılar [devir belgesinde](HANDOVER.md) yer alır.

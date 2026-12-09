@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use App\Models\SiteSetting;
+use App\Support\SiteContent;
+use App\Support\SiteImage;
+use BackedEnum;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\DB;
+
+class ManageSite extends Page
+{
+    protected static ?string $slug = 'site-ayarlari';
+
+    protected static ?string $title = 'Site Ayarları';
+
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-cog-6-tooth';
+
+    protected static ?int $navigationSort = 4;
+
+    protected string $view = 'filament.pages.manage-site';
+
+    public array $data = [];
+
+    public function mount(): void
+    {
+        $settings = SiteSetting::findOrFail(1);
+        $this->form->fill($settings->data);
+    }
+
+    public function form(Schema $schema): Schema
+    {
+        return $schema->model(SiteSetting::findOrFail(1))->statePath('data')->components([
+            Tabs::make('Site ayarları')->tabs([
+                Tabs\Tab::make('İşletme')->schema([
+                    Section::make('İşletme ve çalışma saatleri')->columns(2)->schema([
+                        TextInput::make('name')->label('İşletme adı')->placeholder(config('site.name'))->maxLength(100),
+                        TextInput::make('hours')->label('Çalışma saatleri')->maxLength(160),
+                        TextInput::make('phone')->label('Telefon')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
+                        TextInput::make('whatsapp')->label('WhatsApp')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
+                        TextInput::make('email')->label('E-posta')->email()->maxLength(190),
+                        Toggle::make('service_active')->label('Servis aktif')->default(true),
+                        Repeater::make('socials')->label('Sosyal medya')->defaultItems(0)->maxItems(10)->schema([
+                            TextInput::make('label')->label('Platform adı')->required()->maxLength(60),
+                            TextInput::make('url')->label('Bağlantı')->required()->rule('url:https')->maxLength(240),
+                        ])->columns(2)->columnSpanFull(),
+                    ]),
+                ]),
+                Tabs\Tab::make('Görünüm')->columns(2)->schema([
+                    SiteImage::settingField('logo', 'Logo'),
+                    SiteImage::settingField('favicon', 'Favicon'),
+                    TextInput::make('navy')->label('Lacivert ana renk')->placeholder(config('site.navy'))->regex('/^#[0-9a-fA-F]{6}$/D'),
+                    TextInput::make('gold')->label('Altın vurgu rengi')->placeholder(config('site.gold'))->regex('/^#[0-9a-fA-F]{6}$/D'),
+                    SiteImage::settingField('cover', 'Ana sayfa kapak görseli')->columnSpanFull(),
+                ]),
+                Tabs\Tab::make('İçerik')->schema([
+                    TextInput::make('headline')->label('Ana sayfa başlığı')->maxLength(100),
+                    Textarea::make('intro')->label('Ana sayfa açıklaması')->maxLength(300),
+                    Textarea::make('about')->label('Hakkımızda')->maxLength(10000),
+                    Textarea::make('privacy')->label('Gizlilik ve KVKK aydınlatma metni')->maxLength(15000),
+                    Textarea::make('footer')->label('Alt bilgi içeriği')->maxLength(300),
+                    Repeater::make('questions')->label('Sıkça sorulan sorular')->defaultItems(0)->maxItems(30)->schema([
+                        TextInput::make('question')->label('Soru')->required()->maxLength(200),
+                        Textarea::make('answer')->label('Cevap')->required()->maxLength(2000),
+                    ]),
+                ]),
+                Tabs\Tab::make('SEO')->schema([
+                    Toggle::make('indexable')->label('Arama motoru indekslemesine izin ver')->default(true)
+                        ->helperText('Demo modunda indeksleme kapalıdır. Robots.txt ve sitemap bu ayarı takip eder.'),
+                    ...array_map(
+                        fn ($key, $label) => Section::make($label)->schema([
+                            TextInput::make("seo.$key.title")->label('Sayfa başlığı')->maxLength(100),
+                            TextInput::make("seo.$key.description")->label('Meta açıklaması')->maxLength(200),
+                            SiteImage::settingField("seo.$key.image", 'Paylaşım görseli'),
+                        ])->collapsible()->collapsed(),
+                        array_keys(SiteContent::PAGES),
+                        SiteContent::PAGES,
+                    ),
+                ]),
+            ])->columnSpanFull(),
+        ]);
+    }
+
+    public function save(): void
+    {
+        DB::transaction(function () {
+            $settings = SiteSetting::query()->lockForUpdate()->findOrFail(1);
+            $settings->update(['data' => $this->form->getState()]);
+        });
+
+        Notification::make()->title('Site ayarları kaydedildi')->success()->send();
+    }
+}
