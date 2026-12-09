@@ -1,6 +1,6 @@
 # Değişiklik günlüğü
 
-## v1.0.0 · Sürüm adayı (gerçek hosting testi bekleniyor)
+## v1.0.0-rc1 · Onaylandı (sürüm adayı; final etiketi gerçek hosting testinden sonra)
 
 - `php artisan cilingirweb:kurulum`: hosting gereksinim denetimi, `APP_KEY` üretimi, migration, demo kayıtlarının silinmesi, ilk yöneticinin rastgele geçici parolayla (yalnızca 600 izinli özel dosyada) oluşturulması, önbellekler ve yayın kontrolü. Tekrar çalıştırılması güvenlidir; SSH'sız hostingde cPanel Cron ile çalışır.
 - Yayın kontrolüne eklenenler: tüm yöneticilerde 2FA, demo kayıt yokluğu, ilk yönetici parola dosyasının silinmesi.

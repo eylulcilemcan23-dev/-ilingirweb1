@@ -4,6 +4,8 @@ Bu rehber, cPanel kullanan paylaşımlı hosting için yazılmıştır. Kurulum 
 
 ## 1. Hosting gereksinimleri
 
+Minimum ve önerilen özelliklerin ayrı listesi: [SUNUCU-GEREKSINIMLERI.md](SUNUCU-GEREKSINIMLERI.md).
+
 | | Minimum | Önerilen |
 | --- | --- | --- |
 | PHP | 8.3 | 8.4 |
