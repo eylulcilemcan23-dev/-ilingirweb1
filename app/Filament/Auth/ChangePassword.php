@@ -2,6 +2,7 @@
 
 namespace App\Filament\Auth;
 
+use App\Support\SiteImage;
 use Closure;
 use Filament\Auth\Pages\EditProfile;
 use Filament\Schemas\Schema;
@@ -14,8 +15,11 @@ class ChangePassword extends EditProfile
     public function form(Schema $schema): Schema
     {
         return $schema->components([
+            SiteImage::field('avatar', 'Profil fotoğrafı')
+                ->avatar()->imageEditor()->circleCropper()
+                ->preventFilePathTampering(allowFilePathUsing: fn (string $file): bool => auth()->user()?->avatar === $file)
+                ->helperText('Sağ üstte görünen yuvarlak resim. JPG, PNG veya WEBP, en fazla 2 MB.'),
             $this->getPasswordFormComponent()
-                ->required()
                 ->rule(Password::min(12))->helperText('En az 12 karakter. Harf, rakam ve sembol karıştırın.')
                 ->rule(fn () => function (string $attribute, mixed $value, Closure $fail): void {
                     if (! is_string($value) || strlen($value) > 72 || str_contains($value, "\0")) {

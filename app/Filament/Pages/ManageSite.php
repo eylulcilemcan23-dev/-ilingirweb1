@@ -61,11 +61,11 @@ class ManageSite extends Page
                     ]),
                 ]),
                 Tabs\Tab::make('Görünüm')->columns(2)->schema([
-                    SiteImage::settingField('logo', 'Logo'),
-                    SiteImage::settingField('favicon', 'Favicon'),
+                    SiteImage::settingField('logo', 'Logo')->helperText('Sol üstte işletme adının yanında görünür. Kare resim en iyisi.'),
+                    SiteImage::settingField('favicon', 'Sekme simgesi (favicon)')->helperText('Tarayıcı sekmesinde görünen küçük simge.'),
                     TextInput::make('navy')->label('Lacivert ana renk')->placeholder(config('site.navy'))->regex('/^#[0-9a-fA-F]{6}$/D'),
                     TextInput::make('gold')->label('Altın vurgu rengi')->placeholder(config('site.gold'))->regex('/^#[0-9a-fA-F]{6}$/D'),
-                    SiteImage::settingField('cover', 'Ana sayfa kapak görseli')->columnSpanFull(),
+                    SiteImage::settingField('cover', 'Ana sayfa kapak görseli')->helperText('Ana sayfada sağdaki büyük fotoğraf. Boş bırakılırsa varsayılan kapı görseli kullanılır. Yatay resim önerilir.')->columnSpanFull(),
                 ]),
                 Tabs\Tab::make('İçerik')->schema([
                     TextInput::make('badge')->label('Başlık üstü etiket')->placeholder('Güvenilir çilingir hizmeti')->maxLength(60),
