@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Enums\ServiceStatus;
 use App\Filament\Resources\ServiceRequest\Pages\ManageServiceRequests;
 use App\Filament\Resources\ServiceRequest\Pages\ViewServiceRequest;
+use App\Http\Controllers\RequestTrackingController;
 use App\Models\ServiceRequest;
 use BackedEnum;
 use Filament\Actions\ViewAction;
@@ -31,7 +32,8 @@ class ServiceRequestResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->columns([
-            TextColumn::make('number')->label('Talep No')->searchable()->limit(10)->tooltip(fn (ServiceRequest $record) => $record->number),
+            TextColumn::make('number')->label('Takip Kodu')->searchable()->weight('bold')->copyable()->copyMessage('Takip kodu kopyalandı')
+                ->formatStateUsing(fn (string $state): string => RequestTrackingController::code($state))->tooltip(fn (ServiceRequest $record) => 'Talep No: '.$record->number),
             TextColumn::make('name')->label('Müşteri')->searchable(['name', 'phone'])->wrap(),
             TextColumn::make('service_title')->label('Hizmet')->wrap()->toggleable(),
             TextColumn::make('district')->label('İlçe')->searchable()->toggleable(),
