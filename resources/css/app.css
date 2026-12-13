@@ -137,7 +137,13 @@
 
     .region-note { @apply mb-5 text-sm text-[#535967]; }
     .region-list { @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-3; }
-    .region-list li { @apply flex items-center gap-3 rounded-lg border border-[#e6dfd0] bg-white p-4; }
+    ul.region-list { @apply grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4; }
+    .region-list li { @apply flex min-w-0 items-center gap-3 rounded-lg border border-[#e6dfd0] bg-white p-4; }
+    @media (max-width: 640px) {
+        ul.region-list li { @apply gap-2 px-3 py-2.5 text-sm; }
+        ul.region-list li svg { @apply size-4 shrink-0; }
+        ul.region-list small { display: none; }
+    }
     .region-list svg, .channel-list svg { color: #8a5816; }
     .region-list small { @apply mt-1 block text-[#535967]; }
     .request-wrap { @apply pt-0; }
