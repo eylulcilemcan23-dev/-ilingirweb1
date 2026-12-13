@@ -47,6 +47,7 @@ class ManageSite extends Page
                         TextInput::make('hours')->label('Çalışma saatleri')->maxLength(160),
                         TextInput::make('phone')->label('Telefon')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
                         TextInput::make('whatsapp')->label('WhatsApp')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
+                        TextInput::make('whatsapp_message')->label('WhatsApp hazır mesajı')->placeholder('Merhaba, çilingir hizmeti için yazıyorum.')->helperText('Ziyaretçi WhatsApp düğmesine basınca mesaj kutusunda hazır gelir. Boş bırakılırsa bu örnek kullanılır.')->maxLength(200)->columnSpanFull(),
                         TextInput::make('email')->label('E-posta')->email()->maxLength(190),
                         TextInput::make('experience')->label('Deneyim (yıl)')->numeric()->minValue(1)->maxValue(99),
                         TextInput::make('tagline')->label('Logo altı kısa slogan')->placeholder('Örn: Kapı · Kilit · Oto Anahtar')->maxLength(60),

@@ -7,7 +7,7 @@
                 <li><x-site.icon :name="$key === 'phone' ? 'phone' : 'chat'" />
                     <div><strong>{{ $label }}</strong>
                         @if($number)
-                            <a href="{{ $key === 'phone' ? 'tel:+'.$number : 'https://wa.me/'.$number }}">+{{ $number }}</a>
+                            <a href="{{ $key === 'phone' ? 'tel:+'.$number : 'https://wa.me/'.$number }}{{ $key === 'phone' ? '' : (($waText = (string) app(\App\Support\SiteContent::class)->get('whatsapp_message', 'Merhaba, çilingir hizmeti için yazıyorum.')) !== '' ? '?text='.rawurlencode($waText) : '') }}">+{{ $number }}</a>
                         @else
                             <span>Numara henüz tanımlanmadı.</span>
                         @endif

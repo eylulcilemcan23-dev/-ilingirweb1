@@ -11,7 +11,7 @@
         <span class="button button-gold is-unavailable" aria-disabled="true" title="Telefon numarası henüz tanımlanmadı"><x-site.icon name="phone" /> Hemen Ara</span>
     @endif
     @if ($whatsapp)
-        <a class="button button-outline" href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener noreferrer"><x-site.icon name="chat" /> WhatsApp</a>
+        <a class="button button-outline" href="https://wa.me/{{ $whatsapp }}{{ ($waText = (string) app(\App\Support\SiteContent::class)->get('whatsapp_message', 'Merhaba, çilingir hizmeti için yazıyorum.')) !== '' ? '?text='.rawurlencode($waText) : '' }}" target="_blank" rel="noopener noreferrer"><x-site.icon name="chat" /> WhatsApp</a>
     @else
         <span class="button button-outline is-unavailable" aria-disabled="true" title="WhatsApp numarası henüz tanımlanmadı"><x-site.icon name="chat" /> WhatsApp</span>
     @endif

@@ -131,7 +131,7 @@
     @if($phoneDigits || $waDigits)
         <div class="float-actions" role="region" aria-label="Hızlı iletişim düğmeleri">
             @if($phoneDigits)<a class="float-call" href="tel:+{{ $phoneDigits }}" aria-label="Telefonla ara"><x-site.icon name="phone" :size="24" /></a>@endif
-            @if($waDigits)<a class="float-wa" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yaz"><x-site.icon name="chat" :size="24" /></a>@endif
+            @if($waDigits)<a class="float-wa" href="https://wa.me/{{ $waDigits }}{{ ($waText = (string) app(\App\Support\SiteContent::class)->get('whatsapp_message', 'Merhaba, çilingir hizmeti için yazıyorum.')) !== '' ? '?text='.rawurlencode($waText) : '' }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yaz"><x-site.icon name="chat" :size="24" /></a>@endif
         </div>
     @endif
     @if ($analyticsId)
