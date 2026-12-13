@@ -200,6 +200,7 @@
         .mobile-actions .button:focus-visible { outline-color: #fff; outline-offset: 2px; }
         .site-footer { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
         .float-actions { display: none; }
+        .top-bar { display: none; }
         .hero-stats dd { @apply text-xl; }
         .hero-card { @apply p-3; }
     }
