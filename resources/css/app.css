@@ -193,6 +193,8 @@
     .channel-list { @apply mt-5 grid max-w-3xl gap-4 sm:grid-cols-2; }
     .channel-list li { @apply flex items-center gap-3 rounded-lg border border-[#e6dfd0] bg-white p-4; }
     .channel-list li :is(a, span) { @apply mt-1 block text-sm text-[#535967]; }
+    .channel-list li > div { min-width: 0; }
+    .channel-list li a { overflow-wrap: anywhere; }
 
     @media (max-width: 960px) {
         .header-row { @apply min-h-[68px] flex-wrap gap-2 py-3; }

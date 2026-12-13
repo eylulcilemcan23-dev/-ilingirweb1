@@ -1,4 +1,4 @@
-<x-site.page title="İletişim" description="İletişim kanallarını ve servis talebi formu önizlemesini inceleyin.">
+<x-site.page title="İletişim" description="Telefon, WhatsApp veya e-posta ile bize ulaşın ya da servis talebi oluşturun.">
     <section id="kanallar" class="contact-channels">
         <h2>İletişim kanalları</h2>
         <ul class="channel-list">
@@ -15,13 +15,12 @@
                     </div>
                 </li>
             @endforeach
+            @if($email = app(\App\Support\SiteContent::class)->get('email'))
+                <li><x-site.icon name="mail" />
+                    <div><strong>E-posta</strong><a href="mailto:{{ $email }}">{{ $email }}</a></div>
+                </li>
+            @endif
         </ul>
-        @if($email = app(\App\Support\SiteContent::class)->get('email'))
-            <p class="mt-3"><a class="text-link" href="mailto:{{ $email }}">{{ $email }}</a></p>
-        @endif
-        @if($hours = app(\App\Support\SiteContent::class)->get('hours'))
-            <p>{{ $hours }}</p>
-        @endif
     </section>
     <x-site.request :$services />
 </x-site.page>
