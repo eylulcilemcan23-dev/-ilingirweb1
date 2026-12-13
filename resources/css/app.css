@@ -29,6 +29,7 @@
     .site-header { border-bottom: 1px solid #ffffff19; }
     .header-row { @apply relative flex min-h-[86px] items-center justify-between gap-5; }
     .brand { @apply inline-flex shrink-0 items-center gap-3 font-bold; font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.025em; }
+    .brand-logo { @apply block h-10 w-auto sm:h-11; max-width: min(62vw, 300px); object-fit: contain; object-position: left; }
     .brand-mark { @apply grid size-11 shrink-0 place-items-center rounded-lg; background: #ffffff08; color: var(--gold); border: 1px solid #e7b76088; object-fit: contain; }
     .main-nav { @apply flex flex-wrap items-center gap-x-5 gap-y-2 text-base font-semibold; color: #e0e6ef; }
     .main-nav a { @apply relative inline-flex min-h-11 items-center; }

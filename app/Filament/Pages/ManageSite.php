@@ -65,7 +65,8 @@ class ManageSite extends Page
                     ]),
                 ]),
                 Tabs\Tab::make('Görünüm')->columns(2)->schema([
-                    SiteImage::settingField('logo', 'Logo')->helperText('Sol üstte işletme adının yanında görünür. Kare resim en iyisi.'),
+                    SiteImage::settingField('logo', 'Logo')->helperText('Sol üstte görünür. Arka planı şeffaf PNG en iyisi; menü lacivert olduğu için yazısı açık renk olmalı.'),
+                    Toggle::make('logo_full')->label('Logo işletme adını içeriyor (yanındaki yazılı adı gizle)')->helperText('Geniş, yazılı logolar için açın. Kare/simge logolar için kapalı bırakın.'),
                     SiteImage::settingField('favicon', 'Sekme simgesi (favicon)')->helperText('Tarayıcı sekmesinde görünen küçük simge.'),
                     TextInput::make('navy')->label('Lacivert ana renk')->placeholder(config('site.navy'))->regex('/^#[0-9a-fA-F]{6}$/D'),
                     TextInput::make('gold')->label('Altın vurgu rengi')->placeholder(config('site.gold'))->regex('/^#[0-9a-fA-F]{6}$/D'),
