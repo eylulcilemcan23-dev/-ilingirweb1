@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PublicServiceRequestController;
+use App\Http\Controllers\RequestTrackingController;
 use App\Models\CustomerReview;
 use App\Models\Service;
 use App\Support\LaunchReadiness;
@@ -47,5 +48,7 @@ Route::get('/sitemap.xml', function (LaunchReadiness $readiness) {
 
 Route::post('/servis-talebi', [PublicServiceRequestController::class, 'store'])
     ->middleware('throttle:service-intake')->name('site.request.store');
+Route::get('/talep-takip', [RequestTrackingController::class, 'show'])->name('site.tracking');
+Route::post('/talep-takip', [RequestTrackingController::class, 'lookup'])->middleware('throttle:10,1')->name('site.tracking.lookup');
 Route::get('/servis-talebi/alindi', [PublicServiceRequestController::class, 'receipt'])
     ->name('site.request.receipt');

@@ -5,8 +5,10 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\Customer\Pages\ManageCustomers;
 use App\Filament\Resources\Customer\Pages\ViewCustomer;
 use App\Models\Customer;
+use App\Services\CustomerEraser;
 use App\Services\ServiceIntake;
 use BackedEnum;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Textarea;
@@ -63,6 +65,13 @@ class CustomerResource extends Resource
 
                 return $record;
             }),
+            DeleteAction::make()->label('Sil')
+                ->hidden(fn (Customer $record): bool => $record->name === CustomerEraser::PLACEHOLDER)
+                ->modalHeading('Müşteriyi sil')
+                ->modalDescription('Müşteri ve servis talepleri silinir. Tahsilatı finansa işlenmiş müşterilerde finans kayıtları korunur; ad, telefon ve adres bilgileri silinerek "Silinmiş müşteri" olarak bırakılır. Bu işlem geri alınamaz.')
+                ->modalSubmitActionLabel('Evet, sil')
+                ->using(fn (Customer $record): bool => (bool) app(CustomerEraser::class)->erase($record))
+                ->successNotificationTitle('Müşteri silindi'),
         ]);
     }
 

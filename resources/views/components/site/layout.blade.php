@@ -88,6 +88,7 @@
                     <li><a href="{{ route('site.services') }}">Hizmetler</a></li>
                     <li><a href="{{ route('site.regions') }}">Hizmet Bölgeleri</a></li>
                     <li><a href="{{ route('site.about') }}">Hakkımızda</a></li>
+                    <li><a href="{{ route('site.tracking') }}">Talep Takip</a></li>
                 </ul>
             </nav>
             <div class="footer-contact">

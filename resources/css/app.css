@@ -212,6 +212,27 @@
         .hero-stats dd { @apply text-xl; }
         .hero-card { @apply p-3; }
     }
+    .tracking { @apply grid gap-6 lg:grid-cols-[.8fr_1.2fr] items-start; }
+    .tracking-form { @apply grid gap-3 rounded-2xl border border-[#e2d4b8] bg-[#f6efdf] p-5 sm:p-7; }
+    .tracking-form label { @apply grid gap-1.5 text-sm font-semibold; }
+    .tracking-form input { @apply min-h-11 w-full rounded-md border border-[#cfc4b0] bg-white px-3 py-2.5 text-base font-normal; }
+    .tracking-error { @apply rounded-md border border-red-700 bg-white p-3 text-sm text-red-900; }
+    .tracking-hint { @apply text-sm text-[#535967]; }
+    .tracking-result { @apply grid gap-3 rounded-2xl border border-[#e6dfd0] bg-white p-5 sm:p-7; }
+    .tracking-result h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .tracking-result h3 { @apply mt-2 text-lg; }
+    .tracking-code { @apply text-sm text-[#535967]; }
+    .tracking-cancel { @apply rounded-md bg-red-50 p-3 text-red-900; }
+    .tracking-steps { @apply my-2 grid gap-2 sm:grid-cols-5; }
+    .tracking-steps li { @apply flex items-center gap-2 rounded-lg border border-[#e6dfd0] p-3 text-sm font-semibold text-[#8a8f99]; }
+    .tracking-steps li span { @apply grid size-7 shrink-0 place-items-center rounded-full bg-[#efe9dd] text-xs; }
+    .tracking-steps li.is-done { color: var(--navy); }
+    .tracking-steps li.is-done span { background: #f6ead4; color: #7c5116; }
+    .tracking-steps li.is-current { border-color: var(--gold); color: var(--navy); background: #fdf8ee; }
+    .tracking-steps li.is-current span { background: var(--gold); color: #15191e; }
+    .tracking-events { @apply grid gap-1 text-sm text-[#454d5b]; }
+    .tracking-big { @apply my-2 inline-block rounded-xl px-5 py-3 font-sans text-4xl font-extrabold tracking-[.2em]; background: #f6ead4; color: var(--navy); }
+
     /* Açılış ve kaydırma animasyonları */
     @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
     @keyframes drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
