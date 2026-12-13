@@ -343,3 +343,22 @@
 }
 @keyframes live-ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .live-badge i::after { animation: none; } }
+
+@layer components {
+    ul.region-list li.has-page { @apply p-0; border-color: #e7b760; }
+    ul.region-list li.has-page a { @apply flex w-full min-w-0 items-center gap-3 p-4; }
+    ul.region-list li.has-page:hover { background: #fdf6e7; }
+    ul.region-list li.has-page small { color: #8a5816; }
+    .district-intro { @apply grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]; }
+    .district-call { @apply rounded-2xl p-6; background: var(--navy); color: #e8ecf3; }
+    .district-call h2 { @apply mt-4 mb-2 text-2xl font-bold text-white; }
+    .district-call p { @apply mb-4; color: #c3cad6; }
+    .district-h2 { @apply mt-14 mb-5 text-2xl font-bold; }
+    .district-links { @apply flex flex-wrap gap-2; }
+    .district-links a { @apply inline-flex items-center gap-1.5 rounded-full border border-[#e6dfd0] bg-white px-4 py-2 text-sm font-semibold; }
+    .district-links a:hover { border-color: #c4974e; }
+    @media (max-width: 640px) {
+        ul.region-list li.has-page a { @apply gap-2 px-3 py-2.5; }
+        ul.region-list li.has-page small { display: block; @apply text-xs; }
+    }
+}
