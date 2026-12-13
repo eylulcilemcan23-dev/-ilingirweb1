@@ -233,7 +233,11 @@
     .tracking-steps li.is-current { border-color: var(--gold); color: var(--navy); background: #fdf8ee; }
     .tracking-steps li.is-current span { background: var(--gold); color: #15191e; }
     .tracking-events { @apply grid gap-1 text-sm text-[#454d5b]; }
-    .tracking-big { @apply my-2 inline-block rounded-xl px-5 py-3 font-sans text-4xl font-extrabold tracking-[.2em]; background: #f6ead4; color: var(--navy); }
+    .code-row { @apply my-2 flex flex-wrap items-center gap-3; }
+    .code-row .tracking-big { @apply my-0; }
+    .copy-button { @apply min-h-[52px]; }
+    .copy-button.is-copied { background: #e7f6ec; border-color: #2f8a4c; color: #1f5e33; }
+    .tracking-big { user-select: all; -webkit-user-select: all; @apply my-2 inline-block rounded-xl px-5 py-3 font-sans text-4xl font-extrabold tracking-[.2em]; background: #f6ead4; color: var(--navy); }
 
     /* Açılış ve kaydırma animasyonları */
     @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }

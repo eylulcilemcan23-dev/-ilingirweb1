@@ -3,8 +3,8 @@
     <div class="tracking">
         <form class="tracking-form" method="post" action="{{ route('site.tracking.lookup') }}">
             @csrf
-            <label>Takip kodu <input type="text" name="code" value="{{ $old['code'] ?? '' }}" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="Örn: 3Y3WZ7" required></label>
-            <label>Telefon <input type="tel" name="phone" maxlength="32" autocomplete="tel" placeholder="05xx xxx xx xx" required></label>
+            <label>Takip kodu <input type="text" name="code" value="{{ $old['code'] ?? (is_string(request()->query('kod')) ? \Illuminate\Support\Str::limit(preg_replace('/[^0-9A-Za-z]/', '', request()->query('kod')), 40, '') : '') }}" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="Örn: 3Y3WZ7" required></label>
+            <label>Telefon <input type="tel" name="phone" maxlength="32" autocomplete="tel" placeholder="05xx xxx xx xx" required @if(request()->query('kod')) autofocus @endif></label>
             <button class="button button-gold" type="submit"><x-site.icon name="check" /> Sorgula</button>
             @if($errors->any())<p class="tracking-error" role="alert">{{ $errors->first() }}</p>@endif
             <p class="tracking-hint">Takip kodu, talep gönderdiğinizde ekranda gösterilen 6 karakterlik koddur.</p>

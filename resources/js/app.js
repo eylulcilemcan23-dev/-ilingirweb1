@@ -159,3 +159,28 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
         requestAnimationFrame(tick);
     }
 }
+
+// Kopyala düğmeleri: https olmayan yerel adreslerde de çalışan yedekli kopyalama
+const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return true; } catch { /* yedek yönteme geç */ }
+    }
+    const area = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+    area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    area.remove();
+    return ok;
+};
+for (const button of document.querySelectorAll('[data-copy-text]')) {
+    const label = button.querySelector('span');
+    button.addEventListener('click', async () => {
+        const ok = await copyText(button.dataset.copyText);
+        label.textContent = ok ? 'Kopyalandı' : 'Kodu seçip kopyalayın';
+        button.classList.toggle('is-copied', ok);
+        setTimeout(() => { label.textContent = 'Kopyala'; button.classList.remove('is-copied'); }, 2200);
+    });
+}
