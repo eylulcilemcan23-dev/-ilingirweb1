@@ -56,19 +56,6 @@
     @php($phoneDigits = preg_replace('/[^0-9]/', '', $phoneRaw))
     @php($phoneShown = preg_match('/^90(\d{3})(\d{3})(\d{2})(\d{2})$/', $phoneDigits, $m) ? "0{$m[1]} {$m[2]} {$m[3]} {$m[4]}" : $phoneRaw)
     @php($waDigits = preg_replace('/[^0-9]/', '', (string) $content->get('whatsapp')))
-    @php($address = $content->get('address'))
-    @php($topbar = $content->get('topbar'))
-    @if($phoneDigits || $address || $topbar)
-        <div class="top-bar">
-            <div class="shell top-bar-row">
-                <div class="top-bar-info">
-                    @if($phoneDigits)<a href="tel:+{{ $phoneDigits }}"><x-site.icon name="phone" :size="16" /> {{ $phoneShown }}</a>@endif
-                    @if($address)<span><x-site.icon name="pin" :size="16" /> {{ $address }}</span>@endif
-                </div>
-                @if($topbar)<span class="top-bar-text">{{ $topbar }}</span>@endif
-            </div>
-        </div>
-    @endif
     <header class="site-header">
         <div class="shell header-row">
             <x-site.brand />

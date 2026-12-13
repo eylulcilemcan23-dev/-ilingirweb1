@@ -34,7 +34,8 @@ class ManageSite extends Page
     public function mount(): void
     {
         $settings = SiteSetting::findOrFail(1);
-        $this->form->fill($settings->data);
+        // Hiç kaydedilmemiş ayarlar formda kapalı görünüp yanlışlıkla kaydedilmesin.
+        $this->form->fill(['service_active' => true, ...($settings->data ?? [])]);
     }
 
     public function form(Schema $schema): Schema
@@ -51,8 +52,6 @@ class ManageSite extends Page
                         TextInput::make('email')->label('E-posta')->email()->maxLength(190),
                         TextInput::make('experience')->label('Deneyim (yıl)')->numeric()->minValue(1)->maxValue(99),
                         TextInput::make('tagline')->label('Logo altı kısa slogan')->placeholder('Örn: Kapı · Kilit · Oto Anahtar')->maxLength(60),
-                        TextInput::make('address')->label('Açık adres (üst şeritte görünür)')->maxLength(200)->columnSpanFull(),
-                        TextInput::make('topbar')->label('Üst şerit kısa yazı')->maxLength(100)->columnSpanFull(),
                         Toggle::make('service_active')->label('Servis aktif')->default(true),
                         Repeater::make('socials')->label('Sosyal medya')->defaultItems(0)->maxItems(10)->schema([
                             TextInput::make('label')->label('Platform adı')->required()->maxLength(60),
