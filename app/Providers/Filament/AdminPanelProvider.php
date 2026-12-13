@@ -38,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotificationsPollingInterval('10s')
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->brandName(fn (): string => (string) (\App\Models\SiteSetting::query()->find(1)?->data['name'] ?? config('site.name')))
+            ->renderHook(\Filament\View\PanelsRenderHook::BODY_END, fn (): \Illuminate\Contracts\View\View => view('filament.bildirim-sesi'))
             ->defaultAvatarProvider(LocalAvatarProvider::class)
             ->colors([
                 'primary' => Color::Amber,
