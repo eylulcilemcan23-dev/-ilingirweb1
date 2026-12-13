@@ -98,6 +98,11 @@
                     <span>Servis Talebi</span>
                     <x-site.icon name="arrow" :size="17" />
                 </a>
+                @foreach(['phone', 'phone2'] as $phoneKey)
+                    @if($footerPhone = \App\Support\PhoneFormat::digits($content->get($phoneKey)))
+                        <a class="footer-channel footer-phone" href="tel:+{{ $footerPhone }}"><x-site.icon name="phone" :size="16" /> {{ \App\Support\PhoneFormat::display($footerPhone) }}</a>
+                    @endif
+                @endforeach
                 <a class="footer-channel" href="{{ route('site.contact') }}#kanallar">İletişim kanalları</a>
                 @if($hours = $content->get('hours'))<p>{{ $hours }}</p>@endif
                 @foreach ($content->get('socials', []) as $social)
