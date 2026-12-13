@@ -48,6 +48,10 @@ class ManageSite extends Page
                         TextInput::make('phone')->label('Telefon')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
                         TextInput::make('whatsapp')->label('WhatsApp')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
                         TextInput::make('email')->label('E-posta')->email()->maxLength(190),
+                        TextInput::make('experience')->label('Deneyim (yıl)')->numeric()->minValue(1)->maxValue(99),
+                        TextInput::make('tagline')->label('Logo altı kısa slogan')->placeholder('Örn: Kapı · Kilit · Oto Anahtar')->maxLength(60),
+                        TextInput::make('address')->label('Açık adres (üst şeritte görünür)')->maxLength(200)->columnSpanFull(),
+                        TextInput::make('topbar')->label('Üst şerit kısa yazı')->maxLength(100)->columnSpanFull(),
                         Toggle::make('service_active')->label('Servis aktif')->default(true),
                         Repeater::make('socials')->label('Sosyal medya')->defaultItems(0)->maxItems(10)->schema([
                             TextInput::make('label')->label('Platform adı')->required()->maxLength(60),
@@ -63,7 +67,10 @@ class ManageSite extends Page
                     SiteImage::settingField('cover', 'Ana sayfa kapak görseli')->columnSpanFull(),
                 ]),
                 Tabs\Tab::make('İçerik')->schema([
-                    TextInput::make('headline')->label('Ana sayfa başlığı')->maxLength(100),
+                    TextInput::make('badge')->label('Başlık üstü etiket')->placeholder('Güvenilir çilingir hizmeti')->maxLength(60),
+                    TextInput::make('headline')->label('Ana sayfa başlığı (beyaz kısım)')->maxLength(100),
+                    TextInput::make('headline_accent')->label('Başlığın vurgulu (sarı) kısmı')->maxLength(100),
+                    TextInput::make('headline_end')->label('Başlığın devamı (beyaz)')->maxLength(100),
                     Textarea::make('intro')->label('Ana sayfa açıklaması')->maxLength(300),
                     Textarea::make('about')->label('Hakkımızda')->maxLength(10000),
                     Textarea::make('privacy')->label('Gizlilik ve KVKK aydınlatma metni')->maxLength(15000)->rows(10)

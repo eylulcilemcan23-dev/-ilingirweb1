@@ -4,5 +4,8 @@
     @else
         <span class="brand-mark"><x-site.icon name="key" :size="24" /></span>
     @endif
-    <span>{{ app(\App\Support\SiteContent::class)->get('name') }}</span>
+    <span class="brand-text">
+        <span>{{ app(\App\Support\SiteContent::class)->get('name') }}</span>
+        @if($tagline = app(\App\Support\SiteContent::class)->get('tagline'))<small class="brand-tagline">{{ $tagline }}</small>@endif
+    </span>
 </a>

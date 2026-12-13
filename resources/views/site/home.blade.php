@@ -1,25 +1,64 @@
 @php($content = app(\App\Support\SiteContent::class))
 <x-site.layout title="7/24 Acil Çilingir Hizmeti" description="Kapı açma, kilit değiştirme, kilit göbeği değiştirme ve acil çilingir hizmetleri.">
+    @php($regionCount = \App\Models\ServiceRegion::visibleOnSite()->count())
+    @php($channelCount = collect([$content->get('phone'), $content->get('whatsapp'), $content->get('email')])->filter()->count())
+    @php($features = $services->take(2))
+    @php($chips = $services->slice(2, 3))
     <section class="hero">
         <div class="shell hero-grid">
             <div class="hero-copy">
-                @if(config('site.demo'))<span class="hero-label"><span></span> Demo site</span>@endif
-                <h1>@if($headline = $content->get('headline')){{ $headline }}@else 7/24 Acil<br><em>Çilingir Hizmeti</em>@endif</h1>
+                @if(config('site.demo'))
+                    <span class="hero-badge"><x-site.icon name="shield" :size="17" /> Demo site</span>
+                @else
+                    <span class="hero-badge"><x-site.icon name="shield" :size="17" /> {{ $content->get('badge', 'Güvenilir çilingir hizmeti') }}</span>
+                @endif
+                <h1>
+                    @if($headline = $content->get('headline'))
+                        {{ $headline }}@if($accent = $content->get('headline_accent')) <em>{{ $accent }}</em>@endif @if($end = $content->get('headline_end')){{ $end }}@endif
+                    @else
+                        Kapı, kilit ve anahtar ihtiyaçlarınız için <em>7/24 çilingir</em> desteği.
+                    @endif
+                </h1>
                 <p>{{ $content->get('intro', 'Kapıda kaldığınızda ya da kilidinizi yenilemek istediğinizde ihtiyacınıza uygun çilingir desteği.') }}</p>
                 @if(! $content->get('service_active', true))
                     <p>Servis şu anda geçici olarak kapalı.</p>
                 @endif
                 <x-site.actions />
                 <a class="hero-request" href="#servis-talebi">Servis Talebi <x-site.icon name="arrow" :size="17" /></a>
+                @if($chips->isNotEmpty())
+                    <ul class="hero-chips">
+                        @foreach($chips as $chip)
+                            <li><a href="{{ route('site.service', $chip->slug) }}"><x-site.icon :name="$chip->icon ?: 'key'" :size="17" /> {{ $chip->title }}</a></li>
+                        @endforeach
+                    </ul>
+                @endif
                 <div class="hero-note"><x-site.icon name="shield" :size="17" /> @if(! $content->get('phone') && ! $content->get('whatsapp')) İletişim bilgileri henüz tanımlanmadı. @else İşlem öncesi kapsam ve ücret bilgisi. @endif</div>
             </div>
-            <figure class="hero-image">
-                @if($cover = \App\Support\SiteImage::url($content->get('cover')))
-                    <img src="{{ $cover }}" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
-                @else
-                    <img src="{{ asset('images/door.webp') }}" srcset="{{ asset('images/door-800.webp') }} 800w, {{ asset('images/door.webp') }} 1200w" sizes="(max-width: 960px) 100vw, 50vw" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
+            <div class="hero-card">
+                @if($features->isNotEmpty())
+                    <div class="hero-features">
+                        @foreach($features as $feature)
+                            <a href="{{ route('site.service', $feature->slug) }}">
+                                <strong>{{ $feature->title }}</strong>
+                                <span><x-site.icon :name="$feature->icon ?: 'key'" :size="15" /> {{ \Illuminate\Support\Str::limit($feature->summary, 70) }}</span>
+                            </a>
+                        @endforeach
+                    </div>
                 @endif
-            </figure>
+                <figure class="hero-image">
+                    @if($cover = \App\Support\SiteImage::url($content->get('cover')))
+                        <img src="{{ $cover }}" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
+                    @else
+                        <img src="{{ asset('images/door.webp') }}" srcset="{{ asset('images/door-800.webp') }} 800w, {{ asset('images/door.webp') }} 1200w" sizes="(max-width: 960px) 100vw, 45vw" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
+                    @endif
+                </figure>
+                <dl class="hero-stats">
+                    @if($experience = (int) $content->get('experience'))<div><dt>Yıl deneyim</dt><dd>{{ $experience }}+</dd></div>@endif
+                    <div><dt>Hizmet</dt><dd>{{ $services->count() }}</dd></div>
+                    <div><dt>Hizmet bölgesi</dt><dd>{{ $regionCount }}</dd></div>
+                    @unless($experience)<div><dt>İletişim kanalı</dt><dd>{{ $channelCount }}</dd></div>@endunless
+                </dl>
+            </div>
         </div>
     </section>
     <section class="section shell" aria-labelledby="services-title">

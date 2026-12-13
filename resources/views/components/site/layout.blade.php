@@ -52,6 +52,22 @@
 </head>
 <body style="--navy:{{ $navy }};--gold:{{ $gold }}">
     <a class="skip-link" href="#icerik">İçeriğe geç</a>
+    @php($phoneRaw = (string) $content->get('phone'))
+    @php($phoneDigits = preg_replace('/[^0-9]/', '', $phoneRaw))
+    @php($waDigits = preg_replace('/[^0-9]/', '', (string) $content->get('whatsapp')))
+    @php($address = $content->get('address'))
+    @php($topbar = $content->get('topbar'))
+    @if($phoneDigits || $address || $topbar)
+        <div class="top-bar">
+            <div class="shell top-bar-row">
+                <div class="top-bar-info">
+                    @if($phoneDigits)<a href="tel:+{{ $phoneDigits }}"><x-site.icon name="phone" :size="16" /> {{ $phoneRaw }}</a>@endif
+                    @if($address)<span><x-site.icon name="pin" :size="16" /> {{ $address }}</span>@endif
+                </div>
+                @if($topbar)<span class="top-bar-text">{{ $topbar }}</span>@endif
+            </div>
+        </div>
+    @endif
     <header class="site-header">
         <div class="shell header-row">
             <x-site.brand />
@@ -64,7 +80,11 @@
                     <a href="{{ route($route) }}" @if($active) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
-            <a class="button header-cta" href="{{ route('site.contact') }}#servis-talebi">Servis Talebi <x-site.icon name="arrow" :size="17" /></a>
+            @if($phoneDigits)
+                <a class="button header-cta" href="tel:+{{ $phoneDigits }}"><x-site.icon name="phone" :size="18" /> {{ $phoneRaw }}</a>
+            @else
+                <a class="button header-cta" href="{{ route('site.contact') }}#servis-talebi">Servis Talebi <x-site.icon name="arrow" :size="17" /></a>
+            @endif
         </div>
     </header>
     <main id="icerik" tabindex="-1">{{ $slot }}</main>
@@ -107,6 +127,12 @@
         </div>
     </footer>
     <x-site.actions mobile />
+    @if($phoneDigits || $waDigits)
+        <div class="float-actions" role="region" aria-label="Hızlı iletişim düğmeleri">
+            @if($phoneDigits)<a class="float-call" href="tel:+{{ $phoneDigits }}" aria-label="Telefonla ara"><x-site.icon name="phone" :size="24" /></a>@endif
+            @if($waDigits)<a class="float-wa" href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yaz"><x-site.icon name="chat" :size="24" /></a>@endif
+        </div>
+    @endif
     @if ($analyticsId)
         <div class="consent-bar" data-analytics="{{ $analyticsId }}" role="region" aria-label="Çerez tercihi" hidden>
             <p>Ziyaret istatistikleri için Google Analytics çerezlerini yalnızca onay verirseniz kullanırız. <a href="{{ route('site.privacy') }}">Ayrıntılar</a></p>
