@@ -37,7 +37,7 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotifications()
             ->databaseNotificationsPollingInterval('10s')
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->brandName(config('app.name'))
+            ->brandName(fn (): string => (string) (\App\Models\SiteSetting::query()->find(1)?->data['name'] ?? config('site.name')))
             ->defaultAvatarProvider(LocalAvatarProvider::class)
             ->colors([
                 'primary' => Color::Amber,
