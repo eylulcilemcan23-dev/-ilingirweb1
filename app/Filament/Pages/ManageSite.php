@@ -72,6 +72,8 @@ class ManageSite extends Page
                     TextInput::make('headline_accent')->label('Başlığın vurgulu (sarı) kısmı')->maxLength(100),
                     TextInput::make('headline_end')->label('Başlığın devamı (beyaz)')->maxLength(100),
                     Textarea::make('intro')->label('Ana sayfa açıklaması')->maxLength(300),
+                    TextInput::make('cta_title')->label('Arama şeridi başlığı')->placeholder('7/24 Hizmet, Bir Telefon Kadar Yakın')->maxLength(80),
+                    TextInput::make('cta_text')->label('Arama şeridi açıklaması')->placeholder('Kapıda kaldığınızda veya kilidiniz bozulduğunda hemen arayın.')->maxLength(160),
                     Textarea::make('about')->label('Hakkımızda')->maxLength(10000),
                     Textarea::make('privacy')->label('Gizlilik ve KVKK aydınlatma metni')->maxLength(15000)->rows(10)
                         ->helperText('Demo kapatıldığında bu metin en az 200 karakter olmadan servis formu ve arama motoru indekslemesi açılmaz.'),

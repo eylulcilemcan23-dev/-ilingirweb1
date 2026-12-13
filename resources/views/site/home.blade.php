@@ -74,6 +74,15 @@
             @endforelse
         </div>
     </section>
+    <section class="cta-band" aria-labelledby="cta-title">
+        <div class="shell cta-row">
+            <div>
+                <h2 id="cta-title">{{ $content->get('cta_title', '7/24 Hizmet, Bir Telefon Kadar Yakın') }}</h2>
+                <p>{{ $content->get('cta_text', 'Kapıda kaldığınızda veya kilidiniz bozulduğunda hemen arayın.') }}</p>
+            </div>
+            <x-site.actions />
+        </div>
+    </section>
     <section class="section why" aria-labelledby="why-title">
         <div class="shell">
             <div class="section-head"><div><h2 id="why-title">Neden bizi tercih etmelisiniz?</h2><p>Servis görüşmesinden işlem sonuna kadar neler bekleyebilirsiniz?</p></div></div>

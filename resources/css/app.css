@@ -115,6 +115,14 @@
     .service-card p { @apply mt-2 mb-2 grow text-base text-[#454d5b]; }
     .service-card a { @apply mt-2 inline-flex min-h-10 items-center gap-2 text-sm font-bold; color: #724b18; }
     .service-card a:hover { text-decoration: underline; }
+    .cta-band { background: var(--gold); color: #15191e; }
+    .cta-row { @apply flex flex-wrap items-center justify-between gap-5 py-8; }
+    .cta-band h2 { @apply font-sans font-extrabold; font-size: clamp(1.6rem, 3.4vw, 2.4rem); letter-spacing: -.03em; }
+    .cta-band p { @apply mt-1 font-semibold; color: #3a2c12; }
+    .cta-band .button { @apply min-h-[56px] px-6 text-base; }
+    .cta-band .button-gold { background: var(--navy); color: #fff; }
+    .cta-band .button-outline { border-color: #15191e; color: #15191e; }
+    .cta-band .button-outline:hover { background: #15191e14; }
     .why { color: #fff; background: #152237; }
     .why .section-head p, .why-grid p { color: #c7cfdd; }
     .why-grid { @apply grid gap-4 md:grid-cols-3; }
