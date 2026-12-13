@@ -40,7 +40,7 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotifications()
             ->databaseNotificationsPollingInterval('10s')
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->brandName(fn (): string => (string) (SiteSetting::query()->find(1)?->data['name'] ?? config('site.name')))
+            ->brandName(fn (): string => ((string) (SiteSetting::query()->find(1)?->data['name'] ?? config('site.name'))).' Yönetim Paneli')
             ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_AFTER, fn (): View => view('filament.giris-tema'))
             ->renderHook(PanelsRenderHook::BODY_END, fn (): View => view('filament.bildirim-sesi'))
             ->defaultAvatarProvider(LocalAvatarProvider::class)
