@@ -40,7 +40,7 @@ class ServiceResource extends Resource
             TextInput::make('slug')->label('URL adı')->required()->maxLength(160)->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D')->unique(ignoreRecord: true),
             TextInput::make('summary')->label('Kısa açıklama')->required()->maxLength(255),
             Textarea::make('description')->label('Açıklama')->required()->maxLength(8000)->columnSpanFull(),
-            SiteImage::field('image', 'Hizmet görseli'),
+            SiteImage::field('image', 'Hizmet görseli')->helperText('Hizmet kartında görünen fotoğraf. Boş bırakılırsa varsayılan görsel kullanılır.'),
             TextInput::make('price')->label('Fiyat bilgisi')->maxLength(100),
             Select::make('icon')->label('Simge')->options(['door' => 'Kapı', 'lock' => 'Kilit', 'key' => 'Anahtar', 'clock' => 'Saat'])->default('lock')->required(),
             TextInput::make('position')->label('Sıra')->integer()->minValue(0)->maxValue(65535)->default(0)->required(),

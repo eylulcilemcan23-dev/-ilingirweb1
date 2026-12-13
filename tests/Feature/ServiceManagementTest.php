@@ -7,6 +7,7 @@ use App\Enums\ServiceStatus;
 use App\Filament\Resources\Customer\Pages\ManageCustomers;
 use App\Filament\Resources\ServiceRequest\Pages\ManageServiceRequests;
 use App\Filament\Resources\ServiceRequest\Pages\ViewServiceRequest;
+use App\Http\Controllers\RequestTrackingController;
 use App\Models\Customer;
 use App\Models\Service;
 use App\Models\ServiceRequest;
@@ -49,7 +50,7 @@ class ServiceManagementTest extends TestCase
         $this->assertSame('+12025550100', $request->customer->phone);
         $this->assertNotNull($request->privacy_acknowledged_at);
         $this->assertSame(ServiceStatus::New, $request->events()->sole()->status);
-        $this->get('/servis-talebi/alindi')->assertOk()->assertSee($request->number)
+        $this->get('/servis-talebi/alindi')->assertOk()->assertSee(RequestTrackingController::code($request->number))
             ->assertDontSee($request->address)->assertDontSee($request->phone);
         $this->get('/servis-talebi/alindi')->assertRedirect('/iletisim');
 

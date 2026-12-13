@@ -207,7 +207,7 @@ class SecuritySeoTest extends TestCase
 
         $this->settings(['phone' => '+905551112233', 'whatsapp' => '905551112233']);
         $this->get('/')->assertSee('href="tel:+905551112233"', false)
-            ->assertSee('href="https://wa.me/905551112233"', false)->assertDontSee('aria-disabled="true"', false);
+            ->assertSee('href="https://wa.me/905551112233?text=Merhaba%2C%20%C3%A7ilingir%20hizmeti%20i%C3%A7in%20yaz%C4%B1yorum."', false)->assertDontSee('aria-disabled="true"', false);
     }
 
     public function test_turkish_error_pages_and_production_guards(): void

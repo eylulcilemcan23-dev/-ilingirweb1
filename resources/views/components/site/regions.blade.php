@@ -5,7 +5,11 @@
 @if ($regions->isNotEmpty())
     <ul class="region-list">
         @foreach ($regions as $region)
-            <li><x-site.icon name="pin" /><span><strong>{{ $region->district }}</strong><small>{{ $region->province }}@if($region->neighborhood) · {{ $region->neighborhood }}@endif</small></span></li>
+            @if($url = $region->pageUrl())
+                <li class="has-page"><a href="{{ $url }}"><x-site.icon name="pin" /><span><strong>{{ $region->district }}</strong><small>{{ $region->province }} · Bölge sayfası</small></span></a></li>
+            @else
+                <li><x-site.icon name="pin" /><span><strong>{{ $region->district }}</strong><small>{{ $region->province }}@if($region->neighborhood) · {{ $region->neighborhood }}@endif</small></span></li>
+            @endif
         @endforeach
     </ul>
 @else

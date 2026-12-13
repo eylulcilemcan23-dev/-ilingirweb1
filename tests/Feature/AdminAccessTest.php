@@ -89,7 +89,7 @@ class AdminAccessTest extends TestCase
         $this->artisan('cilingirweb:admin-olustur')
             ->expectsQuestion('Yönetici adı', 'Test Yöneticisi')
             ->expectsQuestion('E-posta adresi', 'admin@example.test')
-            ->expectsQuestion('Parola (en az 15 karakter)', $password)
+            ->expectsQuestion('Parola (en az 12 karakter)', $password)
             ->expectsQuestion('Parolayı doğrulayın', $password)
             ->assertSuccessful();
 
@@ -100,7 +100,7 @@ class AdminAccessTest extends TestCase
         $this->artisan('cilingirweb:admin-olustur')
             ->expectsQuestion('Yönetici adı', 'İkinci Test')
             ->expectsQuestion('E-posta adresi', 'ADMIN@example.test')
-            ->expectsQuestion('Parola (en az 15 karakter)', $password)
+            ->expectsQuestion('Parola (en az 12 karakter)', $password)
             ->expectsQuestion('Parolayı doğrulayın', $password)
             ->assertFailed();
         $this->assertDatabaseCount('users', 1);

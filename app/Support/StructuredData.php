@@ -66,6 +66,24 @@ class StructuredData
         ];
     }
 
+    /** @return array<string, mixed>|null */
+    public function district(ServiceRegion $region): ?array
+    {
+        if (config('site.demo') || $region->is_demo) {
+            return null;
+        }
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'Service',
+            'name' => $region->district.' Çilingir',
+            'serviceType' => 'Çilingir',
+            'url' => route('site.district', $region->slug),
+            'areaServed' => ['@type' => 'AdministrativeArea', 'name' => $region->district.', '.$region->province],
+            'provider' => ['@id' => $this->businessId()],
+        ];
+    }
+
     public static function encode(array $data): string
     {
         return json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR);

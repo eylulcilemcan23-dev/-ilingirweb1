@@ -34,7 +34,8 @@ class ManageSite extends Page
     public function mount(): void
     {
         $settings = SiteSetting::findOrFail(1);
-        $this->form->fill($settings->data);
+        // Hiç kaydedilmemiş ayarlar formda kapalı görünüp yanlışlıkla kaydedilmesin.
+        $this->form->fill(['service_active' => true, 'fx_intro' => true, 'fx_wa_bubble' => true, ...($settings->data ?? [])]);
     }
 
     public function form(Schema $schema): Schema
@@ -45,10 +46,21 @@ class ManageSite extends Page
                     Section::make('İşletme ve çalışma saatleri')->columns(2)->schema([
                         TextInput::make('name')->label('İşletme adı')->placeholder(config('site.name'))->maxLength(100),
                         TextInput::make('hours')->label('Çalışma saatleri')->maxLength(160),
-                        TextInput::make('phone')->label('Telefon')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
+                        TextInput::make('phone')->label('Telefon')->helperText('Örnek: +905521736507')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
+                        TextInput::make('phone2')->label('İkinci telefon (isteğe bağlı)')->helperText('Örnek: +905434080709')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
                         TextInput::make('whatsapp')->label('WhatsApp')->tel()->regex('/^\+?[1-9][0-9]{6,14}$/D')->maxLength(16),
+                        TextInput::make('whatsapp_message')->label('WhatsApp hazır mesajı')->placeholder('Merhaba, çilingir hizmeti için yazıyorum.')->helperText('Ziyaretçi WhatsApp düğmesine basınca mesaj kutusunda hazır gelir. Boş bırakılırsa bu örnek kullanılır.')->maxLength(200)->columnSpanFull(),
                         TextInput::make('email')->label('E-posta')->email()->maxLength(190),
+                        TextInput::make('experience')->label('Deneyim (yıl)')->numeric()->minValue(1)->maxValue(99),
+                        TextInput::make('tagline')->label('Logo altı kısa slogan')->placeholder('Örn: Kapı · Kilit · Oto Anahtar')->maxLength(60),
                         Toggle::make('service_active')->label('Servis aktif')->default(true),
+                        Toggle::make('fx_intro')->label('Açılış animasyonu (anahtar deliği)')->default(true)->helperText('Ziyaretçi siteye ilk girdiğinde bir kez oynar.'),
+                        Toggle::make('fx_wa_bubble')->label('WhatsApp balonu')->default(true)->helperText('Sitede 20 saniye kalan ziyaretçiye "Kapıda mı kaldınız?" balonu gösterir.'),
+                        TextInput::make('wa_bubble_text')->label('WhatsApp balonu yazısı')->placeholder('Kapıda mı kaldınız? 👋')->maxLength(60),
+                        Toggle::make('maintenance')->label('Bakım modu (siteyi ziyaretçilere kapat)')
+                            ->helperText('Açıkken ziyaretçiler yalnızca bakım sayfasını görür; arama ve WhatsApp butonları çalışır. Siz panele girişliyken siteyi normal görürsünüz.')->live()->columnSpanFull(),
+                        TextInput::make('maintenance_title')->label('Bakım sayfası başlığı')->placeholder('Sitemiz kısa bir bakımda')->maxLength(90)->visible(fn ($get) => (bool) $get('maintenance')),
+                        Textarea::make('maintenance_text')->label('Bakım sayfası açıklaması')->placeholder('Size daha iyi hizmet verebilmek için çalışıyoruz…')->maxLength(400)->rows(3)->visible(fn ($get) => (bool) $get('maintenance')),
                         Repeater::make('socials')->label('Sosyal medya')->defaultItems(0)->maxItems(10)->schema([
                             TextInput::make('label')->label('Platform adı')->required()->maxLength(60),
                             TextInput::make('url')->label('Bağlantı')->required()->rule('url:https')->maxLength(240),
@@ -56,15 +68,24 @@ class ManageSite extends Page
                     ]),
                 ]),
                 Tabs\Tab::make('Görünüm')->columns(2)->schema([
-                    SiteImage::settingField('logo', 'Logo'),
-                    SiteImage::settingField('favicon', 'Favicon'),
+                    SiteImage::settingField('logo', 'Logo')->helperText('Sol üstte görünür. Arka planı şeffaf PNG en iyisi; menü lacivert olduğu için yazısı açık renk olmalı.'),
+                    Toggle::make('logo_full')->label('Logo işletme adını içeriyor (yanındaki yazılı adı gizle)')->helperText('Geniş, yazılı logolar için açın. Kare/simge logolar için kapalı bırakın.'),
+                    SiteImage::settingField('favicon', 'Sekme simgesi (favicon)')->helperText('Tarayıcı sekmesinde görünen küçük simge.'),
                     TextInput::make('navy')->label('Lacivert ana renk')->placeholder(config('site.navy'))->regex('/^#[0-9a-fA-F]{6}$/D'),
                     TextInput::make('gold')->label('Altın vurgu rengi')->placeholder(config('site.gold'))->regex('/^#[0-9a-fA-F]{6}$/D'),
-                    SiteImage::settingField('cover', 'Ana sayfa kapak görseli')->columnSpanFull(),
+                    SiteImage::settingField('cover', 'Ana sayfa kapak görseli')->helperText('Ana sayfada sağdaki büyük fotoğraf. Boş bırakılırsa varsayılan kapı görseli kullanılır. Yatay resim önerilir.')->columnSpanFull(),
+                    SiteImage::settingField('slides', 'Ana sayfa slayt resimleri')->multiple()->reorderable()->maxFiles(8)->panelLayout('grid')
+                        ->preventFilePathTampering(allowFilePathUsing: fn (string $file, SiteSetting $record) => in_array($file, (array) data_get($record->data, 'slides', []), true))
+                        ->helperText('Ana sayfadaki resim alanında 4 saniyede bir değişir, fare üstüne gelince durur. Sürükleyerek sırasını değiştirebilirsiniz. Boş bırakılırsa kapak görseli ve hizmet resimleri döner.')->columnSpanFull(),
                 ]),
                 Tabs\Tab::make('İçerik')->schema([
-                    TextInput::make('headline')->label('Ana sayfa başlığı')->maxLength(100),
+                    TextInput::make('badge')->label('Başlık üstü etiket')->placeholder('Güvenilir çilingir hizmeti')->maxLength(60),
+                    TextInput::make('headline')->label('Ana sayfa başlığı (beyaz kısım)')->maxLength(100),
+                    TextInput::make('headline_accent')->label('Başlığın vurgulu (sarı) kısmı')->maxLength(100),
+                    TextInput::make('headline_end')->label('Başlığın devamı (beyaz)')->maxLength(100),
                     Textarea::make('intro')->label('Ana sayfa açıklaması')->maxLength(300),
+                    TextInput::make('cta_title')->label('Arama şeridi başlığı')->placeholder('7/24 Hizmet, Bir Telefon Kadar Yakın')->maxLength(80),
+                    TextInput::make('cta_text')->label('Arama şeridi açıklaması')->placeholder('Kapıda kaldığınızda veya kilidiniz bozulduğunda hemen arayın.')->maxLength(160),
                     Textarea::make('about')->label('Hakkımızda')->maxLength(10000),
                     Textarea::make('privacy')->label('Gizlilik ve KVKK aydınlatma metni')->maxLength(15000)->rows(10)
                         ->helperText('Demo kapatıldığında bu metin en az 200 karakter olmadan servis formu ve arama motoru indekslemesi açılmaz.'),
