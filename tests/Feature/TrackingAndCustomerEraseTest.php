@@ -82,6 +82,15 @@ class TrackingAndCustomerEraseTest extends TestCase
         $this->post('/talep-takip', ['code' => RequestTrackingController::code($request->number), 'phone' => '+12025550100'])->assertSee('Talep bulunamadı');
     }
 
+    public function test_new_request_notification_link_is_relative_so_admin_session_is_kept(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $this->job(User::factory()->create(['is_admin' => true]), '+12025550100');
+
+        $url = $admin->notifications()->firstOrFail()->data['actions'][0]['url'];
+        $this->assertStringStartsWith('/admin/servis-talepleri/', $url);
+    }
+
     private function job(User $admin, string $phone): ServiceRequest
     {
         return app(ServiceIntake::class)->create([

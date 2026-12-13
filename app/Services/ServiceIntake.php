@@ -107,7 +107,7 @@ class ServiceIntake
         $message = Notification::make()->title('Yeni servis talebi')
             ->body('Talep '.$request->number)
             ->actions([Action::make('review')->label('Talebi Aç')
-                ->url(route('filament.admin.resources.servis-talepleri.view', $request))->markAsRead()])
+                ->url(route('filament.admin.resources.servis-talepleri.view', $request, absolute: false))->markAsRead()])
             ->getDatabaseMessage();
 
         foreach (User::where('is_admin', true)->when($actor, fn ($query) => $query->whereKeyNot($actor->id))->cursor() as $admin) {
