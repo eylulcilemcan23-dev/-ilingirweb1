@@ -204,11 +204,25 @@
         .request-fields :is(input:not([type=checkbox]), select, textarea) { @apply text-base; }
         .main-nav { @apply flex-col items-start gap-1; }
         .main-nav a { @apply inline-flex min-h-11 items-center; }
-        .mobile-actions { @apply fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-white/15 px-3 pt-2; background: var(--navy); padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
-        .mobile-actions .button { @apply min-h-[50px] px-2 text-sm; }
+        .mobile-actions { @apply fixed inset-x-0 bottom-0 z-30 grid auto-cols-fr grid-flow-col gap-2 border-t border-white/15 px-3 pt-2; background: var(--navy); padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
+        .mobile-actions .button { @apply min-h-[56px] flex-col gap-1 px-1 text-xs; }
+        .mobile-actions .button svg { width: 22px; height: 22px; }
         .mobile-actions .button-outline { border-color: #a6b1c4; background: #ffffff0c; }
         .mobile-actions .button:focus-visible { outline-color: #fff; outline-offset: 2px; }
-        .site-footer { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+        .site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); @apply pt-8; }
+        .footer-grid { @apply grid-cols-2 gap-x-5 gap-y-6 pb-6; }
+        .footer-intro { @apply col-span-2; }
+        .footer-intro p { @apply max-w-none text-sm; }
+        .footer-grid h2 { @apply text-lg; }
+        .footer-grid ul { @apply mt-2 text-sm; }
+        .footer-grid li a, .footer-channel { @apply min-h-9; }
+        .footer-request { @apply mt-2 gap-2 px-2 py-1.5 text-sm; }
+        .footer-request .footer-icon { @apply size-7; }
+        .footer-request > :last-child { display: none; }
+        .footer-phone { @apply text-sm; }
+        .footer-contact p { @apply mt-2 text-sm; }
+        .footer-end { @apply flex-nowrap items-center justify-between gap-2 text-xs; }
+        .footer-end a { @apply min-h-8; }
         .float-actions { display: none; }
         .top-bar { display: none; }
         .hero-stats dd { @apply text-xl; }

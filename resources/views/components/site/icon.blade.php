@@ -9,6 +9,7 @@
         @case('chat') <path d="M21 11.5a9 9 0 0 1-13.2 8L3 21l1.5-4.5A9 9 0 1 1 21 11.5Z"/><path d="M8.5 9.5c.6 2.4 2.2 4 4.6 4.7l1.2-1.2 1.5.7"/> @break
         @case('pin') <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/> @break
         @case('shield') <path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/> @break
+        @case('mail') <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/> @break
         @case('check') <path d="m5 12 4 4L19 6"/> @break
         @case('menu') <path d="M4 6h16M4 12h16M4 18h16"/> @break
         @case('plus') <path d="M5 12h14m-7-7v14"/> @break
