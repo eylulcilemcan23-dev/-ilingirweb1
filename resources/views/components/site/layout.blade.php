@@ -51,6 +51,7 @@
     @endforeach
 </head>
 <body style="--navy:{{ $navy }};--gold:{{ $gold }}">
+    @if(($content->get('maintenance')) && auth()->user()?->is_admin)<div class="maintenance-banner">Bakım modu açık: ziyaretçiler bakım sayfasını görüyor. Siz yönetici olduğunuz için siteyi normal görüyorsunuz. <a href="{{ url('/admin/site-ayarlari') }}" style="text-decoration:underline">Kapatmak için tıklayın</a></div>@endif
     <a class="skip-link" href="#icerik">İçeriğe geç</a>
     @php($phoneRaw = (string) $content->get('phone'))
     @php($phoneDigits = preg_replace('/[^0-9]/', '', $phoneRaw))

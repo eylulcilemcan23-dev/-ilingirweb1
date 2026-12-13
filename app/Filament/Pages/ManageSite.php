@@ -54,6 +54,10 @@ class ManageSite extends Page
                         TextInput::make('experience')->label('Deneyim (yıl)')->numeric()->minValue(1)->maxValue(99),
                         TextInput::make('tagline')->label('Logo altı kısa slogan')->placeholder('Örn: Kapı · Kilit · Oto Anahtar')->maxLength(60),
                         Toggle::make('service_active')->label('Servis aktif')->default(true),
+                        Toggle::make('maintenance')->label('Bakım modu (siteyi ziyaretçilere kapat)')
+                            ->helperText('Açıkken ziyaretçiler yalnızca bakım sayfasını görür; arama ve WhatsApp butonları çalışır. Siz panele girişliyken siteyi normal görürsünüz.')->live()->columnSpanFull(),
+                        TextInput::make('maintenance_title')->label('Bakım sayfası başlığı')->placeholder('Sitemiz kısa bir bakımda')->maxLength(90)->visible(fn ($get) => (bool) $get('maintenance')),
+                        Textarea::make('maintenance_text')->label('Bakım sayfası açıklaması')->placeholder('Size daha iyi hizmet verebilmek için çalışıyoruz…')->maxLength(400)->rows(3)->visible(fn ($get) => (bool) $get('maintenance')),
                         Repeater::make('socials')->label('Sosyal medya')->defaultItems(0)->maxItems(10)->schema([
                             TextInput::make('label')->label('Platform adı')->required()->maxLength(60),
                             TextInput::make('url')->label('Bağlantı')->required()->rule('url:https')->maxLength(240),
