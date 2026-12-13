@@ -12,6 +12,9 @@
                 @else
                     <span class="hero-badge"><x-site.icon name="shield" :size="17" /> {{ $content->get('badge', 'Güvenilir çilingir hizmeti') }}</span>
                 @endif
+                @if($content->get('service_active', true))
+                    <span class="live-badge"><i aria-hidden="true"></i> Şu an hizmetteyiz · 7/24</span>
+                @endif
                 <h1>
                     @if($headline = $content->get('headline'))
                         {{ $headline }}@if($accent = $content->get('headline_accent')) <em>{{ $accent }}</em>@endif @if($end = $content->get('headline_end')){{ $end }}@endif
@@ -91,6 +94,14 @@
             </div>
             <x-site.actions />
         </div>
+    </section>
+    <section class="section shell steps" aria-labelledby="steps-title">
+        <div class="section-head"><div><h2 id="steps-title">Nasıl çalışıyoruz?</h2><p>Kapıda kaldığınız andan işin bitimine kadar üç kolay adım.</p></div></div>
+        <ol class="steps-grid">
+            <li><span class="step-no">1</span><x-site.icon name="phone" :size="26" /><h3>Bizi arayın</h3><p>Telefon veya WhatsApp'tan ulaşın; adresinizi ve kapınızın durumunu kısaca anlatın.</p></li>
+            <li><span class="step-no">2</span><x-site.icon name="check" :size="26" /><h3>Ücreti öğrenin</h3><p>Yapılacak işlemi ve ücreti işlemden önce sizinle netleştiririz; sürpriz yok.</p></li>
+            <li><span class="step-no">3</span><x-site.icon name="key" :size="26" /><h3>Ustamız gelsin</h3><p>Ustamız adresinize gelir, yetki kontrolünden sonra kapınızı açar veya kilidinizi değiştirir.</p></li>
+        </ol>
     </section>
     <section class="section why" aria-labelledby="why-title">
         <div class="shell">

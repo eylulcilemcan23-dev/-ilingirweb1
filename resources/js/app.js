@@ -121,7 +121,7 @@ if (consent) {
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduceMotion && 'IntersectionObserver' in window) {
     const targets = document.querySelectorAll([
-        'main .section-head', '.service-card', '.cta-band .cta-row', '.why-grid > div', '.region-list li',
+        'main .section-head', '.service-card', '.cta-band .cta-row', '.why-grid > div', '.steps-grid li', '.region-list li',
         '.request-panel', '.faq details', '.faq h2', 'main blockquote', '.channel-list li', '.prose-site', '.sub-hero h1', '.sub-hero p',
     ].join(','));
     const observer = new IntersectionObserver((entries) => {
@@ -209,3 +209,17 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setInterval(() => { if (!paused && !document.hidden) show(i + 1); }, 4000);
 });
+
+// Yukarı çık butonu ve kayarken menü gölgesi
+(() => {
+    const top = document.querySelector('[data-to-top]');
+    const header = document.querySelector('.site-header');
+    const onScroll = () => {
+        const y = window.scrollY;
+        top?.classList.toggle('is-visible', y > 700);
+        header?.classList.toggle('is-scrolled', y > 10);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    top?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+})();
