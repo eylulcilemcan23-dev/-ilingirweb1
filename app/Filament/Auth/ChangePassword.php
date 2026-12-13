@@ -16,7 +16,7 @@ class ChangePassword extends EditProfile
         return $schema->components([
             $this->getPasswordFormComponent()
                 ->required()
-                ->rule(Password::min(15))
+                ->rule(Password::min(12))->helperText('En az 12 karakter. Harf, rakam ve sembol karıştırın.')
                 ->rule(fn () => function (string $attribute, mixed $value, Closure $fail): void {
                     if (! is_string($value) || strlen($value) > 72 || str_contains($value, "\0")) {
                         $fail('Parola en fazla 72 bayt olabilir ve NUL karakteri içeremez.');

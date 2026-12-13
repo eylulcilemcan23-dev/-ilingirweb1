@@ -24,7 +24,7 @@ class CreateAdmin extends Command
 
         $name = trim((string) $this->ask('Yönetici adı'));
         $email = Str::lower(trim((string) $this->ask('E-posta adresi')));
-        $password = $this->secret('Parola (en az 15 karakter)', fallback: false);
+        $password = $this->secret('Parola (en az 12 karakter)', fallback: false);
         $confirmation = $this->secret('Parolayı doğrulayın', fallback: false);
 
         $validator = Validator::make([
@@ -35,7 +35,7 @@ class CreateAdmin extends Command
         ], [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'password' => ['required', 'string', 'min:15', 'max:72', 'confirmed'],
+            'password' => ['required', 'string', 'min:12', 'max:72', 'confirmed'],
         ]);
 
         if ($validator->fails()) {

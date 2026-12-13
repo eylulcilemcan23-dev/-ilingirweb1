@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Auth\ChangePassword;
 use App\Filament\Support\LocalAvatarProvider;
+use App\Models\SiteSetting;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -12,6 +13,8 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -37,8 +40,9 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotifications()
             ->databaseNotificationsPollingInterval('10s')
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->brandName(fn (): string => (string) (\App\Models\SiteSetting::query()->find(1)?->data['name'] ?? config('site.name')))
-            ->renderHook(\Filament\View\PanelsRenderHook::BODY_END, fn (): \Illuminate\Contracts\View\View => view('filament.bildirim-sesi'))
+            ->brandName(fn (): string => (string) (SiteSetting::query()->find(1)?->data['name'] ?? config('site.name')))
+            ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_AFTER, fn (): View => view('filament.giris-tema'))
+            ->renderHook(PanelsRenderHook::BODY_END, fn (): View => view('filament.bildirim-sesi'))
             ->defaultAvatarProvider(LocalAvatarProvider::class)
             ->colors([
                 'primary' => Color::Amber,
