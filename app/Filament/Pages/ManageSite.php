@@ -66,6 +66,9 @@ class ManageSite extends Page
                     TextInput::make('navy')->label('Lacivert ana renk')->placeholder(config('site.navy'))->regex('/^#[0-9a-fA-F]{6}$/D'),
                     TextInput::make('gold')->label('Altın vurgu rengi')->placeholder(config('site.gold'))->regex('/^#[0-9a-fA-F]{6}$/D'),
                     SiteImage::settingField('cover', 'Ana sayfa kapak görseli')->helperText('Ana sayfada sağdaki büyük fotoğraf. Boş bırakılırsa varsayılan kapı görseli kullanılır. Yatay resim önerilir.')->columnSpanFull(),
+                    SiteImage::settingField('slides', 'Ana sayfa slayt resimleri')->multiple()->reorderable()->maxFiles(8)->panelLayout('grid')
+                        ->preventFilePathTampering(allowFilePathUsing: fn (string $file, SiteSetting $record) => in_array($file, (array) data_get($record->data, 'slides', []), true))
+                        ->helperText('Ana sayfadaki resim alanında 4 saniyede bir değişir, fare üstüne gelince durur. Sürükleyerek sırasını değiştirebilirsiniz. Boş bırakılırsa kapak görseli ve hizmet resimleri döner.')->columnSpanFull(),
                 ]),
                 Tabs\Tab::make('İçerik')->schema([
                     TextInput::make('badge')->label('Başlık üstü etiket')->placeholder('Güvenilir çilingir hizmeti')->maxLength(60),

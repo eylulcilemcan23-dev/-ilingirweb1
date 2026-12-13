@@ -184,3 +184,28 @@ for (const button of document.querySelectorAll('[data-copy-text]')) {
         setTimeout(() => { label.textContent = 'Kopyala'; button.classList.remove('is-copied'); }, 2200);
     });
 }
+
+// Ana sayfa slaytı: 4 sn'de bir değişir, fare üstündeyken veya dokunulunca durur
+document.querySelectorAll('[data-slider]').forEach((slider) => {
+    const imgs = [...slider.querySelectorAll('img')];
+    const dots = [...slider.querySelectorAll('.slider-dots button')];
+    if (imgs.length < 2) return;
+    let i = 0, paused = false;
+    const show = (n) => {
+        i = (n + imgs.length) % imgs.length;
+        imgs.forEach((im, k) => im.classList.toggle('is-active', k === i));
+        dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
+    };
+    dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
+    slider.addEventListener('mouseenter', () => { paused = true; });
+    slider.addEventListener('mouseleave', () => { paused = false; });
+    let x0 = null;
+    slider.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; paused = true; }, { passive: true });
+    slider.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - (x0 ?? 0);
+        if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+        setTimeout(() => { paused = false; }, 3000);
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setInterval(() => { if (!paused && !document.hidden) show(i + 1); }, 4000);
+});

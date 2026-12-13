@@ -101,7 +101,11 @@
     .hero-request { display: none; }
     .hero-note svg { color: var(--gold); }
     .hero-image { @apply relative overflow-hidden rounded-2xl; aspect-ratio: 1.6; border: 1px solid #e7b76050; background: #192638; }
-    .hero-image img { @apply h-full w-full object-cover; object-position: center; }
+    .hero-image img { @apply absolute inset-0 h-full w-full object-cover; object-position: center; opacity: 0; transition: opacity .9s ease; }
+    .hero-image img.is-active { opacity: 1; }
+    .slider-dots { @apply absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2; }
+    .slider-dots button { @apply h-2.5 w-2.5 rounded-full; background: #ffffff70; transition: all .3s; }
+    .slider-dots button.is-active { @apply w-6; background: var(--gold, #e7b760); }
     .hero-image::after { content: ''; @apply pointer-events-none absolute inset-2 rounded-xl; border: 1px solid #ffffff28; }
     .section-head { @apply mb-7 flex flex-wrap items-end justify-between gap-3; }
     .section-head p { @apply mt-2 text-[#535967]; }
@@ -279,7 +283,7 @@
     .hero-stats div:nth-child(1) { animation-delay: .95s; }
     .hero-stats div:nth-child(2) { animation-delay: 1.05s; }
     .hero-stats div:nth-child(3) { animation-delay: 1.15s; }
-    .hero-image img { transition: transform 6s ease-out; }
+    .hero-image img { transition: opacity .9s ease, transform 6s ease-out; }
     .hero-card:hover .hero-image img { transform: scale(1.05); }
     .float-actions { animation: rise .6s 1.3s both; }
     .float-call { animation: ring 2.2s 2s infinite; }

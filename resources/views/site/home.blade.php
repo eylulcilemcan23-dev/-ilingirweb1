@@ -45,11 +45,20 @@
                         @endforeach
                     </div>
                 @endif
-                <figure class="hero-image">
-                    @if($cover = \App\Support\SiteImage::url($content->get('cover')))
-                        <img src="{{ $cover }}" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
-                    @else
-                        <img src="{{ asset('images/door.webp') }}" srcset="{{ asset('images/door-800.webp') }} 800w, {{ asset('images/door.webp') }} 1200w" sizes="(max-width: 960px) 100vw, 45vw" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
+                @php($slides = collect($content->get('slides') ?? [])->map(fn ($p) => \App\Support\SiteImage::url($p))->filter()->values())
+                @if($slides->isEmpty())
+                    @php($slides = collect([\App\Support\SiteImage::url($content->get('cover')) ?? asset('images/door.webp')])->merge($services->map(fn ($s) => \App\Support\SiteImage::url($s->image) ?? asset('images/'.(config('site.service_images')[$s->slug] ?? 'door.webp'))))->unique()->values())
+                @endif
+                <figure class="hero-image" data-slider aria-roledescription="slayt gösterisi">
+                    @foreach($slides as $i => $src)
+                        <img src="{{ $src }}" alt="" width="1200" height="800" decoding="async" class="{{ $i === 0 ? 'is-active' : '' }}" @if($i === 0) fetchpriority="high" @else loading="lazy" @endif>
+                    @endforeach
+                    @if($slides->count() > 1)
+                        <div class="slider-dots">
+                            @foreach($slides as $i => $src)
+                                <button type="button" class="{{ $i === 0 ? 'is-active' : '' }}" aria-label="{{ $i + 1 }}. resim"></button>
+                            @endforeach
+                        </div>
                     @endif
                 </figure>
                 <dl class="hero-stats">
