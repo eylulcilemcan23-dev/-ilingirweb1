@@ -15,7 +15,8 @@
                 @if($content->get('service_active', true))
                     <span class="live-badge"><i aria-hidden="true"></i> Şu an hizmetteyiz · 7/24</span>
                 @endif
-                <h1>
+                @php($shineText = $content->get('headline') ? trim(preg_replace('/\s+/u', ' ', $content->get('headline').' '.$content->get('headline_accent').' '.$content->get('headline_end'))) : 'Kapı, kilit ve anahtar ihtiyaçlarınız için 7/24 çilingir desteği.')
+                <h1 data-shine="{{ $shineText }}">
                     @if($headline = $content->get('headline'))
                         {{ $headline }}@if($accent = $content->get('headline_accent')) <em>{{ $accent }}</em>@endif @if($end = $content->get('headline_end')){{ $end }}@endif
                     @else
