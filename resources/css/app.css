@@ -212,8 +212,47 @@
         .hero-stats dd { @apply text-xl; }
         .hero-card { @apply p-3; }
     }
+    /* Açılış ve kaydırma animasyonları */
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    @keyframes drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+    @keyframes card-in { from { opacity: 0; transform: translateY(36px) scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    @keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 65%, transparent); } 70%, 100% { box-shadow: 0 0 0 18px transparent; } }
+    @keyframes ring-wa { 0% { box-shadow: 0 0 0 0 #25d36699; } 70%, 100% { box-shadow: 0 0 0 18px transparent; } }
+    .site-header .header-row > * { animation: drop .7s cubic-bezier(.2,.7,.2,1) both; }
+    .site-header .header-row > :nth-child(3) { animation-delay: .08s; }
+    .site-header .header-row > :nth-child(4) { animation-delay: .16s; }
+    .hero-copy > * { animation: rise .85s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-copy > :nth-child(1) { animation-delay: .15s; }
+    .hero-copy > :nth-child(2) { animation-delay: .28s; }
+    .hero-copy > :nth-child(3) { animation-delay: .44s; }
+    .hero-copy > :nth-child(4) { animation-delay: .56s; }
+    .hero-copy > :nth-child(5) { animation-delay: .66s; }
+    .hero-copy > :nth-child(6) { animation-delay: .76s; }
+    .hero-copy > :nth-child(n+7) { animation-delay: .86s; }
+    .hero h1 em { background: linear-gradient(100deg, var(--gold) 40%, #fff3d6 50%, var(--gold) 60%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 2.2s 1.1s ease-in-out both; }
+    .hero-card { animation: card-in 1s .4s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-features a, .hero-stats div { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-features a:nth-child(1) { animation-delay: .75s; }
+    .hero-features a:nth-child(2) { animation-delay: .85s; }
+    .hero-stats div:nth-child(1) { animation-delay: .95s; }
+    .hero-stats div:nth-child(2) { animation-delay: 1.05s; }
+    .hero-stats div:nth-child(3) { animation-delay: 1.15s; }
+    .hero-image img { transition: transform 6s ease-out; }
+    .hero-card:hover .hero-image img { transform: scale(1.05); }
+    .float-actions { animation: rise .6s 1.3s both; }
+    .float-call { animation: ring 2.2s 2s infinite; }
+    .float-wa { animation: ring-wa 2.2s 3.1s infinite; }
+    .cta-band .button-gold { animation: ring 2.4s infinite; }
+    .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms), transform .8s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms); }
+    .reveal.is-in { opacity: 1; transform: none; }
+    .service-card.reveal.is-in:hover { transform: translateY(-3px); }
+
     @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; }
+        .hero h1 em { color: var(--gold); background: none; }
+        .reveal { opacity: 1; transform: none; }
         .button, .service-card { transition: none; }
         .service-card:hover { transform: none; }
     }

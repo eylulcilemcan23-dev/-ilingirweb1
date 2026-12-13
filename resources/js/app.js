@@ -116,3 +116,46 @@ if (consent) {
         if (value === 'granted') load();
     });
 }
+
+// Kaydırınca beliren bölümler ve sayaçlar (animasyon azaltma tercihine saygı duyar)
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll([
+        'main .section-head', '.service-card', '.cta-band .cta-row', '.why-grid > div', '.region-list li',
+        '.request-panel', '.faq details', '.faq h2', 'main blockquote', '.channel-list li', '.prose-site', '.sub-hero h1', '.sub-hero p',
+    ].join(','));
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                el.classList.add('is-in');
+                observer.unobserve(el);
+                setTimeout(() => { el.classList.remove('reveal', 'is-in'); el.style.removeProperty('--reveal-delay'); }, 1500);
+            }
+        }
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    for (const el of targets) {
+        if (el.getBoundingClientRect().top < window.innerHeight) continue; // ilk ekranda görünenler beklemesin
+        const index = [...el.parentElement.children].indexOf(el);
+        el.style.setProperty('--reveal-delay', `${Math.min(index, 6) * 90}ms`);
+        el.classList.add('reveal');
+        observer.observe(el);
+    }
+
+    for (const dd of document.querySelectorAll('.hero-stats dd')) {
+        const match = dd.textContent.trim().match(/^(\d+)(.*)$/);
+        if (!match) continue;
+        const end = Number(match[1]);
+        const suffix = match[2];
+        const start = performance.now() + 450;
+        const duration = 1400;
+        dd.textContent = `0${suffix}`;
+        const tick = (now) => {
+            const t = Math.min(Math.max((now - start) / duration, 0), 1);
+            dd.textContent = `${Math.round(end * (1 - Math.pow(1 - t, 3)))}${suffix}`;
+            if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    }
+}
