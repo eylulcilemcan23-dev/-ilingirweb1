@@ -35,7 +35,7 @@ class ManageSite extends Page
     {
         $settings = SiteSetting::findOrFail(1);
         // Hiç kaydedilmemiş ayarlar formda kapalı görünüp yanlışlıkla kaydedilmesin.
-        $this->form->fill(['service_active' => true, ...($settings->data ?? [])]);
+        $this->form->fill(['service_active' => true, 'fx_intro' => true, 'fx_wa_bubble' => true, ...($settings->data ?? [])]);
     }
 
     public function form(Schema $schema): Schema
@@ -54,6 +54,9 @@ class ManageSite extends Page
                         TextInput::make('experience')->label('Deneyim (yıl)')->numeric()->minValue(1)->maxValue(99),
                         TextInput::make('tagline')->label('Logo altı kısa slogan')->placeholder('Örn: Kapı · Kilit · Oto Anahtar')->maxLength(60),
                         Toggle::make('service_active')->label('Servis aktif')->default(true),
+                        Toggle::make('fx_intro')->label('Açılış animasyonu (anahtar deliği)')->default(true)->helperText('Ziyaretçi siteye ilk girdiğinde bir kez oynar.'),
+                        Toggle::make('fx_wa_bubble')->label('WhatsApp balonu')->default(true)->helperText('Sitede 20 saniye kalan ziyaretçiye "Kapıda mı kaldınız?" balonu gösterir.'),
+                        TextInput::make('wa_bubble_text')->label('WhatsApp balonu yazısı')->placeholder('Kapıda mı kaldınız? 👋')->maxLength(60),
                         Toggle::make('maintenance')->label('Bakım modu (siteyi ziyaretçilere kapat)')
                             ->helperText('Açıkken ziyaretçiler yalnızca bakım sayfasını görür; arama ve WhatsApp butonları çalışır. Siz panele girişliyken siteyi normal görürsünüz.')->live()->columnSpanFull(),
                         TextInput::make('maintenance_title')->label('Bakım sayfası başlığı')->placeholder('Sitemiz kısa bir bakımda')->maxLength(90)->visible(fn ($get) => (bool) $get('maintenance')),

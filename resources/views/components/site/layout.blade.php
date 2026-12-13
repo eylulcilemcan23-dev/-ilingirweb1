@@ -51,6 +51,21 @@
     @endforeach
 </head>
 <body style="--navy:{{ $navy }};--gold:{{ $gold }}">
+    @if($content->get('fx_intro', true))
+        {{-- Anahtar deliği açılış animasyonu: oturumda bir kez, JS yoksa veya hareket azaltılmışsa hiç çıkmaz --}}
+        <script>
+            (function () {
+                try {
+                    if (sessionStorage.getItem('intro-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                    sessionStorage.setItem('intro-seen', '1');
+                } catch (e) { return; }
+                document.documentElement.classList.add('intro-on');
+                document.write('<div class="site-intro" aria-hidden="true"><div class="intro-half intro-left"></div><div class="intro-half intro-right"></div><div class="intro-lock"><svg viewBox="0 0 64 64" width="88" height="88"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="26" r="7" fill="currentColor"/><path d="M28 30h8l2.5 16h-13z" fill="currentColor"/></svg><span class="intro-glow"></span></div></div>');
+                setTimeout(function () { document.documentElement.classList.add('intro-open'); }, 900);
+                setTimeout(function () { document.documentElement.classList.remove('intro-on', 'intro-open'); var el = document.querySelector('.site-intro'); if (el) el.remove(); }, 1800);
+            })();
+        </script>
+    @endif
     @if(($content->get('maintenance')) && auth()->user()?->is_admin)<div class="maintenance-banner">Bakım modu açık: ziyaretçiler bakım sayfasını görüyor. Siz yönetici olduğunuz için siteyi normal görüyorsunuz. <a href="{{ url('/admin/site-ayarlari') }}" style="text-decoration:underline">Kapatmak için tıklayın</a></div>@endif
     <a class="skip-link" href="#icerik">İçeriğe geç</a>
     @php($phoneRaw = (string) $content->get('phone'))
@@ -123,6 +138,15 @@
     </footer>
     <x-site.actions mobile />
     @if($phoneDigits || $waDigits)
+        @if($waDigits && $content->get('fx_wa_bubble', true))
+            <div class="wa-bubble" data-wa-bubble hidden>
+                <button type="button" class="wa-bubble-close" aria-label="Kapat" data-wa-close>×</button>
+                <a href="https://wa.me/{{ $waDigits }}?text={{ rawurlencode((string) $content->get('whatsapp_message', 'Merhaba, çilingir hizmeti için yazıyorum.')) }}" target="_blank" rel="noopener noreferrer">
+                    <strong>{{ $content->get('wa_bubble_text', 'Kapıda mı kaldınız? 👋') }}</strong>
+                    <span>WhatsApp'tan hemen yazın, hızlıca dönelim.</span>
+                </a>
+            </div>
+        @endif
         <div class="float-actions" role="region" aria-label="Hızlı iletişim düğmeleri">
             @if($phoneDigits)<a class="float-call" href="tel:+{{ $phoneDigits }}" aria-label="Telefonla ara"><x-site.icon name="phone" :size="24" /></a>@endif
             @if($waDigits)<a class="float-wa" href="https://wa.me/{{ $waDigits }}{{ ($waText = (string) app(\App\Support\SiteContent::class)->get('whatsapp_message', 'Merhaba, çilingir hizmeti için yazıyorum.')) !== '' ? '?text='.rawurlencode($waText) : '' }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yaz"><x-site.icon name="chat" :size="24" /></a>@endif

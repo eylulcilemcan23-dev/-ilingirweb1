@@ -369,3 +369,45 @@
         ul.region-list li.has-page small { display: block; @apply text-xs; }
     }
 }
+
+/* Açılış animasyonu */
+.intro-on body { overflow: hidden; }
+.site-intro { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+.intro-half { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--navy, #0b1424); transition: transform .8s cubic-bezier(.7, 0, .2, 1); }
+.intro-left { left: 0; border-right: 1px solid #e7b76040; }
+.intro-right { right: 0; border-left: 1px solid #e7b76040; }
+.intro-lock { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--gold, #e7b760); animation: intro-lock-in .55s cubic-bezier(.2, .8, .2, 1) both; transition: opacity .35s, transform .5s; }
+.intro-lock svg { display: block; animation: intro-turn .5s .4s cubic-bezier(.5, 0, .3, 1) both; filter: drop-shadow(0 0 18px #e7b76088); }
+.intro-glow { position: absolute; inset: -40px; border-radius: 50%; background: radial-gradient(circle, #e7b76055, transparent 65%); animation: intro-pulse .9s ease-out both; }
+.intro-open .intro-left { transform: translateX(-101%); }
+.intro-open .intro-right { transform: translateX(101%); }
+.intro-open .intro-lock { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+@keyframes intro-lock-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } }
+@keyframes intro-turn { from { transform: rotate(0); } to { transform: rotate(90deg); } }
+@keyframes intro-pulse { from { opacity: 0; transform: scale(.4); } 60% { opacity: 1; } to { opacity: .6; transform: scale(1); } }
+
+@layer components {
+    /* Hizmet kartlarında 3D eğilme ve ışık */
+    .service-card.tilt { transform-style: preserve-3d; will-change: transform; position: relative; }
+    .service-card.tilt::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .3s;
+        background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #ffffff55, transparent 45%); }
+    .service-card.tilt:hover::after { opacity: 1; }
+
+    /* Altın butonlarda ara ara geçen parlama */
+    .button-gold { position: relative; overflow: hidden; isolation: isolate; }
+    .button-gold::before { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1; pointer-events: none;
+        background: linear-gradient(100deg, transparent, #ffffff99, transparent); transform: skewX(-20deg); animation: btn-shine 4.5s ease-in-out 2s infinite; }
+    @media (prefers-reduced-motion: reduce) { .button-gold::before { animation: none; display: none; } }
+
+    /* WhatsApp balonu */
+    .wa-bubble { position: fixed; right: 92px; bottom: 34px; z-index: 31; max-width: 270px; border-radius: 16px 16px 4px 16px; background: #fff; color: #15191e; box-shadow: 0 12px 34px #0b142433, 0 2px 6px #0b14241f; border: 1px solid #e6dfd0; border-left: 5px solid #25d366; animation: bubble-in .5s cubic-bezier(.2, .9, .3, 1.3) both; }
+    .wa-bubble[hidden] { display: none; }
+    .wa-bubble a { display: block; padding: 14px 34px 14px 16px; }
+    .wa-bubble strong { display: block; font-size: .98rem; }
+    .wa-bubble span { display: block; margin-top: 3px; font-size: .83rem; color: #535967; }
+    .wa-bubble-close { position: absolute; top: 6px; right: 8px; width: 26px; height: 26px; border-radius: 50%; font-size: 18px; line-height: 1; color: #8a8f99; }
+    .wa-bubble-close:hover { background: #f2eee5; color: #15191e; }
+    @media (max-width: 760px) { .wa-bubble { right: 12px; left: 12px; max-width: none; bottom: calc(92px + env(safe-area-inset-bottom)); border-radius: 16px; } }
+}
+@keyframes btn-shine { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(14px) scale(.9); } }

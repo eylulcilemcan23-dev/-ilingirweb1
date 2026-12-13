@@ -223,3 +223,32 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
     onScroll();
     top?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 })();
+
+// Hizmet kartlarında 3D eğilme (yalnızca fare olan cihazlarda)
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.service-card').forEach((card) => {
+        card.classList.add('tilt');
+        card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            card.style.transform = `perspective(800px) rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg) translateY(-4px)`;
+            card.style.setProperty('--mx', `${x * 100}%`);
+            card.style.setProperty('--my', `${y * 100}%`);
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+}
+
+// WhatsApp balonu: 20 sn sonra bir kez, kapatılırsa bir daha çıkmaz
+(() => {
+    const bubble = document.querySelector('[data-wa-bubble]');
+    if (!bubble) return;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem('wa-bubble-closed') === '1'; } catch { /* yok say */ }
+    if (dismissed) return;
+    const close = () => { bubble.hidden = true; try { localStorage.setItem('wa-bubble-closed', '1'); } catch { /* yok say */ } };
+    bubble.querySelector('[data-wa-close]')?.addEventListener('click', close);
+    bubble.querySelector('a')?.addEventListener('click', close);
+    setTimeout(() => { if (!document.hidden) bubble.hidden = false; }, 20000);
+})();
