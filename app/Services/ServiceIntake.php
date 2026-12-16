@@ -120,7 +120,8 @@ class ServiceIntake
             ]);
         }
 
-        $to = User::where('is_admin', true)->pluck('email')->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))->values()->all();
+        $to = array_values(array_filter(array_map('trim', explode(',', (string) config('mail.notify_to'))), fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL)));
+        $to = $to ?: User::where('is_admin', true)->pluck('email')->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))->values()->all();
         if ($to === [] || config('mail.default') === 'log') {
             return;
         }

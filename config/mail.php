@@ -110,6 +110,8 @@ return [
     |
     */
 
+    'notify_to' => env('MAIL_NOTIFY_TO'),
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
