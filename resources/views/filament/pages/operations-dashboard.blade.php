@@ -8,7 +8,7 @@
             {{ $serviceActive ? 'Servis aktif' : 'Servis pasif' }}
         </x-filament::badge>
     </div>
-    <div class="grid gap-4 sm:grid-cols-3" wire:poll.10s>
+    <div class="grid gap-4 sm:grid-cols-3 ozet-kartlar" wire:poll.10s>
         @foreach($statistics as $label => $count)
             <x-filament::section>
                 <p class="text-sm text-gray-600 dark:text-gray-300">{{ $label }}</p>

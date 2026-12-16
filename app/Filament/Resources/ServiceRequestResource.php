@@ -8,6 +8,7 @@ use App\Filament\Resources\ServiceRequest\Pages\ViewServiceRequest;
 use App\Http\Controllers\RequestTrackingController;
 use App\Models\ServiceRequest;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ViewAction;
 use Illuminate\Support\Facades\DB;
@@ -45,7 +46,12 @@ class ServiceRequestResource extends Resource
             Filter::make('pending_collection')->label('Bekleyen tahsilat')->query(fn ($query) => $query->pendingCollection()),
             SelectFilter::make('status')->label('Durum')->options(ServiceStatus::options()),
             SelectFilter::make('source')->label('Kanal')->options(['web' => 'Web', 'phone' => 'Telefon']),
-        ])->recordActions([ViewAction::make()->label('Talebi Aç'), static::deleteAction()])
+        ])->recordActions([
+            Action::make('ara')->label('Ara')->icon('heroicon-o-phone')->url(fn (ServiceRequest $r): string => 'tel:+'.\App\Support\PhoneFormat::intl($r->phone))->extraAttributes(['class' => 'mobil-buton']),
+            Action::make('wa')->label('WhatsApp')->icon('heroicon-o-chat-bubble-left-right')->url(fn (ServiceRequest $r): string => 'https://wa.me/'.\App\Support\PhoneFormat::intl($r->phone), true)->extraAttributes(['class' => 'mobil-buton']),
+            ViewAction::make()->label('Aç'),
+            static::deleteAction(),
+        ])
             ->defaultSort('id', 'desc')->poll('10s');
     }
 

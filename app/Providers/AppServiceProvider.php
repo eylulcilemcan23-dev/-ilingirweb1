@@ -29,6 +29,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        \Filament\Tables\Table::configureUsing(fn (\Filament\Tables\Table $table) => $table->stackedOnMobile());
         if ($this->app->isProduction() && config('app.debug')) {
             // Üretimde hata ayrıntıları ve ortam bilgileri asla gösterilmez.
             config(['app.debug' => false]);

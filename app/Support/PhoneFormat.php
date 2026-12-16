@@ -10,6 +10,14 @@ class PhoneFormat
         return preg_replace('/[^0-9]/', '', (string) $phone);
     }
 
+    /** tel: ve wa.me için 90 ile başlayan uluslararası rakamlar. */
+    public static function intl(mixed $phone): string
+    {
+        $d = static::digits($phone);
+
+        return str_starts_with($d, '0') ? '9'.$d : (strlen($d) === 10 ? '90'.$d : $d);
+    }
+
     /** Türkiye numaralarını 0XXX XXX XX XX biçiminde gösterir; diğerlerini +rakam olarak. */
     public static function display(mixed $phone): string
     {

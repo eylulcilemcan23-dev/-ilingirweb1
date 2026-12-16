@@ -42,7 +42,10 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->brandName(fn (): string => ((string) (SiteSetting::query()->find(1)?->data['name'] ?? config('site.name'))).' Yönetim Paneli')
             ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_AFTER, fn (): View => view('filament.giris-tema'))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn (): \Illuminate\Support\HtmlString => new \Illuminate\Support\HtmlString('<link rel="manifest" href="/panel.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kilit Panel">'))
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View => view('filament.panel-mobil'))
             ->renderHook(PanelsRenderHook::BODY_END, fn (): View => view('filament.bildirim-sesi'))
+            ->renderHook(PanelsRenderHook::BODY_END, fn (): ?View => auth()->check() ? view('filament.alt-menu') : null)
             ->defaultAvatarProvider(LocalAvatarProvider::class)
             ->colors([
                 'primary' => Color::Amber,
