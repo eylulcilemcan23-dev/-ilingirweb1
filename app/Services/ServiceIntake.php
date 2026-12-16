@@ -13,6 +13,8 @@ use Filament\Notifications\DatabaseNotification;
 use Filament\Notifications\Notification;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -117,5 +119,30 @@ class ServiceIntake
                 'data' => $message,
             ]);
         }
+
+        $to = User::where('is_admin', true)->pluck('email')->filter(fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL))->values()->all();
+        if ($to === [] || config('mail.default') === 'log') {
+            return;
+        }
+        $lines = array_filter([
+            'Talep no: '.$request->number,
+            'Ad: '.$request->name,
+            'Telefon: '.$request->phone,
+            $request->service_title ? 'Hizmet: '.$request->service_title : null,
+            $request->district ? 'İlçe: '.$request->district : null,
+            $request->address ? 'Adres: '.$request->address : null,
+            $request->description ? 'Açıklama: '.$request->description : null,
+            '',
+            'Panel: '.route('filament.admin.resources.servis-talepleri.view', $request),
+        ], fn ($l) => $l !== null);
+        $body = "Yeni servis talebi geldi.\n\n".implode("\n", $lines);
+        $subject = 'Yeni servis talebi · '.$request->number;
+        dispatch(function () use ($to, $body, $subject) {
+            try {
+                Mail::raw($body, fn ($m) => $m->to($to)->subject($subject));
+            } catch (\Throwable $e) {
+                Log::warning('E-posta gönderilemedi: '.$e->getMessage());
+            }
+        })->afterResponse();
     }
 }
