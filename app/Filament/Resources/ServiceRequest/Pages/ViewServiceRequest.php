@@ -36,6 +36,7 @@ class ViewServiceRequest extends ViewRecord
         $record = $this->getRecord();
 
         return [
+            ServiceRequestResource::deleteAction()->successRedirectUrl(ServiceRequestResource::getUrl()),
             Action::make('accept')->label('Servisi Kabul Et')->visible(fn () => $record->status === ServiceStatus::New)
                 ->action(fn () => $this->applyStatus(ServiceStatus::Accepted)),
             Action::make('complete')->label('Servisi Tamamla')->visible(fn () => $record->status === ServiceStatus::InProgress)

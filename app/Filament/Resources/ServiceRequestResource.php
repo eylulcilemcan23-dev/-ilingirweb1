@@ -8,7 +8,9 @@ use App\Filament\Resources\ServiceRequest\Pages\ViewServiceRequest;
 use App\Http\Controllers\RequestTrackingController;
 use App\Models\ServiceRequest;
 use BackedEnum;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\ViewAction;
+use Illuminate\Support\Facades\DB;
 use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
@@ -43,7 +45,7 @@ class ServiceRequestResource extends Resource
             Filter::make('pending_collection')->label('Bekleyen tahsilat')->query(fn ($query) => $query->pendingCollection()),
             SelectFilter::make('status')->label('Durum')->options(ServiceStatus::options()),
             SelectFilter::make('source')->label('Kanal')->options(['web' => 'Web', 'phone' => 'Telefon']),
-        ])->recordActions([ViewAction::make()->label('Talebi Aç')])
+        ])->recordActions([ViewAction::make()->label('Talebi Aç'), static::deleteAction()])
             ->defaultSort('id', 'desc')->poll('10s');
     }
 
@@ -53,5 +55,20 @@ class ServiceRequestResource extends Resource
             'index' => ManageServiceRequests::route('/'),
             'view' => ViewServiceRequest::route('/{record}'),
         ];
+    }
+
+    public static function canBeDeleted(ServiceRequest $record): bool
+    {
+        return ! DB::table('finance_entries')->where('service_request_id', $record->id)->exists()
+            && ! DB::table('payment_corrections')->where('service_request_id', $record->id)->exists();
+    }
+
+    public static function deleteAction(): DeleteAction
+    {
+        return DeleteAction::make()->label('Sil')
+            ->modalHeading('Talebi sil')
+            ->modalDescription('Bu talep kalıcı olarak silinecek. Emin misiniz?')
+            ->visible(fn (ServiceRequest $record): bool => static::canBeDeleted($record))
+            ->successNotificationTitle('Talep silindi');
     }
 }
