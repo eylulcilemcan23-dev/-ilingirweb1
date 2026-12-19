@@ -4,6 +4,7 @@
         @case('key') <circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 1.5 1.5L18 12l-1.5-1.5-3.5 3.5"/> @break
         @case('lock') <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/> @break
         @case('door') <path d="M4 21h16M7 21V4h10v17m-3-8h.01"/> @break
+        @case('car') <path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/> @break
         @case('clock') <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/> @break
         @case('phone') <path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.8-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 5.7 3.5h3a2 2 0 0 1 2 1.7l.5 2.6a2 2 0 0 1-.5 2.1l-1.2 1.2a14 14 0 0 0 5.5 5.5l1.2-1.2a2 2 0 0 1 2.1-.5l2.6.5a2 2 0 0 1 1.1 1.5z"/> @break
         @case('chat') <path d="M21 11.5a9 9 0 0 1-13.2 8L3 21l1.5-4.5A9 9 0 1 1 21 11.5Z"/><path d="M8.5 9.5c.6 2.4 2.2 4 4.6 4.7l1.2-1.2 1.5.7"/> @break
